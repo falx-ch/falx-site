@@ -21,6 +21,10 @@ are not technical and they are short on time. They arrive to find out
 whether Falx can take process work off their hands and whether it is worth
 a conversation.
 
+Open: the owner is unsure whether to address "KMU" or "founder-led teams"
+(the old site's wording). Working assumption until decided: owner-led
+Swiss KMU ("inhabergeführte KMU"), which covers both.
+
 ## Product Purpose
 
 Falx GmbH is a small, owner-led firm near Zürich that helps Swiss KMU
@@ -36,13 +40,76 @@ Confirmed: the method is the difference. Simplify first, then automate,
 then scale. Falx removes and simplifies process steps before automating
 anything. AI is a tool, not the headline.
 
-Open: whether there is a further differentiator beyond the method. Not
-decided. Do not invent one.
+Confirmed: Falx works on the bottleneck, not on processes in general. The
+free first call finds the one place where the business loses the most
+time and revenue, using four plain questions: how people notice the
+business, how that becomes enquiries, how enquiries become orders, and how
+often customers come back. The weakest stage is where the work starts.
+Then simplify, automate, and move to the next bottleneck. The English
+acronym behind the four questions is not used on the site. Back-office
+bottlenecks are not excluded when that is where the business is stuck.
+
+Typical bottlenecks the owner names, as examples and not a fixed service
+list:
+
+- Speed to lead: enquiries answered too slowly.
+- Quotes that nobody follows up.
+- Getting paid: payment and invoice follow-ups, for example online
+  payment (such as Stripe) or automated invoice reminders.
+- Tracking finances and bookkeeping, where the admin load has become too
+  much.
+- Reviews: satisfied customers who are never asked for one.
+- Website conversion rate: visitors who do not turn into enquiries.
+
+Tool names such as Stripe stay out of the site copy; the visitor is not
+technical.
+
+Open: whether there is a further differentiator beyond this. Not decided.
+Do not invent one.
 
 ## Operating Context
 
 - The visitor's next step is a booked call. The call to action is "book a
   call", linked to the placeholder `CAL_LINK` until the owner replaces it.
+- The first call is free and takes 30 minutes. Copy says "30 Minuten",
+  never "rund" or "about".
+- The button label is "Engpass finden". The owner rejected "Gespräch
+  buchen".
+- After the first call, Falx prepares a proposal and walks the client
+  through it in a second meeting. The client then decides whether to
+  start. A paid analysis is an option only after a first project or for
+  warm contacts; it is not offered on the site.
+- Falx works with clients anywhere, by video. In the Zürich region the
+  owner is glad to meet in person.
+- The third step is called "Ausbauen" in German. "Skalieren" is avoided
+  as consultant language; the owner was unsure about the word.
+- The problem examples in the copy are provisional. The owner will revise
+  them as real client experience comes in.
+- No social links for now. A Falx LinkedIn page and the owner's LinkedIn
+  and Instagram exist but are not active; links are added once they are.
+- No prices appear on the site.
+- The site speaks as "wir". "Ich" is used only where the text is about
+  Chris Kobler personally.
+- How an engagement runs (confirmed by the owner):
+  - Falx continues after the first analysis only if a system can actually
+    fix the problem.
+  - A written scope before building: what is built, what the client owns,
+    the timeline, and how the work is done together.
+  - Usually one painful workflow first, built in the client's existing
+    tools.
+  - One short weekly video call of about 30 minutes where the client sees
+    what already works, with short written updates in between.
+  - Two modes: Falx builds it for the client, or together with the
+    client's team so they can extend it.
+  - The client works directly with the founder.
+  - Handoff with documentation, access and a simple guide. The client
+    tests and approves. Support afterwards is optional.
+- The method is presented as three steps: simplify, automate, scale. The
+  old site's four steps (Discover, Scope, Build, Handoff) are dropped as a
+  public structure.
+- The old falx.ch was read once, with the owner's permission, as a source
+  of facts only. Its wording is not reused, and most of its content is
+  omitted.
 - Pages: one home page, plus the legal pages Impressum, Datenschutz and
   AGB. Legal pages carry clearly marked placeholders; the owner pastes in
   the legal text.
@@ -93,6 +160,21 @@ decided. Do not invent one.
   `BRIEF.md` and are input for the design phase, not settled here.
 
 ## Evidence on Hand
+
+- Owner background (from the owner's LinkedIn, supplied by the owner):
+  in IT since 2015. Apprenticeships as systems engineer and software
+  engineer (Abraxas Informatik), freelance IT and web consultant,
+  Microsoft 365 and SAP consultant for Swiss enterprise clients (SFOUR
+  Consulting), e-commerce and marketing for fashion retailers (Pearl
+  Management Consulting), part-time IT support at ZHdK since 2024. Falx
+  GmbH founded November 2024.
+- The owner's 2022 accident, mentioned on the owner's LinkedIn, must not
+  appear on the company site. Decided by the owner.
+- The About text says the owner works part-time at "einer Zürcher
+  Hochschule" alongside Falx. The employer is not named on the site.
+- The About text stays factual. The owner found a narrated "why Falx
+  exists" version ungenuine; any personal story comes from the owner in
+  the owner's own words.
 
 - Two testimonials exist as Upwork reviews, for a WhatsApp AI agent
   chatbot and a Twilio AI voice call automation. The owner considers them
