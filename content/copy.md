@@ -172,8 +172,8 @@ das System danach weiter.
 
 **Wie halten Sie es mit dem Datenschutz?**
 Ihre Daten liegen in Europa. Wenn Sie die Schweiz brauchen, richten wir
-das so ein. Wir richten uns nach dem Schweizer Datenschutzgesetz und der
-DSGVO.
+das so ein. Wir richten uns nach dem Schweizer Datenschutzgesetz (revDSG)
+und der DSGVO (GDPR).
 
 **Und nach dem Gespräch?**
 Wenn wir einen lösbaren Engpass finden, arbeiten wir einen Vorschlag aus.
