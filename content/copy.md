@@ -1,4 +1,4 @@
-# Texte Startseite (Entwurf 3, zur Durchsicht)
+# Texte Startseite (Entwurf 4, zur Durchsicht)
 
 Sprache: Deutsch, Schweizer Schreibweise, Sie-Form.
 Die Seite spricht als «wir». Nur wo es um Chris Kobler geht, steht «ich».
@@ -21,7 +21,7 @@ ist kostenlos.
 ## Navigation
 
 - So gehen wir vor
-- Über Falx
+- Über mich
 - Knopf: Engpass finden → `CAL_LINK`
 
 ---
@@ -49,11 +49,11 @@ Wo klemmt es bei Ihnen?
 - Anfragen kommen herein, aber die Antwort dauert Tage.
 - Offerten gehen raus, und danach fragt niemand mehr nach.
 - Rechnungen sind verschickt, aber das Geld kommt nicht.
-- Die Buchhaltung machen Sie abends, wenn alle anderen zu Hause sind.
+- Ihre Website hat Besucher, aber kaum jemand meldet sich.
 
 **Schlusssatz:**
 Meistens bremst eine einzige Stelle den ganzen Betrieb. Genau dort setzen
-wir an.
+wir an. Jede Woche, die das so bleibt, kostet Sie Aufträge.
 
 ---
 
@@ -70,7 +70,7 @@ läuft.
 Wir gehen den Ablauf mit Ihnen durch und streichen alles Unnötige.
 
 **Schritt 2: Automatisieren**
-Was sich wiederholt, erledigt künftig ein System. Wir bauen es in Ihren
+Was sich wiederholt, erledigt künftig ein System. Wir bauen es mit Ihren
 bestehenden Programmen.
 
 **Schritt 3: Ausbauen**
@@ -81,7 +81,27 @@ KI setzen wir nur dort ein, wo sie etwas bringt.
 
 ---
 
-## 4. Zusammenarbeit
+## 4. Ein Beispiel
+
+Hinweis: Auf der Seite klar als Beispiel kennzeichnen. Durch einen echten
+Kundenfall ersetzen, sobald es einen gibt.
+
+**Überschrift:**
+Ein Beispiel
+
+**Titel:**
+Offerten nachfassen
+
+**Vorher:**
+Offerten gehen raus, und niemand fragt nach.
+
+**Nachher:**
+Nach 3 und nach 7 Tagen geht automatisch eine freundliche Erinnerung
+raus. Sie sehen jederzeit, welche Offerten noch offen sind.
+
+---
+
+## 5. Zusammenarbeit
 
 **Überschrift:**
 So läuft die Zusammenarbeit.
@@ -96,12 +116,16 @@ Vor dem Start steht schriftlich fest, was wir bauen und bis wann.
 **Jede Woche ein Blick aufs Ergebnis**
 Einmal pro Woche sehen Sie in 30 Minuten, was schon läuft.
 
+**Knopf:** Engpass finden → `CAL_LINK`
+
 ---
 
-## 5. Über Falx
+## 6. Über mich
 
 **Überschrift:**
 Über mich
+
+**Bild:** Foto von Chris Kobler (liefert Chris).
 
 **Text:**
 Ich bin Chris Kobler und arbeite seit 2015 in der Informatik. Angefangen
@@ -115,7 +139,7 @@ Bei Falx haben Sie vom ersten Gespräch bis zur Übergabe mit mir zu tun.
 
 ---
 
-## 6. Häufige Fragen
+## 7. Häufige Fragen
 
 **Was passiert im Erstgespräch?**
 Wir gehen Ihren Betrieb in vier Fragen durch. Wie werden Leute auf Sie
@@ -141,8 +165,15 @@ Beides geht. Wir bauen alles für Sie. Oder wir bauen gemeinsam mit Ihren
 Leuten, damit sie später selbst weiterbauen können.
 
 **Was erhalten wir am Schluss?**
-Alle Zugänge und eine Anleitung. Sie testen selbst. Das Projekt ist erst
-abgeschlossen, wenn für Sie alles passt.
+Ein fertiges System, das in Ihrem Betrieb läuft. Dazu alle Zugänge, eine
+Dokumentation und eine einfache Anleitung. Abgeschlossen ist das Projekt
+erst, wenn alles so läuft, wie Sie es brauchen. Auf Wunsch betreuen wir
+das System danach weiter.
+
+**Wie halten Sie es mit dem Datenschutz?**
+Ihre Daten liegen in Europa. Wenn Sie die Schweiz brauchen, richten wir
+das so ein. Wir richten uns nach dem Schweizer Datenschutzgesetz und der
+DSGVO.
 
 **Und nach dem Gespräch?**
 Wenn wir einen lösbaren Engpass finden, arbeiten wir einen Vorschlag aus.
@@ -151,7 +182,7 @@ entscheiden Sie, ob wir starten.
 
 ---
 
-## 7. Abschluss
+## 8. Abschluss
 
 **Überschrift:**
 Finden wir Ihren Engpass.
@@ -176,10 +207,17 @@ Finden wir Ihren Engpass.
 
 1. **Problem-Beispiele:** Die vier Zeilen in Abschnitt 2 sind vorläufig.
    Chris ersetzt sie, sobald mehr Erfahrung aus Kundengesprächen da ist.
-   Weitere Kandidaten:
+   Weiterer Kandidat:
    - «Ihre Kunden sind zufrieden, aber auf Google steht davon nichts.»
-   - «Ihre Website hat Besucher, aber kaum jemand meldet sich.»
-2. **Über mich:** Vorerst nur Fakten. Chris ergänzt den Abschnitt bei
-   Bedarf in eigenen Worten.
-3. **Fusszeile:** Vorerst ohne LinkedIn und Instagram. Die Links kommen
+2. **Nische:** Die Einstiegs-Überschrift nennt die Branche, sobald mehrere
+   Kunden aus derselben Branche da sind.
+3. **Beispiel:** Abschnitt 4 ist ein Beispiel, kein Kundenfall. Er wird
+   durch einen echten Kundenfall ersetzt, sobald es einen gibt.
+4. **Über mich:** Vorerst nur Fakten. Chris ergänzt den Abschnitt bei
+   Bedarf in eigenen Worten. Das Foto liefert Chris. Noch zu entscheiden:
+   den Satz zur Teilzeit an der Hochschule streichen, nur die Schulungen
+   erwähnen oder so lassen.
+5. **FAQ Datenschutz:** Neu formuliert nach Angabe von Chris (Standard
+   Europa, Schweiz auf Wunsch, DSG und DSGVO). Chris prüft den Wortlaut.
+6. **Fusszeile:** Vorerst ohne LinkedIn und Instagram. Die Links kommen
    dazu, sobald die Profile gepflegt sind.
