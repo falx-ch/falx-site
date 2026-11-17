@@ -157,7 +157,9 @@ Do not invent one.
   shades and tints for text, borders and illustration are open.
 - Volunteered visual preferences (the pixel-art and neo-classical feel,
   bright open space, an Alpine motif, quiet motion) are recorded in
-  `BRIEF.md` and are input for the design phase, not settled here.
+  `BRIEF.md` and are input for the design phase, not settled here. The
+  owner has said the Alpine motif in particular is optional, not a
+  requirement.
 
 ## Evidence on Hand
 
