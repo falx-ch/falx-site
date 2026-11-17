@@ -1,0 +1,427 @@
+---
+import Base from '../layouts/Base.astro';
+import Aqueduct from '../components/Aqueduct.astro';
+import { CAL_LINK } from '../config';
+import { getStrings } from '../i18n';
+
+const t = getStrings(Astro.currentLocale);
+---
+
+<Base title={t.meta.title} description={t.meta.description}>
+  <section class="hero wrap">
+    <h1>{t.hero.heading.map((line) => <span>{line} </span>)}</h1>
+    <div class="hero__act">
+      <p class="lede">{t.hero.text}</p>
+      <div class="cta">
+        <a class="button" href={CAL_LINK}>{t.hero.cta}</a>
+        <p class="hint">{t.hero.hint}</p>
+      </div>
+    </div>
+    <div class="hero__scene">
+      <Aqueduct state="damaged" id="a1" label={t.hero.sceneAlt} />
+    </div>
+  </section>
+
+  <section class="section wrap split">
+    <h2>{t.problem.heading}</h2>
+    <div>
+      <ul class="lines">
+        {t.problem.items.map((item) => <li>{item}</li>)}
+      </ul>
+      <p class="closing">{t.problem.closing}</p>
+    </div>
+  </section>
+
+  <section class="section" id="methode">
+    <div class="wrap split">
+      <div>
+        <h2>{t.method.heading}</h2>
+        <p class="lede intro">{t.method.intro}</p>
+      </div>
+      <div>
+        <ol class="steps">
+          {
+            t.method.steps.map((step) => (
+              <li>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="note">{t.method.note}</p>
+      </div>
+    </div>
+    <div class="wrap band">
+      <Aqueduct state="repair" id="a2" label={t.method.sceneAlt} />
+    </div>
+  </section>
+
+  <section class="example">
+    <div class="wrap section">
+      <h2>{t.example.heading}</h2>
+      <h3 class="example__title">{t.example.title}</h3>
+      <dl class="pair">
+        <div class="pair__before">
+          <dt>{t.example.beforeLabel}</dt>
+          <dd>{t.example.before}</dd>
+        </div>
+        <div class="pair__after">
+          <dt>{t.example.afterLabel}</dt>
+          <dd>{t.example.after}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>{t.work.heading}</h2>
+    <ul class="rows">
+      {
+        t.work.items.map((item) => (
+          <li>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="cta">
+      <a class="button" href={CAL_LINK}>{t.work.cta}</a>
+      <p class="hint">{t.work.hint}</p>
+    </div>
+  </section>
+
+  <section class="section wrap split" id="ueber-mich">
+    <h2>{t.about.heading}</h2>
+    <div class:list={['about', { 'about--photo': t.about.photo }]}>
+      {
+        t.about.photo && (
+          <img src={t.about.photo} alt={t.about.photoAlt} width="480" height="600" loading="lazy" />
+        )
+      }
+      <div class="prose stack">
+        {t.about.paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap split">
+    <h2>{t.faq.heading}</h2>
+    <div class="faq">
+      {
+        t.faq.items.map((item) => (
+          <details>
+            <summary>
+              <span>{item.q}</span>
+            </summary>
+            <p>{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="end wrap">
+    <Aqueduct state="flowing" id="a3" label={t.closing.sceneAlt} />
+    <div class="end__text">
+      <h2>{t.closing.heading}</h2>
+      <div class="cta">
+        <a class="button" href={CAL_LINK}>{t.closing.cta}</a>
+        <p class="hint">{t.closing.text}</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-block: var(--space-4) var(--space-5);
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    grid-template-areas:
+      'head act'
+      'scene scene';
+    gap: var(--space-4) var(--space-5);
+    align-items: end;
+  }
+
+  .hero h1 {
+    grid-area: head;
+  }
+
+  .hero__act {
+    grid-area: act;
+  }
+
+  .hero__scene {
+    grid-area: scene;
+  }
+
+  .hero h1 span {
+    display: block;
+  }
+
+  .hero__act {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .hint {
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-4) var(--space-5);
+    align-items: start;
+  }
+
+  .split > h2,
+  .split > div > h2 {
+    max-width: 18ch;
+  }
+
+  .lines li {
+    font-size: var(--step-1);
+    line-height: 1.3;
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--rule);
+  }
+
+  .lines li:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .closing {
+    margin-top: var(--space-5);
+    max-width: 30ch;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 500;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  .intro {
+    margin-top: var(--space-3);
+    color: var(--text-soft);
+  }
+
+  .steps {
+    counter-reset: step;
+  }
+
+  .steps li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    column-gap: var(--space-2);
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--rule);
+  }
+
+  .steps li::before {
+    content: counter(step);
+    grid-row: span 2;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1;
+    color: var(--navy);
+    font-variant-numeric: lining-nums;
+  }
+
+  .steps p {
+    margin-top: var(--space-1);
+    max-width: 48ch;
+  }
+
+  .note {
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--rule);
+    color: var(--text-soft);
+  }
+
+  .band {
+    margin-top: var(--space-5);
+  }
+
+  .example {
+    background: var(--wash);
+  }
+
+  .example__title {
+    margin-top: var(--space-2);
+    font-size: var(--step-1);
+    color: var(--text-soft);
+  }
+
+  .pair {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-4) var(--space-5);
+    margin-top: var(--space-4);
+    align-items: start;
+  }
+
+  .pair > div {
+    border-top: 2px solid var(--deep);
+    padding-top: var(--space-2);
+  }
+
+  .pair dt {
+    font-weight: 700;
+    margin-bottom: var(--space-1);
+  }
+
+  .pair__before dd {
+    color: var(--text-soft);
+  }
+
+  .pair__after dd {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    line-height: 1.3;
+    max-width: 36ch;
+  }
+
+  .rows {
+    margin-block: var(--space-4);
+  }
+
+  .rows li {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-2) var(--space-5);
+    align-items: baseline;
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--rule);
+  }
+
+  .rows li:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .rows p {
+    max-width: 48ch;
+  }
+
+  .stack > * + * {
+    margin-top: var(--space-2);
+  }
+
+  .about--photo {
+    display: grid;
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .about img {
+    width: 100%;
+    height: auto;
+  }
+
+  .faq details {
+    border-top: 1px solid var(--rule);
+  }
+
+  .faq details:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-block: var(--space-3);
+    font-size: var(--step-1);
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq summary::after {
+    content: '';
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    background:
+      linear-gradient(var(--deep), var(--deep)) center / 100% 2px no-repeat,
+      linear-gradient(var(--deep), var(--deep)) center / 2px 100% no-repeat;
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  .faq details[open] summary::after {
+    transform: rotate(45deg);
+  }
+
+  .faq summary:hover span {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+
+  .faq details p {
+    padding-bottom: var(--space-3);
+    max-width: 62ch;
+  }
+
+  .end {
+    padding-block: var(--space-5) var(--space-6);
+  }
+
+  .end__text {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+  }
+
+  .end__text h2 {
+    font-size: var(--step-3);
+  }
+
+  @media (max-width: 56rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        'head'
+        'scene'
+        'act';
+    }
+
+    .split,
+    .pair,
+    .rows li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pair {
+      gap: var(--space-3);
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .about--photo {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

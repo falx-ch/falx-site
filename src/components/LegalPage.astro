@@ -1,0 +1,46 @@
+---
+// Shared shell for Impressum, Datenschutz and AGB.
+// The legal text itself is supplied by Falx; until then a marked
+// placeholder is shown.
+import Base from '../layouts/Base.astro';
+import { getStrings } from '../i18n';
+
+interface Props {
+  page: 'imprint' | 'privacy' | 'terms';
+}
+
+const { page } = Astro.props;
+const t = getStrings(Astro.currentLocale);
+const entry = t.legal[page];
+---
+
+<Base title={`${entry.title} | ${t.meta.siteName}`} description={entry.description}>
+  <article class="wrap legal">
+    <h1>{entry.title}</h1>
+    <div class="prose">
+      <slot>
+        <p class="placeholder">{t.legal.placeholder}</p>
+      </slot>
+    </div>
+    <p><a href="/">{t.legal.back}</a></p>
+  </article>
+</Base>
+
+<style>
+  .legal {
+    padding-block: var(--space-5) var(--space-6);
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .legal h1 {
+    font-size: var(--step-2);
+  }
+
+  .placeholder {
+    padding: var(--space-3);
+    border: 2px dashed var(--navy);
+    background: var(--wash);
+    font-weight: 600;
+  }
+</style>

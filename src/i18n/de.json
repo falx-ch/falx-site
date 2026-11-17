@@ -1,0 +1,159 @@
+{
+  "meta": {
+    "title": "Falx | Engpässe finden, vereinfachen, automatisieren",
+    "description": "Falx findet heraus, wo Ihr KMU am meisten Zeit und Umsatz verliert, und automatisiert genau diese Stelle. Das Erstgespräch ist kostenlos.",
+    "siteName": "Falx GmbH",
+    "skipLink": "Zum Inhalt springen",
+    "homeLabel": "Falx, zur Startseite"
+  },
+  "nav": {
+    "label": "Hauptnavigation",
+    "method": "So gehen wir vor",
+    "about": "Über mich",
+    "cta": "Engpass finden"
+  },
+  "hero": {
+    "heading": ["Jeder Betrieb hat einen Engpass.", "Wir beheben Ihren."],
+    "text": "Falx findet heraus, wo Ihr KMU am meisten Zeit und Umsatz verliert. Genau dort vereinfachen und automatisieren wir.",
+    "cta": "Engpass finden",
+    "hint": "Kostenloses Gespräch, 30 Minuten.",
+    "sceneAlt": "Gemalte Szene: Ein Aquädukt ist an einem Bogen beschädigt. Das Wasser läuft dort aus und kommt nicht weiter."
+  },
+  "problem": {
+    "heading": "Wo klemmt es bei Ihnen?",
+    "items": [
+      "Anfragen kommen herein, aber die Antwort dauert Tage.",
+      "Offerten gehen raus, und danach fragt niemand mehr nach.",
+      "Rechnungen sind verschickt, aber das Geld kommt nicht.",
+      "Ihre Website hat Besucher, aber kaum jemand meldet sich."
+    ],
+    "closing": "Meistens bremst eine einzige Stelle den ganzen Betrieb. Genau dort setzen\u00a0wir\u00a0an. Jede Woche, die das so bleibt, kostet Sie Aufträge."
+  },
+  "method": {
+    "heading": "Erst vereinfachen, dann automatisieren.",
+    "intro": "Ein umständlicher Ablauf wird nicht besser, nur weil er automatisch läuft.",
+    "steps": [
+      {
+        "title": "Vereinfachen",
+        "text": "Wir gehen den Ablauf mit Ihnen durch und streichen alles Unnötige."
+      },
+      {
+        "title": "Automatisieren",
+        "text": "Was sich wiederholt, erledigt künftig ein System. Wir bauen es mit Ihren bestehenden Programmen."
+      },
+      {
+        "title": "Ausbauen",
+        "text": "Wenn das läuft, kommt der nächste Engpass dran."
+      }
+    ],
+    "note": "KI setzen wir nur dort ein, wo sie etwas bringt.",
+    "sceneAlt": "Gemalte Szene: Am beschädigten Bogen stehen ein Gerüst und ein hölzerner Kran. Ein Stein wird an seinen Platz gehoben."
+  },
+  "example": {
+    "heading": "Ein Beispiel",
+    "title": "Offerten nachfassen",
+    "beforeLabel": "Vorher",
+    "before": "Offerten gehen raus, und niemand fragt nach.",
+    "afterLabel": "Nachher",
+    "after": "Nach 3 und nach 7 Tagen geht automatisch eine freundliche Erinnerung raus. Sie sehen jederzeit, welche Offerten noch offen sind."
+  },
+  "work": {
+    "heading": "So läuft die Zusammenarbeit.",
+    "items": [
+      {
+        "title": "Ehrliche Einschätzung",
+        "text": "Wenn sich Ihr Problem nicht mit einem System lösen lässt, sagen wir Ihnen das."
+      },
+      {
+        "title": "Klare Abmachung",
+        "text": "Vor dem Start steht schriftlich fest, was wir bauen und bis wann."
+      },
+      {
+        "title": "Jede Woche ein Blick aufs Ergebnis",
+        "text": "Einmal pro Woche sehen Sie in 30 Minuten, was schon läuft."
+      }
+    ],
+    "cta": "Engpass finden",
+    "hint": "Kostenloses Gespräch, 30 Minuten."
+  },
+  "about": {
+    "heading": "Über mich",
+    "photo": "",
+    "photoAlt": "Chris Kobler",
+    "paragraphs": [
+      "Ich bin Chris Kobler und arbeite seit 2015 in der Informatik. Angefangen habe ich als Softwareentwickler. Später habe ich Schweizer Firmen beraten und im Onlinehandel gearbeitet. 2024 habe ich Falx gegründet.",
+      "Neben Falx arbeite ich Teilzeit an einer Zürcher Hochschule. Dort betreue ich Geschäftsanwendungen und gebe Schulungen.",
+      "Bei Falx haben Sie vom ersten Gespräch bis zur Übergabe mit mir zu tun."
+    ]
+  },
+  "faq": {
+    "heading": "Häufige Fragen",
+    "items": [
+      {
+        "q": "Was passiert im Erstgespräch?",
+        "a": "Wir gehen Ihren Betrieb in vier Fragen durch. Wie werden Leute auf Sie aufmerksam? Wie schnell werden daraus Anfragen und Termine? Wie werden aus Anfragen bezahlte Aufträge? Und wie oft kommen Kunden wieder? Wo die Zahlen am schwächsten sind, setzen wir an."
+      },
+      {
+        "q": "Was kostet das Erstgespräch?",
+        "a": "Nichts. Es dauert 30 Minuten und verpflichtet Sie zu nichts."
+      },
+      {
+        "q": "Muss ich mich mit Technik auskennen?",
+        "a": "Nein. Sie kennen Ihren Betrieb, wir kümmern uns um die Technik."
+      },
+      {
+        "q": "Brauche ich neue Programme?",
+        "a": "Meistens nicht. Wir verbinden die Programme, die Sie schon haben."
+      },
+      {
+        "q": "Wo sind Sie, und wie treffen wir uns?",
+        "a": "Falx ist in Zürich. Meistens treffen wir uns per Video. Wenn Sie in der Nähe sind, kommen wir gern vorbei."
+      },
+      {
+        "q": "Bauen Sie alles für uns, oder arbeitet unser Team mit?",
+        "a": "Beides geht. Wir bauen alles für Sie. Oder wir bauen gemeinsam mit Ihren Leuten, damit sie später selbst weiterbauen können."
+      },
+      {
+        "q": "Was erhalten wir am Schluss?",
+        "a": "Ein fertiges System, das in Ihrem Betrieb läuft. Dazu alle Zugänge, eine Dokumentation und eine einfache Anleitung. Abgeschlossen ist das Projekt erst, wenn alles so läuft, wie Sie es brauchen. Auf Wunsch betreuen wir das System danach weiter."
+      },
+      {
+        "q": "Wie halten Sie es mit dem Datenschutz?",
+        "a": "Ihre Daten liegen in Europa. Wenn Sie die Schweiz brauchen, richten wir das so ein. Wir richten uns nach dem Schweizer Datenschutzgesetz (revDSG) und der DSGVO (GDPR)."
+      },
+      {
+        "q": "Und nach dem Gespräch?",
+        "a": "Wenn wir einen lösbaren Engpass finden, arbeiten wir einen Vorschlag aus. Den gehen wir in einem zweiten Gespräch mit Ihnen durch. Danach entscheiden Sie, ob wir starten."
+      }
+    ]
+  },
+  "closing": {
+    "heading": "Finden wir Ihren Engpass.",
+    "text": "30 Minuten, kostenlos und unverbindlich.",
+    "cta": "Engpass finden",
+    "sceneAlt": "Gemalte Szene: Das Aquädukt ist wieder ganz. Das Wasser fliesst über die ganze Länge."
+  },
+  "footer": {
+    "company": "Falx GmbH",
+    "label": "Rechtliches",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "terms": "AGB"
+  },
+  "legal": {
+    "placeholder": "PLATZHALTER: Hier fehlt der rechtliche Text. Er wird von Falx eingefügt.",
+    "back": "Zur Startseite",
+    "imprint": {
+      "title": "Impressum",
+      "description": "Impressum der Falx GmbH."
+    },
+    "privacy": {
+      "title": "Datenschutz",
+      "description": "Datenschutzerklärung der Falx GmbH."
+    },
+    "terms": {
+      "title": "AGB",
+      "description": "Allgemeine Geschäftsbedingungen der Falx GmbH."
+    }
+  }
+}

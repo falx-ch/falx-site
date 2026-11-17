@@ -1,0 +1,192 @@
+---
+import '@fontsource-variable/vollkorn';
+import '@fontsource-variable/source-sans-3';
+import vollkornLatin from '@fontsource-variable/vollkorn/files/vollkorn-latin-wght-normal.woff2?url';
+import sourceSansLatin from '@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?url';
+import '../styles/global.css';
+import { CAL_LINK } from '../config';
+import { defaultLocale, getStrings, htmlLang, type Locale } from '../i18n';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const locale = (Astro.currentLocale ?? defaultLocale) as Locale;
+const t = getStrings(locale);
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const shareImage = new URL('/share.jpg', Astro.site);
+---
+
+<!doctype html>
+<html lang={htmlLang[locale]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="preload" href={vollkornLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sourceSansLatin} as="font" type="font/woff2" crossorigin />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#001d3d" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t.meta.siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:locale" content="de_CH" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#inhalt">{t.meta.skipLink}</a>
+
+    <header class="head wrap">
+      <a class="logo" href="/" aria-label={t.meta.homeLabel}>
+        <img src="/logo-dark.svg" alt="" width="333" height="129" />
+      </a>
+      <nav class="nav" aria-label={t.nav.label}>
+        <div class="links">
+          <a class="link" href="/#methode">{t.nav.method}</a>
+          <a class="link" href="/#ueber-mich">{t.nav.about}</a>
+        </div>
+        <a class="button button--small" href={CAL_LINK}>{t.nav.cta}</a>
+      </nav>
+    </header>
+
+    <main id="inhalt">
+      <slot />
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot__in">
+        <div class="foot__brand">
+          <img src="/logo-light.svg" alt="" width="333" height="129" />
+          <p>{t.footer.company}</p>
+        </div>
+        <nav aria-label={t.footer.label}>
+          <ul class="foot__links">
+            <li><a href="/impressum/">{t.footer.imprint}</a></li>
+            <li><a href="/datenschutz/">{t.footer.privacy}</a></li>
+            <li><a href="/agb/">{t.footer.terms}</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-block: var(--space-3);
+  }
+
+  .logo img {
+    height: 2.75rem;
+    width: auto;
+  }
+
+  .logo {
+    display: block;
+    padding-block: 0.25rem;
+  }
+
+  .nav,
+  .links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .link {
+    font-weight: 550;
+    text-decoration: none;
+    padding-block: 0.5rem;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+    transition: background-size 0.3s var(--ease-out);
+  }
+
+  .link:hover {
+    background-size: 100% 1.5px;
+  }
+
+  .foot {
+    background: var(--deep);
+    color: var(--paper);
+    padding-block: var(--space-4);
+  }
+
+  .foot__in {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .foot__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .foot__brand img {
+    height: 2.25rem;
+    width: auto;
+  }
+
+  .foot__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .foot a {
+    display: inline-block;
+    min-width: 2.75rem;
+    padding-block: 0.75rem;
+    text-align: center;
+  }
+
+  .foot a:hover {
+    color: var(--gold);
+  }
+
+  .foot :focus-visible {
+    outline-color: var(--gold);
+  }
+
+  @media (max-width: 44rem) {
+    .head {
+      align-items: flex-start;
+    }
+
+    .nav {
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      row-gap: 0.25rem;
+    }
+
+    .links {
+      order: 2;
+      flex-basis: 100%;
+      justify-content: flex-end;
+      gap: var(--space-3);
+    }
+
+    .link {
+      font-size: var(--step--1);
+      padding-block: 0.7rem;
+    }
+
+    .logo img {
+      height: 2.25rem;
+    }
+  }
+</style>
