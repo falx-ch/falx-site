@@ -99,6 +99,11 @@ Offerten gehen raus, und niemand fragt nach.
 Nach 3 und nach 7 Tagen geht automatisch eine freundliche Erinnerung
 raus. Sie sehen jederzeit, welche Offerten noch offen sind.
 
+**Zeitleiste (neu, zur Durchsicht):**
+- Tag 0: Offerte geht raus
+- Tag 3: Erste Erinnerung
+- Tag 7: Zweite Erinnerung
+
 ---
 
 ## 5. Zusammenarbeit
@@ -221,3 +226,6 @@ Finden wir Ihren Engpass.
    Europa, Schweiz auf Wunsch, DSG und DSGVO). Chris prüft den Wortlaut.
 6. **Fusszeile:** Vorerst ohne LinkedIn und Instagram. Die Links kommen
    dazu, sobald die Profile gepflegt sind.
+7. **Zeitleiste im Beispiel:** Neu. Sie zeigt die Angaben aus «Nachher»
+   (3 und 7 Tage) als drei Schritte. Chris prüft die drei Beschriftungen.
+

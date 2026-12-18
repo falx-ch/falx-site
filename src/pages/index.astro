@@ -5,6 +5,8 @@ import { CAL_LINK } from '../config';
 import { getStrings } from '../i18n';
 
 const t = getStrings(Astro.currentLocale);
+const [aboutOpen, ...aboutRest] = t.about.paragraphs;
+const aboutClose = aboutRest.pop();
 ---
 
 <Base title={t.meta.title} description={t.meta.description}>
@@ -18,49 +20,51 @@ const t = getStrings(Astro.currentLocale);
       </div>
     </div>
     <div class="hero__scene">
-      <Aqueduct state="damaged" id="a1" label={t.hero.sceneAlt} />
+      <Aqueduct id="a1" label={t.hero.sceneAlt} />
     </div>
   </section>
 
-  <section class="section wrap split">
+  <section class="problem section wrap">
     <h2>{t.problem.heading}</h2>
-    <div>
-      <ul class="lines">
-        {t.problem.items.map((item) => <li>{item}</li>)}
-      </ul>
-      <p class="closing">{t.problem.closing}</p>
-    </div>
+    <ul class="pains">
+      {
+        t.problem.items.map((item) => (
+          <li class="reveal">
+            <span class="pains__lead">{item.lead}</span>{' '}
+            <span class="pains__pain">{item.pain}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="problem__closing reveal">{t.problem.closing}</p>
   </section>
 
-  <section class="section" id="methode">
-    <div class="wrap split">
-      <div>
+  <section class="method" id="methode">
+    <div class="wrap">
+      <div class="method__head">
         <h2>{t.method.heading}</h2>
-        <p class="lede intro">{t.method.intro}</p>
+        <p class="lede method__intro">{t.method.intro}</p>
       </div>
-      <div>
-        <ol class="steps">
-          {
-            t.method.steps.map((step) => (
-              <li>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </li>
-            ))
-          }
-        </ol>
-        <p class="note">{t.method.note}</p>
-      </div>
-    </div>
-    <div class="wrap band">
-      <Aqueduct state="repair" id="a2" label={t.method.sceneAlt} />
+      <ol class="steps">
+        {
+          t.method.steps.map((step) => (
+            <li class="reveal">
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="method__note">{t.method.note}</p>
     </div>
   </section>
 
   <section class="example">
-    <div class="wrap section">
-      <h2>{t.example.heading}</h2>
-      <h3 class="example__title">{t.example.title}</h3>
+    <div class="wrap section example__in">
+      <div class="example__head">
+        <h2>{t.example.heading}</h2>
+        <h3 class="example__title">{t.example.title}</h3>
+      </div>
       <dl class="pair">
         <div class="pair__before">
           <dt>{t.example.beforeLabel}</dt>
@@ -71,43 +75,55 @@ const t = getStrings(Astro.currentLocale);
           <dd>{t.example.after}</dd>
         </div>
       </dl>
+      <ol class="timeline" aria-label={t.example.timelineLabel}>
+        {
+          t.example.timeline.map((point) => (
+            <li class="reveal">
+              <span class="timeline__day">{point.day}</span>
+              <span class="timeline__text">{point.text}</span>
+            </li>
+          ))
+        }
+      </ol>
     </div>
   </section>
 
-  <section class="section wrap">
+  <section class="work section wrap">
     <h2>{t.work.heading}</h2>
-    <ul class="rows">
+    <ul class="pillars">
       {
         t.work.items.map((item) => (
-          <li>
+          <li class="reveal">
             <h3>{item.title}</h3>
             <p>{item.text}</p>
           </li>
         ))
       }
     </ul>
-    <div class="cta">
+    <div class="cta work__cta">
       <a class="button" href={CAL_LINK}>{t.work.cta}</a>
       <p class="hint">{t.work.hint}</p>
     </div>
   </section>
 
-  <section class="section wrap split" id="ueber-mich">
+  <section class="about section wrap split" id="ueber-mich">
     <h2>{t.about.heading}</h2>
-    <div class:list={['about', { 'about--photo': t.about.photo }]}>
+    <div class:list={['about__body', { 'about--photo': t.about.photo }]}>
       {
         t.about.photo && (
           <img src={t.about.photo} alt={t.about.photoAlt} width="480" height="600" loading="lazy" />
         )
       }
-      <div class="prose stack">
-        {t.about.paragraphs.map((p) => <p>{p}</p>)}
+      <div class="about__text">
+        <p class="lede about__open">{aboutOpen}</p>
+        {aboutRest.map((p) => <p class="prose">{p}</p>)}
+        {aboutClose && <p class="about__close reveal">{aboutClose}</p>}
       </div>
     </div>
   </section>
 
-  <section class="section wrap split">
-    <h2>{t.faq.heading}</h2>
+  <section class="faq-section section wrap split">
+    <h2 class="faq__heading">{t.faq.heading}</h2>
     <div class="faq">
       {
         t.faq.items.map((item) => (
@@ -122,12 +138,11 @@ const t = getStrings(Astro.currentLocale);
     </div>
   </section>
 
-  <section class="end wrap">
-    <Aqueduct state="flowing" id="a3" label={t.closing.sceneAlt} />
-    <div class="end__text">
+  <section class="end">
+    <div class="wrap end__in">
       <h2>{t.closing.heading}</h2>
       <div class="cta">
-        <a class="button" href={CAL_LINK}>{t.closing.cta}</a>
+        <a class="button button--onDark" href={CAL_LINK}>{t.closing.cta}</a>
         <p class="hint">{t.closing.text}</p>
       </div>
     </div>
@@ -135,10 +150,7 @@ const t = getStrings(Astro.currentLocale);
 </Base>
 
 <style>
-  .hero {
-    padding-block: var(--space-4) var(--space-5);
-  }
-
+  /* Hero */
   .hero {
     display: grid;
     grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
@@ -147,18 +159,11 @@ const t = getStrings(Astro.currentLocale);
       'scene scene';
     gap: var(--space-4) var(--space-5);
     align-items: end;
+    padding-block: var(--space-4) var(--space-5);
   }
 
   .hero h1 {
     grid-area: head;
-  }
-
-  .hero__act {
-    grid-area: act;
-  }
-
-  .hero__scene {
-    grid-area: scene;
   }
 
   .hero h1 span {
@@ -166,10 +171,16 @@ const t = getStrings(Astro.currentLocale);
   }
 
   .hero__act {
+    grid-area: act;
     display: grid;
     gap: var(--space-3);
   }
 
+  .hero__scene {
+    grid-area: scene;
+  }
+
+  /* Shared */
   .cta {
     display: flex;
     flex-wrap: wrap;
@@ -178,7 +189,6 @@ const t = getStrings(Astro.currentLocale);
   }
 
   .hint {
-    color: var(--text);
     line-height: 1.3;
   }
 
@@ -189,91 +199,157 @@ const t = getStrings(Astro.currentLocale);
     align-items: start;
   }
 
-  .split > h2,
-  .split > div > h2 {
+  .split > h2 {
     max-width: 18ch;
   }
 
-  .lines li {
-    font-size: var(--step-1);
-    line-height: 1.3;
-    padding-block: var(--space-3);
-    border-top: 1px solid var(--rule);
+  /* Problem: four pains, each with the painful half marked in gold */
+  .problem {
+    padding-block: var(--space-6) var(--space-5);
   }
 
-  .lines li:last-child {
-    border-bottom: 1px solid var(--rule);
+  .problem h2 {
+    font-size: var(--step-3);
+    max-width: 14ch;
   }
 
-  .closing {
+  .pains {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-5);
     margin-top: var(--space-5);
-    max-width: 30ch;
+  }
+
+  .pains li {
+    padding-block: var(--space-3) var(--space-4);
+    border-top: 1px solid var(--rule);
+    font-size: var(--step-1);
+    line-height: 1.4;
+    max-width: 31ch;
+  }
+
+  .pains__lead {
+    color: var(--text-soft);
+  }
+
+  .pains__pain {
+    color: var(--deep);
+    font-weight: 600;
+    background: linear-gradient(var(--gold), var(--gold)) 0 88% / 100% 0.42em no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .problem__closing {
+    margin: var(--space-5) 0 0;
+    max-width: 40ch;
+    padding-top: var(--space-3);
+    border-top: 2px solid var(--deep);
     font-family: var(--font-display);
     font-size: var(--step-2);
     font-weight: 500;
-    line-height: 1.3;
+    line-height: 1.25;
     text-wrap: balance;
   }
 
-  .intro {
-    margin-top: var(--space-3);
-    color: var(--text-soft);
+  /* Method: the one dark band, three steps along a gold channel line */
+  .method {
+    background: var(--deep);
+    color: var(--paper);
+    padding-block: var(--space-6);
+  }
+
+  .method__head {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-3) var(--space-5);
+    align-items: end;
+  }
+
+  .method h2 {
+    font-size: var(--step-3);
+    max-width: 16ch;
+  }
+
+  .method__intro {
+    color: var(--on-dark-soft);
   }
 
   .steps {
     counter-reset: step;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-5);
+    margin-top: var(--space-5);
   }
 
   .steps li {
     counter-increment: step;
-    display: grid;
-    grid-template-columns: 3.5rem minmax(0, 1fr);
-    column-gap: var(--space-2);
-    padding-block: var(--space-3);
-    border-top: 1px solid var(--rule);
+    position: relative;
+    padding-top: var(--space-4);
+    border-top: 1px solid rgb(255 214 10 / 0.6);
+  }
+
+  .steps li::after {
+    content: '';
+    position: absolute;
+    top: -0.375rem;
+    left: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    background: var(--gold);
   }
 
   .steps li::before {
     content: counter(step);
-    grid-row: span 2;
+    display: block;
+    margin-bottom: var(--space-2);
     font-family: var(--font-display);
-    font-size: var(--step-2);
+    font-size: var(--step-3);
     line-height: 1;
-    color: var(--navy);
+    color: var(--gold);
     font-variant-numeric: lining-nums;
   }
 
+  .steps h3 {
+    font-size: var(--step-2);
+  }
+
   .steps p {
-    margin-top: var(--space-1);
-    max-width: 48ch;
+    margin-top: var(--space-2);
+    max-width: 34ch;
+    color: var(--on-dark-soft);
   }
 
-  .note {
-    padding-top: var(--space-3);
-    border-top: 1px solid var(--rule);
-    color: var(--text-soft);
-  }
-
-  .band {
+  .method__note {
     margin-top: var(--space-5);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--on-dark-rule);
+    font-size: var(--step-1);
+    line-height: 1.4;
   }
 
+  /* Example: before, after, and the reminder rhythm as a timeline */
   .example {
     background: var(--wash);
   }
 
+  .example__in {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: var(--space-5);
+    align-items: start;
+  }
+
   .example__title {
     margin-top: var(--space-2);
-    font-size: var(--step-1);
     color: var(--text-soft);
   }
 
   .pair {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: var(--space-4) var(--space-5);
-    margin-top: var(--space-4);
-    align-items: start;
+    gap: var(--space-4);
   }
 
   .pair > div {
@@ -291,35 +367,125 @@ const t = getStrings(Astro.currentLocale);
   }
 
   .pair__after dd {
+    font-variant-numeric: lining-nums;
     font-family: var(--font-display);
     font-size: var(--step-1);
     line-height: 1.3;
     max-width: 36ch;
   }
 
-  .rows {
-    margin-block: var(--space-4);
+  .timeline {
+    grid-column: 1 / -1;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
   }
 
-  .rows li {
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 0.4375rem;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--navy);
+  }
+
+  .timeline li {
+    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: var(--space-2) var(--space-5);
-    align-items: baseline;
-    padding-block: var(--space-3);
+    gap: var(--space-1);
+    padding-top: var(--space-4);
+  }
+
+  .timeline li::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1rem;
+    height: 1rem;
+    background: var(--deep);
+    border: 2px solid var(--deep);
+  }
+
+  .timeline li:first-child::before {
+    background: var(--wash);
+  }
+
+  .timeline__day {
+    font-variant-numeric: lining-nums;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  /* Work: three promises, stepped down like a stair */
+  .work {
+    padding-block: var(--space-6) var(--space-5);
+  }
+
+  .work h2 {
+    max-width: 18ch;
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-5);
+    margin-top: var(--space-5);
+  }
+
+  .pillars li {
+    padding-top: var(--space-3);
+    border-top: 2px solid var(--deep);
+  }
+
+  .pillars li:nth-child(2) {
+    margin-top: var(--space-4);
+  }
+
+  .pillars li:nth-child(3) {
+    margin-top: calc(var(--space-4) * 2);
+  }
+
+  .pillars p {
+    margin-top: var(--space-2);
+    max-width: 34ch;
+  }
+
+  .work__cta {
+    margin-top: var(--space-4);
+  }
+
+  /* About */
+  .about,
+  .faq-section {
     border-top: 1px solid var(--rule);
   }
 
-  .rows li:last-child {
-    border-bottom: 1px solid var(--rule);
+  .about__text {
+    display: grid;
+    gap: var(--space-3);
   }
 
-  .rows p {
-    max-width: 48ch;
+  /* 44ch of the 19px body size, so lead and body share one right edge */
+  .about__open,
+  .about__text .prose {
+    max-width: 26rem;
   }
 
-  .stack > * + * {
-    margin-top: var(--space-2);
+  .about__close {
+    margin-top: var(--space-3);
+    max-width: 26ch;
+    padding-left: var(--space-3);
+    border-left: 2px solid var(--deep);
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.2;
+    text-wrap: balance;
   }
 
   .about--photo {
@@ -329,9 +495,15 @@ const t = getStrings(Astro.currentLocale);
     align-items: start;
   }
 
-  .about img {
+  .about--photo img {
     width: 100%;
     height: auto;
+  }
+
+  /* FAQ: the heading stays in view while the questions scroll */
+  .faq__heading {
+    position: sticky;
+    top: var(--space-4);
   }
 
   .faq details {
@@ -385,18 +557,46 @@ const t = getStrings(Astro.currentLocale);
     max-width: 62ch;
   }
 
+  /* Closing: navy band, the largest type on the page, gold button */
   .end {
-    padding-block: var(--space-5) var(--space-6);
+    background: var(--navy);
+    color: var(--paper);
+    padding-block: var(--space-6);
   }
 
-  .end__text {
+  .end__in {
     display: grid;
-    gap: var(--space-4);
-    margin-top: var(--space-5);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-4) var(--space-5);
+    align-items: end;
   }
 
-  .end__text h2 {
-    font-size: var(--step-3);
+  .end h2 {
+    font-size: var(--step-4);
+    max-width: 12ch;
+  }
+
+  .end :focus-visible {
+    outline-color: var(--gold);
+  }
+
+  /* Highlighter draws in as the line scrolls into view */
+  @keyframes mark {
+    from {
+      background-size: 0% 0.42em;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .pains__pain {
+        animation-name: mark;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 60% cover 45%;
+      }
+    }
   }
 
   @media (max-width: 56rem) {
@@ -409,13 +609,57 @@ const t = getStrings(Astro.currentLocale);
     }
 
     .split,
+    .method__head,
+    .example__in,
     .pair,
-    .rows li {
+    .end__in {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .pair {
+    .pains,
+    .steps,
+    .pillars {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pains li {
+      max-width: none;
+    }
+
+    .steps {
+      gap: var(--space-4);
+    }
+
+    .pillars li:nth-child(n) {
+      margin-top: 0;
+    }
+
+    .faq__heading {
+      position: static;
+    }
+
+    .problem__closing {
+      margin-left: 0;
+    }
+
+    /* Timeline runs down the left edge on narrow screens */
+    .timeline {
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--space-3);
+    }
+
+    .timeline::before {
+      top: 0;
+      bottom: 0;
+      left: 0.4375rem;
+      right: auto;
+      width: 2px;
+      height: auto;
+    }
+
+    .timeline li {
+      padding-top: 0;
+      padding-left: var(--space-4);
     }
   }
 

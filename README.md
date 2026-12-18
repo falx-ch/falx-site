@@ -46,7 +46,7 @@ not part of the build.
 | `src/i18n/de.json` | All visible text of the site, in German. |
 | `src/pages/` | The pages: `index.astro` and the legal pages. |
 | `src/layouts/Base.astro` | Page frame: head, header, footer. |
-| `src/components/Aqueduct.astro` | The painted aqueduct, drawn in code, in three states. |
+| `src/components/Aqueduct.astro` | The painted aqueduct, drawn in code, shown once in the hero. |
 | `src/styles/global.css` | Design tokens and base styles. |
 | `public/` | Logo files, favicon and the share image. |
 | `PRODUCT.md`, `BRIEF.md` | Product and design context. |

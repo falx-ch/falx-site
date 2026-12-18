@@ -22,10 +22,10 @@
   "problem": {
     "heading": "Wo klemmt es bei Ihnen?",
     "items": [
-      "Anfragen kommen herein, aber die Antwort dauert Tage.",
-      "Offerten gehen raus, und danach fragt niemand mehr nach.",
-      "Rechnungen sind verschickt, aber das Geld kommt nicht.",
-      "Ihre Website hat Besucher, aber kaum jemand meldet sich."
+      { "lead": "Anfragen kommen herein,", "pain": "aber die Antwort dauert Tage." },
+      { "lead": "Offerten gehen raus,", "pain": "und danach fragt niemand mehr nach." },
+      { "lead": "Rechnungen sind verschickt,", "pain": "aber das Geld kommt nicht." },
+      { "lead": "Ihre Website hat Besucher,", "pain": "aber kaum jemand meldet sich." }
     ],
     "closing": "Meistens bremst eine einzige Stelle den ganzen Betrieb. Genau dort setzen\u00a0wir\u00a0an. Jede Woche, die das so bleibt, kostet Sie Aufträge."
   },
@@ -46,8 +46,7 @@
         "text": "Wenn das läuft, kommt der nächste Engpass dran."
       }
     ],
-    "note": "KI setzen wir nur dort ein, wo sie etwas bringt.",
-    "sceneAlt": "Gemalte Szene: Am beschädigten Bogen stehen ein Gerüst und ein hölzerner Kran. Ein Stein wird an seinen Platz gehoben."
+    "note": "KI setzen wir nur dort ein, wo sie etwas bringt."
   },
   "example": {
     "heading": "Ein Beispiel",
@@ -55,7 +54,13 @@
     "beforeLabel": "Vorher",
     "before": "Offerten gehen raus, und niemand fragt nach.",
     "afterLabel": "Nachher",
-    "after": "Nach 3 und nach 7 Tagen geht automatisch eine freundliche Erinnerung raus. Sie sehen jederzeit, welche Offerten noch offen sind."
+    "after": "Nach 3 und nach 7 Tagen geht automatisch eine freundliche Erinnerung raus. Sie sehen jederzeit, welche Offerten noch offen sind.",
+    "timelineLabel": "Ablauf nach dem Versand einer Offerte",
+    "timeline": [
+      { "day": "Tag 0", "text": "Offerte geht raus" },
+      { "day": "Tag 3", "text": "Erste Erinnerung" },
+      { "day": "Tag 7", "text": "Zweite Erinnerung" }
+    ]
   },
   "work": {
     "heading": "So läuft die Zusammenarbeit.",
@@ -130,8 +135,7 @@
   "closing": {
     "heading": "Finden wir Ihren Engpass.",
     "text": "30 Minuten, kostenlos und unverbindlich.",
-    "cta": "Engpass finden",
-    "sceneAlt": "Gemalte Szene: Das Aquädukt ist wieder ganz. Das Wasser fliesst über die ganze Länge."
+    "cta": "Engpass finden"
   },
   "footer": {
     "company": "Falx GmbH",

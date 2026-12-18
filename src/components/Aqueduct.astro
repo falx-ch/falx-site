@@ -1,15 +1,14 @@
 ---
-// The painted aqueduct. One drawing, three states down the page:
-// "damaged" (water spills at the broken arch), "repair" (scaffold and
-// wooden crane), "flowing" (water runs the whole length).
+// The painted aqueduct, shown once in the hero. One arch is broken: the
+// blue water runs along the channel, spills through the gap and pools in
+// the wheat field below. The water is kept out of the grain overlay so it
+// stays clear and reads as water.
 interface Props {
-  state: 'damaged' | 'repair' | 'flowing';
   label: string;
   id: string;
 }
 
-const { state, label, id } = Astro.props;
-const broken = state !== 'flowing';
+const { label, id } = Astro.props;
 
 const GROUND = 610;
 const centres = Array.from({ length: 9 }, (_, i) => i * 200);
@@ -18,8 +17,29 @@ const wall =
   centres
     .map((c) => `M${c - 75} ${GROUND}V420A75 75 0 0 1 ${c + 75} 420V${GROUND}Z`)
     .join(' ');
-const waterEnd = state === 'damaged' ? 744 : state === 'repair' ? 566 : 1620;
+const WATER_END = 744;
 const f = (name: string) => `url(#${id}-${name})`;
+
+// Shapes reused in the scene and in the grain mask.
+const hill = 'M-20 470L220 380L480 450L800 330L1080 450L1320 390L1620 440V640H-20Z';
+const field = 'M-20 604C300 588 700 596 1000 602C1300 608 1500 598 1620 592V740H-20Z';
+const spill =
+  'M700 238H748C782 240 800 262 806 300L824 592C825 602 838 608 858 612H712C740 608 758 602 760 592L754 312C752 282 748 258 736 252H700Z';
+const pool =
+  'M628 620C672 606 756 602 830 604C904 606 970 610 1000 620C968 634 884 640 800 638C724 638 664 632 628 620Z';
+const puddles = [
+  { cx: 672, cy: 630, rx: 44, ry: 6, o: 0.8 },
+  { cx: 944, cy: 634, rx: 40, ry: 5, o: 0.7 },
+  { cx: 566, cy: 626, rx: 24, ry: 4, o: 0.55 },
+  { cx: 1046, cy: 630, rx: 20, ry: 3, o: 0.5 },
+];
+// Furrows in the wheat field, drawn as thin darker-gold strokes.
+const furrows = [
+  'M-20 640C260 626 560 632 860 646',
+  'M380 664C700 650 1040 652 1300 664',
+  'M960 636C1200 626 1420 622 1620 618',
+  'M120 690C420 676 760 680 1040 694',
+];
 ---
 
 <div class="scene" role="img" aria-label={label}>
@@ -33,13 +53,13 @@ const f = (name: string) => `url(#${id}-${name})`;
         <stop offset="0" stop-color="#ffffff"></stop>
         <stop offset="1" stop-color="#cfdaea"></stop>
       </linearGradient>
-      <linearGradient id={`${id}-field`} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#3a7bb8"></stop>
-        <stop offset="1" stop-color="#174f8a"></stop>
+      <linearGradient id={`${id}-wheat`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffd60a"></stop>
+        <stop offset="1" stop-color="#e0a800"></stop>
       </linearGradient>
-      <linearGradient id={`${id}-gold`} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#ffe45c"></stop>
-        <stop offset="1" stop-color="#f0bf00"></stop>
+      <linearGradient id={`${id}-water`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3aa4ff"></stop>
+        <stop offset="1" stop-color="#0f6fd6"></stop>
       </linearGradient>
       <filter id={`${id}-rough`} x="-5%" y="-5%" width="110%" height="110%">
         <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4"></feTurbulence>
@@ -63,12 +83,27 @@ const f = (name: string) => `url(#${id}-${name})`;
       </filter>
       <mask id={`${id}-gap`} maskUnits="userSpaceOnUse" x="-20" y="0" width="1640" height="720">
         <rect x="-20" width="1640" height="720" fill="#fff"></rect>
-        {broken && (
-          <polygon
-            points="722,216 744,262 730,298 754,330 768,368 832,368 848,330 872,298 858,262 880,216"
-            fill="#000"
-          />
-        )}
+        <polygon
+          points="722,216 744,262 730,298 754,330 768,368 832,368 848,330 872,298 858,262 880,216"
+          fill="#000"
+        ></polygon>
+      </mask>
+      <!-- Where the grain falls: full on sky, stone and trees, softened on
+           the wheat field so it stays golden, and none on the water. -->
+      <!-- Keeps the displaced edge of the waterfall from rising above the
+           channel surface (y 238), which left a step at the join. -->
+      <clipPath id={`${id}-waterclip`} clipPathUnits="userSpaceOnUse">
+        <rect x="-20" y="238" width="1640" height="502"></rect>
+      </clipPath>
+      <mask id={`${id}-grainmask`} maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="720">
+        <rect width="1600" height="720" fill="#fff"></rect>
+        <path d={field} fill="#8a8a8a"></path>
+        <g fill="#000" filter={f('edge')}>
+          <rect x="-20" y="236" width={WATER_END + 20} height="18"></rect>
+          <path d={spill}></path>
+          <path d={pool}></path>
+          {puddles.map((p) => <ellipse cx={p.cx} cy={p.cy} rx={p.rx + 2} ry={p.ry + 2} />)}
+        </g>
       </mask>
     </defs>
 
@@ -82,23 +117,17 @@ const f = (name: string) => `url(#${id}-${name})`;
       <ellipse cx="1260" cy="118" rx="90" ry="42"></ellipse>
     </g>
 
-    <path
-      d="M-20 470L220 380L480 450L760 370L1040 450L1320 390L1620 440V640H-20Z"
-      fill="#5f97cc"
-      opacity="0.75"
-      filter={f('rough')}
-    ></path>
+    <path d={hill} fill="#fbe9a0" filter={f('rough')}></path>
 
     <g filter={f('leaf')}>
       <g fill="#0b4a80">
         <circle cx="120" cy="520" r="120"></circle>
-        <circle cx="520" cy="540" r="100"></circle>
-        <circle cx="1080" cy="530" r="110"></circle>
+        <circle cx="500" cy="540" r="96"></circle>
+        <circle cx="1100" cy="530" r="104"></circle>
         <circle cx="1500" cy="520" r="120"></circle>
       </g>
       <g fill="#003566">
         <circle cx="300" cy="560" r="90"></circle>
-        <circle cx="720" cy="570" r="70"></circle>
         <circle cx="1290" cy="565" r="90"></circle>
       </g>
       <g fill="#001d3d">
@@ -116,133 +145,86 @@ const f = (name: string) => `url(#${id}-${name})`;
         <rect x="-20" y="296" width="1640" height="8" fill="#b9c8dd"></rect>
         <rect x="-20" y="250" width="1640" height="20" fill="#dfe7f2"></rect>
       </g>
-      <rect x="-20" y="238" width={waterEnd + 20} height="14" fill={f('gold')}></rect>
+      <!-- Same colour as the top of the waterfall gradient (#3aa4ff), so the
+           channel and the falling water read as one body of water. -->
+      <rect x="-20" y="238" width={WATER_END + 20} height="14" fill="#3aa4ff"></rect>
+      <rect x="-20" y="238" width={WATER_END + 20} height="3" fill="#bfe3ff"></rect>
     </g>
 
-    {state === 'flowing' && (
-      <path
-        d="M724 252H878L870 300L856 336L840 368H760L746 336L732 300Z"
-        fill="#ffffff"
-        opacity="0.6"
-        filter={f('edge')}
-      />
-    )}
+    <path d={field} fill={f('wheat')} filter={f('rough')}></path>
 
-    {state === 'repair' && (
-      <g filter={f('edge')}>
-        <path d="M556 224h20v50h-20z" fill="#001d3d" />
-        <g stroke="#001d3d" stroke-linecap="round" fill="none">
-          <g stroke-width="13">
-            <path d="M712 612V292M888 612V292" />
-            <path d="M700 524H900M700 424H900M700 332H900" />
-          </g>
-          <path d="M712 524L888 424M712 424L888 332" stroke-width="8" />
-          <g stroke-width="17">
-            <path d="M926 612L822 150M1040 612L822 150" />
-            <path d="M900 470H1006" />
-          </g>
-          <circle cx="1004" cy="512" r="84" stroke-width="13" />
-          <circle cx="1004" cy="512" r="58" stroke-width="5" />
-          <path
-            d="M1004 428V596M920 512H1088M945 453L1063 571M945 571L1063 453"
-            stroke-width="6"
-          />
-          <path d="M822 150L1004 512" stroke-width="4" />
-          <path d="M818 158L812 198" stroke-width="4" />
-        </g>
-        <g fill="#001d3d">
-          <circle cx="822" cy="150" r="15" />
-          <circle cx="1004" cy="512" r="12" />
-          <circle cx="712" cy="424" r="9" />
-          <circle cx="888" cy="424" r="9" />
-          <circle cx="712" cy="524" r="9" />
-          <circle cx="888" cy="524" r="9" />
-          <circle cx="712" cy="332" r="9" />
-          <circle cx="888" cy="332" r="9" />
-        </g>
-        <path d="M772 198h78l4 38h-86z" fill="#a9bbd3" transform="translate(5 5)" />
-        <path d="M772 198h78l4 38h-86z" fill="#eef3f9" />
-      </g>
-    )}
+    <g fill="none" stroke="#c99400" stroke-width="3" stroke-linecap="round" opacity="0.55" filter={f('rough')}>
+      {furrows.map((d) => <path d={d} />)}
+    </g>
 
+    <g clip-path={f('waterclip')}>
+    <g fill={f('water')} filter={f('edge')}>
+      <path d={spill}></path>
+      <path d={pool}></path>
+    </g>
+    <!-- Surface highlight carries on from the channel, over the broken lip
+         and down the outside of the waterfall. -->
     <path
-      d="M-20 604C300 588 700 596 1000 602C1300 608 1500 598 1620 592V740H-20Z"
-      fill={f('field')}
-      filter={f('rough')}
+      d="M-20 239.5H746C776 240.5 793 256 798.5 286C801 300 802 314 802.5 330"
+      fill="none"
+      stroke="#bfe3ff"
+      stroke-width="3"
+      stroke-linecap="round"
     ></path>
+    <g fill={f('water')} filter={f('edge')}>
+      <circle cx="748" cy="590" r="5"></circle>
+      <circle cx="842" cy="586" r="4"></circle>
+      <circle cx="732" cy="600" r="3"></circle>
+      <circle cx="868" cy="598" r="5"></circle>
+    </g>
+    </g>
+    <g fill="#1279e0" filter={f('edge')}>
+      {puddles.map((p) => <ellipse cx={p.cx} cy={p.cy} rx={p.rx} ry={p.ry} opacity={p.o} />)}
+    </g>
 
-    {state === 'damaged' && (
-      <>
-        <g fill={f('gold')} filter={f('edge')}>
-          <path d="M700 238H748C782 240 800 262 806 300L824 592C825 602 838 608 858 612H712C740 608 758 602 760 592L754 312C752 282 748 258 736 252H700Z" />
-          <path d="M628 620C672 606 756 602 830 604C904 606 970 610 1000 620C968 634 884 640 800 638C724 638 664 632 628 620Z" />
-          <circle cx="748" cy="590" r="5" />
-          <circle cx="842" cy="586" r="4" />
-          <circle cx="732" cy="600" r="3" />
-          <circle cx="868" cy="598" r="5" />
-        </g>
-        <g fill={f('gold')} filter={f('edge')}>
-          <ellipse cx="672" cy="630" rx="44" ry="6" opacity="0.7" />
-          <ellipse cx="944" cy="634" rx="40" ry="5" opacity="0.6" />
-          <ellipse cx="566" cy="626" rx="24" ry="4" opacity="0.45" />
-          <ellipse cx="1046" cy="630" rx="20" ry="3" opacity="0.4" />
-        </g>
-        <g filter={f('edge')}>
-          <g fill="#a9bbd3" transform="translate(4 4)">
-            <path d="M904 612l8-26 40 6-4 22z" />
-            <path d="M960 616l6-18 34 2 2 16z" />
-            <path d="M876 620l4-14 22 2-2 13z" />
-          </g>
-          <g fill="#eef3f9">
-            <path d="M904 612l8-26 40 6-4 22z" />
-            <path d="M960 616l6-18 34 2 2 16z" />
-            <path d="M876 620l4-14 22 2-2 13z" />
-          </g>
-        </g>
-      </>
-    )}
-
-    {state === 'repair' && (
-      <g filter={f('edge')}>
-        <g fill="#a9bbd3" transform="translate(4 4)">
-          <path d="M1110 588h52v26h-52zM1166 588h52v26h-52zM1138 562h52v26h-52z" />
-        </g>
-        <path d="M1110 588h52v26h-52zM1166 588h52v26h-52zM1138 562h52v26h-52z" fill="#eef3f9" />
+    <g filter={f('edge')}>
+      <g fill="#a9bbd3" transform="translate(4 4)">
+        <path d="M904 612l8-26 40 6-4 22z"></path>
+        <path d="M960 616l6-18 34 2 2 16z"></path>
+        <path d="M876 620l4-14 22 2-2 13z"></path>
       </g>
-    )}
+      <g fill="#eef3f9">
+        <path d="M904 612l8-26 40 6-4 22z"></path>
+        <path d="M960 616l6-18 34 2 2 16z"></path>
+        <path d="M876 620l4-14 22 2-2 13z"></path>
+      </g>
+    </g>
 
     <g fill="#001d3d" filter={f('leaf')}>
       <path d="M-20 720V650C80 626 220 640 320 690C350 704 370 714 380 720Z"></path>
       <path d="M1620 720V640C1520 626 1400 646 1310 690C1280 704 1262 714 1250 720Z"></path>
     </g>
 
-    <rect width="1600" height="720" filter={f('grain')} opacity="0.5"></rect>
+    <rect width="1600" height="720" filter={f('grain')} opacity="0.5" mask={f('grainmask')}></rect>
     <rect width="1600" height="720" filter={f('light')} opacity="0.3"></rect>
   </svg>
 
   <svg class="life" viewBox="0 0 1600 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    {state === 'damaged' && (
-      <g class="shimmer" fill="none" stroke="#fff6bf" stroke-linecap="round">
-        <path
-          d="M752 252C770 262 784 284 788 320C792 400 794 480 800 560"
-          stroke-width="3"
-          stroke-dasharray="70 22 30 46 18 60"
-          style="--len: -246px; --dur: 7s"
-        />
-        <path
-          d="M768 270C786 290 798 320 800 380C802 450 806 520 812 588"
-          stroke-width="2.5"
-          stroke-dasharray="40 36 90 20"
-          style="--len: -186px; --dur: 5.5s"
-        />
-        <path
-          d="M742 300C750 380 756 470 764 580"
-          stroke-width="2"
-          stroke-dasharray="24 50 60 30"
-          style="--len: -164px; --dur: 5s"
-        />
-      </g>
-    )}
+    <g class="shimmer" fill="none" stroke="#e3f3ff" stroke-linecap="round">
+      <path
+        d="M752 252C770 262 784 284 788 320C792 400 794 480 800 560"
+        stroke-width="3"
+        stroke-dasharray="70 22 30 46 18 60"
+        style="--len: -246px; --dur: 7s"
+      ></path>
+      <path
+        d="M768 270C786 290 798 320 800 380C802 450 806 520 812 588"
+        stroke-width="2.5"
+        stroke-dasharray="40 36 90 20"
+        style="--len: -186px; --dur: 5.5s"
+      ></path>
+      <path
+        d="M742 300C750 380 756 470 764 580"
+        stroke-width="2"
+        stroke-dasharray="24 50 60 30"
+        style="--len: -164px; --dur: 5s"
+      ></path>
+    </g>
     <g class="birds" fill="none" stroke="#fbfbfd" stroke-width="3" stroke-linecap="round">
       <path d="M0 170q9-10 18 0q9-10 18 0"></path>
       <path d="M52 196q8-9 16 0q8-9 16 0"></path>
@@ -301,7 +283,7 @@ const f = (name: string) => `url(#${id}-${name})`;
 
   @media (max-width: 40rem) {
     .scene {
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 4 / 3;
     }
   }
 
