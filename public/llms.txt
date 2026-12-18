@@ -1,0 +1,30 @@
+# Falx GmbH
+
+> Falx GmbH is a small, owner-led firm near Zürich that helps Swiss KMU (small and medium-sized businesses) simplify and automate their processes. Falx finds the one place where a business loses the most time and revenue, then simplifies and automates exactly that step.
+
+Falx GmbH is based in Bülach, Switzerland, and works from Zürich. Meetings are usually held by video; clients in the Zürich region can also meet in person. The website is in German.
+
+## Approach
+
+- Falx works on the bottleneck, not on processes in general.
+- The method has three steps: simplify first, then automate, then extend ("Vereinfachen", "Automatisieren", "Ausbauen").
+- Recurring work is handled by a system built with the programs the client already uses.
+- AI is used only where it helps.
+
+## First call
+
+- The first call is free, takes 30 minutes, and is without obligation.
+- In the call, Falx goes through the business with four questions: how people notice the business, how quickly that turns into enquiries and appointments, how enquiries turn into paid orders, and how often customers come back. The work starts where the numbers are weakest.
+- If a solvable bottleneck is found, Falx prepares a proposal and goes through it in a second meeting. The client then decides whether to start.
+- Booking: [Book a call](https://cal.com/chrispkobler/discovery)
+
+## Pages
+
+- [Home](https://falx.ch/): the offer, the method, an example, how the collaboration works, about Chris Kobler, and frequently asked questions.
+- [Impressum](https://falx.ch/impressum/): legal notice of Falx GmbH.
+- [Datenschutz](https://falx.ch/datenschutz/): privacy policy of Falx GmbH.
+- [AGB](https://falx.ch/agb/): terms of service of Falx GmbH.
+
+## Contact
+
+- Email (legal): [legal@falx.ch](mailto:legal@falx.ch)

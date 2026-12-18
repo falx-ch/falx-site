@@ -2,4 +2,28 @@
 import LegalPage from '../components/LegalPage.astro';
 ---
 
-<LegalPage page="imprint" />
+{/*
+  Legal text taken verbatim from the current live site, https://falx.ch/legal/legal-notice
+  (fetched 2026-12-18). The live text is in English; it is kept unchanged.
+  Only markup changed: the live page title and breadcrumb are dropped
+  because the page already has its German h1, and empty spacer lines
+  are removed.
+*/}
+<LegalPage page="imprint">
+  <div class="legal-text" lang="en">
+    <p class="legal-meta">Legal Notice<br />Last updated<br />November 26, 2025</p>
+    <h2>Information according to Art. 3 Para. 1 lit. s UWG</h2>
+    <h2>Adress</h2>
+    <p>Falx GmbH<br />Gussstrasse 6<br />8180 Bülach<br />Switzerland</p>
+    <h2>Contact</h2>
+    <p>E-Mail: <a href="mailto:legal@falx.ch">legal@falx.ch</a></p>
+    <h2>Authorized representative(s)</h2>
+    <p>Christopher Kobler</p>
+    <h2>Commercial register entry</h2>
+    <p>Registered company name: Falx GmbH<br />Enterprise identification number (UID): CHE-330.745.750</p>
+    <h2>Disclaimer</h2>
+    <p>The author assumes no responsibility for the correctness, accuracy, timeliness, reliability and completeness of the information. Claims for damages against the author due to material or immaterial damage arising from access to or use or non-use of the published information, through misuse of the connection or through technical malfunctions are excluded. All offers are non-binding.</p>
+    <h2>Disclaimer for links</h2>
+    <p>References and links to third-party websites are outside our area of responsibility. Any responsibility for such websites is disclaimed. Access to and use of such websites is at the user's own risk.</p>
+  </div>
+</LegalPage>

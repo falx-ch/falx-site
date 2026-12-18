@@ -2,4 +2,177 @@
 import LegalPage from '../components/LegalPage.astro';
 ---
 
-<LegalPage page="privacy" />
+{/*
+  Legal text taken verbatim from the current live site, https://falx.ch/legal/privacy-policy
+  (fetched 2026-12-18). The live text is in English; it is kept unchanged.
+  Only markup changed: the live page title and breadcrumb are dropped
+  because the page already has its German h1, and empty spacer lines
+  are removed.
+*/}
+<LegalPage page="privacy">
+  <div class="legal-text" lang="en">
+    <p class="legal-meta">Privacy Policy<br />Last updated<br />December 18, 2025</p>
+    <h2>1. Responsible Entity</h2>
+    <p>Responsible for data processing on this website within the meaning of the Federal Act on Data Protection (nDSG) is:</p>
+    <p><strong>Falx GmbH</strong><br />Represented by: Christopher Kobler<br />Gussstrasse 6, 8180, Bülach<br />Switzerland</p>
+    <p>Email: <a href="mailto:legal@falx.ch">legal@falx.ch</a><br />Website: <a href="https://falx.ch/">https://falx.ch</a></p>
+    <h2>2. Collection of General Data and Information (Server Log Files)</h2>
+    <p>Our website is hosted by <strong>Framer B.V.</strong>, Oostelijke Handelskade 751, 1019 BW Amsterdam, Netherlands (hereinafter "Framer").</p>
+    <p>Each time our website is accessed, Framer's server automatically collects a series of general data and information that is stored in log files. The following may be collected:</p>
+    <ul>
+      <li>the browser types and versions used,</li>
+      <li>the operating system used by the accessing system,</li>
+      <li>the website from which an accessing system reaches our site (so-called referrers),</li>
+      <li>the sub-websites that are accessed on our website through an accessing system,</li>
+      <li>the date and time of access to the website,</li>
+      <li>an Internet Protocol address (IP address),</li>
+      <li>the Internet service provider of the accessing system.</li>
+    </ul>
+    <p>This data cannot be assigned by us to specific persons. The collection of this data is technically necessary to display our website to you and to ensure its stability and security.</p>
+    <h2>3. Email Communication and Newsletter Services</h2>
+    <p>For email communication and campaign management, we use various services:</p>
+    <h3>Resend</h3>
+    <p>Resend, Inc., 548 Market St PMB 98451, San Francisco, CA 94104-5401, USA.<br /><strong>Data transmitted:</strong> Email address, name, message content.<br /><strong>Purpose:</strong> Email sending and deliverability.<br /><strong>Privacy:</strong> https://resend.com/privacy</p>
+    <h3>Google Workspace</h3>
+    <p>Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA.<br /><strong>Data transmitted:</strong> Email addresses, message content, documents, business data.<br /><strong>Purpose:</strong> Business communication, file management, collaboration.<br /><strong>Privacy:</strong> https://policies.google.com/privacy</p>
+    <h3>Smartlead</h3>
+    <p>Smartlead Inc.<br /><strong>Data transmitted:</strong> Email addresses, names, campaign content, engagement metrics.<br /><strong>Purpose:</strong> Marketing automation, lead generation.<br /><strong>Privacy:</strong> https://www.smartlead.ai/privacy-policy</p>
+    <h3>Instantly</h3>
+    <p>Instantly.ai.<br /><strong>Data transmitted:</strong> Email addresses, names, campaign content, response metrics.<br /><strong>Purpose:</strong> Marketing automation, business communication.<br /><strong>Privacy:</strong> https://instantly.ai/privacy-policy</p>
+    <h3>Infomaniak</h3>
+    <p>Infomaniak Network SA, Rue Eugène-Marziano 25, 1227 Geneva, Switzerland.<br /><strong>Data transmitted:</strong> Domain information, email infrastructure data.<br /><strong>Purpose:</strong> Domain management, email infrastructure.<br /><strong>Privacy:</strong> https://www.infomaniak.com/en/legal/privacy-policy</p>
+    <h2>4. Messaging and Social Media Platforms</h2>
+    <h3>WhatsApp Business API</h3>
+    <p>Meta Platforms Ireland Limited, 4 Grand Canal Square, Dublin 2, Ireland.<br /><strong>Data transmitted:</strong> Phone numbers, message content, conversation history, metadata.<br /><strong>Purpose:</strong> Customer communication, automated inquiry processing, lead qualification.<br /><strong>Privacy:</strong> https://www.whatsapp.com/legal/business-data-processing-terms</p>
+    <h3>Instagram</h3>
+    <p>Meta Platforms Ireland Limited, 4 Grand Canal Square, Dublin 2, Ireland.<br /><strong>Data transmitted:</strong> Usernames, direct messages, interaction data, metadata.<br /><strong>Purpose:</strong> Customer communication, marketing, lead generation.<br /><strong>Privacy:</strong> https://help.instagram.com/519522125107875</p>
+    <h3>Meta Business Suite</h3>
+    <p>Meta Platforms Ireland Limited, 4 Grand Canal Square, Dublin 2, Ireland.<br /><strong>Data transmitted:</strong> Contact data, communication data, campaign information.<br /><strong>Purpose:</strong> Management of WhatsApp and Instagram communication, marketing campaigns.<br /><strong>Privacy:</strong> https://www.facebook.com/privacy/policy</p>
+    <h3>ManyChat</h3>
+    <p>ManyChat, Inc., 302 Bedford Ave, Brooklyn, NY 11249, USA.<br /><strong>Data transmitted:</strong> User messages, contact information, conversation data, interaction metrics.<br /><strong>Purpose:</strong> Chatbot automation, customer communication, lead generation.<br /><strong>Privacy:</strong> https://manychat.com/legal/privacy-policy</p>
+    <h2>5. Appointment Booking and Communication</h2>
+    <h3>Cal.com</h3>
+    <p>Cal.com, Inc.<br /><strong>Data transmitted:</strong> Name, email address, appointment details.<br /><strong>Purpose:</strong> Appointment planning and management.<br /><strong>Privacy:</strong> https://cal.com/privacy</p>
+    <h3>Zoom</h3>
+    <p>Zoom Video Communications, Inc., 55 Almaden Boulevard, 6th Floor, San Jose, CA 95113, USA.<br /><strong>Data transmitted:</strong> Name, email address, video/audio data, meeting metadata.<br /><strong>Purpose:</strong> Video meetings, business communication.<br /><strong>Privacy:</strong> https://zoom.us/privacy</p>
+    <h3>Google Meet</h3>
+    <p>Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA.<br /><strong>Data transmitted:</strong> Name, email address, video/audio data, meeting metadata.<br /><strong>Purpose:</strong> Video meetings, business communication.<br /><strong>Privacy:</strong> https://policies.google.com/privacy</p>
+    <h3>Fireflies.ai</h3>
+    <p>Fireflies.ai, Inc.<br /><strong>Data transmitted:</strong> Audio/video recordings, transcripts, meeting metadata, participant information.<br /><strong>Purpose:</strong> Meeting documentation, transcription, and analysis.<br /><strong>Note:</strong> Participants are informed about recordings.<br /><strong>Privacy:</strong> https://fireflies.ai/privacy</p>
+    <h2>6. AI Services</h2>
+    <p>To provide our AI-powered services, we use various AI platforms:</p>
+    <h3>OpenAI</h3>
+    <p>OpenAI, L.L.C., 3180 18th Street, San Francisco, CA 94110, USA.<br /><strong>Data transmitted:</strong> Text inputs for AI processing.<br /><strong>Purpose:</strong> AI-powered analysis and automation.<br /><strong>Privacy:</strong> https://openai.com/privacy</p>
+    <h3>Anthropic</h3>
+    <p>Anthropic PBC, San Francisco, CA, USA.<br /><strong>Data transmitted:</strong> Text inputs for AI processing.<br /><strong>Purpose:</strong> AI-powered analysis and automation.<br /><strong>Privacy:</strong> https://www.anthropic.com/privacy</p>
+    <h3>Perplexity</h3>
+    <p>Perplexity AI, Inc.<br /><strong>Data transmitted:</strong> Search queries, text inputs.<br /><strong>Purpose:</strong> AI-powered research and information retrieval.<br /><strong>Privacy:</strong> https://www.perplexity.ai/privacy</p>
+    <h3>OpenRouter</h3>
+    <p>OpenRouter.<br /><strong>Data transmitted:</strong> Text inputs for AI processing.<br /><strong>Purpose:</strong> Access to multiple AI models.<br /><strong>Privacy:</strong> https://openrouter.ai/privacy</p>
+    <h3>Botpress</h3>
+    <p>Botpress, Inc.<br /><strong>Data transmitted:</strong> Conversation data, user inputs, chatbot interactions.<br /><strong>Purpose:</strong> Conversational AI, chatbot automation.<br /><strong>Privacy:</strong> https://botpress.com/privacy</p>
+    <h2>7. Voice and Telephony Services</h2>
+    <h3>Retell AI</h3>
+    <p>Retell AI.<br /><strong>Data transmitted:</strong> Voice recordings, conversation transcripts, phone numbers.<br /><strong>Purpose:</strong> Automated voice communication.<br /><strong>Privacy:</strong> https://www.retellai.com/privacy-policy</p>
+    <h3>Vapi</h3>
+    <p>Vapi AI.<br /><strong>Data transmitted:</strong> Voice recordings, conversation data, phone numbers.<br /><strong>Purpose:</strong> Automated voice communication.<br /><strong>Privacy:</strong> https://vapi.ai/privacy</p>
+    <h3>ElevenLabs</h3>
+    <p>ElevenLabs Inc.<br /><strong>Data transmitted:</strong> Text inputs for speech synthesis.<br /><strong>Purpose:</strong> Text-to-speech conversion for voice agents.<br /><strong>Privacy:</strong> https://elevenlabs.io/privacy</p>
+    <h3>Cartesia</h3>
+    <p>Cartesia AI.<br /><strong>Data transmitted:</strong> Text inputs for speech synthesis.<br /><strong>Purpose:</strong> Text-to-speech conversion for voice agents.<br /><strong>Privacy:</strong> https://cartesia.ai/privacy</p>
+    <h3>Twilio</h3>
+    <p>Twilio Inc., 101 Spear Street, San Francisco, CA 94105, USA.<br /><strong>Data transmitted:</strong> Phone numbers, call data, call recordings (if consented).<br /><strong>Purpose:</strong> Business telephony, SMS communication.<br /><strong>Privacy:</strong> https://www.twilio.com/legal/privacy</p>
+    <h2>8. Workflow Automation and Integration</h2>
+    <h3>n8n</h3>
+    <p>n8n (open source).<br /><strong>Data transmitted:</strong> Business data in automated workflows.<br /><strong>Purpose:</strong> Business process automation.<br /><strong>Privacy:</strong> https://n8n.io/legal/privacy</p>
+    <h3>Make</h3>
+    <p>Celonis SE, Theresienstraße 6, 80333 Munich, Germany.<br /><strong>Data transmitted:</strong> Business data in automated scenarios.<br /><strong>Purpose:</strong> Business process automation.<br /><strong>Privacy:</strong> https://www.make.com/en/privacy</p>
+    <h3>Hookdeck</h3>
+    <p>Hookdeck Inc.<br /><strong>Data transmitted:</strong> Webhook data, event data, API payloads.<br /><strong>Purpose:</strong> Webhook management, event routing, API reliability.<br /><strong>Privacy:</strong> https://hookdeck.com/privacy</p>
+    <h2>9. CRM, Document, and Form Services</h2>
+    <h3>ClickUp</h3>
+    <p>ClickUp Inc., 3030 N Rocky Point Dr W #150, Tampa, FL 33607, USA.<br /><strong>Data transmitted:</strong> Customer data, contact information, project data.<br /><strong>Purpose:</strong> Customer relationship management, project management.<br /><strong>Privacy:</strong> https://clickup.com/privacy</p>
+    <h3>Airtable</h3>
+    <p>Airtable, Inc., 799 Market Street, 8th Floor, San Francisco, CA 94103, USA.<br /><strong>Data transmitted:</strong> Business data, customer data, project information.<br /><strong>Purpose:</strong> Data management, workflow organization.<br /><strong>Privacy:</strong> https://www.airtable.com/privacy</p>
+    <h3>PandaDoc</h3>
+    <p>PandaDoc Inc., 217 1st Ave S, Suite 200, Seattle, WA 98104, USA.<br /><strong>Data transmitted:</strong> Contract data, customer names, email addresses, signatures.<br /><strong>Purpose:</strong> Document creation, contract management, electronic signatures.<br /><strong>Privacy:</strong> https://www.pandadoc.com/privacy-policy/</p>
+    <h3>Tally</h3>
+    <p>Tally NV, Antwerpsesteenweg 19, 2630 Aartselaar, Belgium.<br /><strong>Data transmitted:</strong> Form data (e.g., name, email, inquiries).<br /><strong>Purpose:</strong> Data collection, customer inquiries.<br /><strong>Privacy:</strong> https://tally.so/help/privacy-policy</p>
+    <h2>10. Outreach and Lead Generation</h2>
+    <h3>HeyReach</h3>
+    <p>HeyReach Inc OÜ<br /><strong>Data transmitted:</strong> LinkedIn profile data, contact information, outreach messages, engagement metrics.<br /><strong>Purpose:</strong> LinkedIn automation, lead generation, outreach campaigns.<br /><strong>Privacy:</strong> https://heyreach.io/privacy-policy</p>
+    <h2>11. Cloud Infrastructure, Hosting and Databases</h2>
+    <h3>Framer</h3>
+    <p>Framer B.V., Oostelijke Handelskade 751, 1019 BW Amsterdam, Netherlands.<br /><strong>Data transmitted:</strong> Website access data, IP addresses (anonymized).<br /><strong>Purpose:</strong> Website hosting, content delivery.<br /><strong>Privacy:</strong> https://www.framer.com/privacy/</p>
+    <h3>Netlify</h3>
+    <p>Netlify, Inc., 44 Montgomery Street, Suite 300, San Francisco, CA 94104, USA.<br /><strong>Data transmitted:</strong> Website access data, IP addresses (anonymized).<br /><strong>Purpose:</strong> Website hosting, content delivery.<br /><strong>Privacy:</strong> https://www.netlify.com/privacy/</p>
+    <h3>Vercel</h3>
+    <p>Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA.<br /><strong>Data transmitted:</strong> Website access data, deployment data.<br /><strong>Purpose:</strong> Website hosting, serverless functions.<br /><strong>Privacy:</strong> https://vercel.com/legal/privacy-policy</p>
+    <h3>DigitalOcean</h3>
+    <p>DigitalOcean, Inc., 101 6th Ave, New York, NY 10013, USA.<br /><strong>Data transmitted:</strong> Application data (self-hosted n8n).<br /><strong>Purpose:</strong> Cloud infrastructure for workflow automation.<br /><strong>Privacy:</strong> https://www.digitalocean.com/legal/privacy-policy</p>
+    <h3>Supabase</h3>
+    <p>Supabase, Inc.<br /><strong>Data transmitted:</strong> Application data, user data, business data.<br /><strong>Purpose:</strong> Database hosting, backend services.<br /><strong>Privacy:</strong> https://supabase.com/privacy</p>
+    <h3>Google Cloud Platform</h3>
+    <p>Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA.<br /><strong>Data transmitted:</strong> Depending on service used (e.g., application data, AI processing).<br /><strong>Purpose:</strong> Cloud computing, AI processing, data analysis.<br /><strong>Privacy:</strong> https://cloud.google.com/privacy</p>
+    <h3>Microsoft Azure</h3>
+    <p>Microsoft Corporation, One Microsoft Way, Redmond, WA 98052, USA.<br /><strong>Data transmitted:</strong> Depending on service used (e.g., application data, AI processing).<br /><strong>Purpose:</strong> Cloud computing, data storage, AI services.<br /><strong>Privacy:</strong> https://privacy.microsoft.com/en-us/privacystatement</p>
+    <h2>12. Communication and Video Services</h2>
+    <h3>Slack</h3>
+    <p>Slack Technologies, LLC, 500 Howard Street, San Francisco, CA 94105, USA.<br /><strong>Data transmitted:</strong> Messages, files, contact information.<br /><strong>Purpose:</strong> Team and customer communication.<br /><strong>Privacy:</strong> https://slack.com/trust/privacy/privacy-policy</p>
+    <h3>Loom</h3>
+    <p>Loom, Inc., 55 2nd Street, Suite 1500, San Francisco, CA 94105, USA.<br /><strong>Data transmitted:</strong> Video recordings, screen captures, user data.<br /><strong>Purpose:</strong> Video communication, guides, presentations.<br /><strong>Privacy:</strong> https://www.loom.com/privacy-policy</p>
+    <h2>13. Payment Services</h2>
+    <h3>Stripe</h3>
+    <p>Stripe, Inc., 354 Oyster Point Blvd, South San Francisco, CA 94080, USA.<br /><strong>Data transmitted:</strong> Payment data, billing information, customer names, email addresses.<br /><strong>Purpose:</strong> Payment processing, invoicing.<br /><strong>Privacy:</strong> https://stripe.com/privacy</p>
+    <h3>Amnis</h3>
+    <p>Amnis Treasury Services AG, Switzerland.<br /><strong>Data transmitted:</strong> Payment data, bank account information.<br /><strong>Purpose:</strong> Payment processing, treasury services.<br /><strong>Privacy:</strong> https://www.amnis.com/privacy</p>
+    <h2>14. Productivity and Voice Input</h2>
+    <h3>Wispr Flow</h3>
+    <p>Wispr AI Inc.<br /><strong>Data transmitted:</strong> Voice recordings, transcribed text, user preferences.<br /><strong>Purpose:</strong> Voice-to-text dictation, productivity enhancement.<br /><strong>Privacy:</strong> https://www.wispr.ai/privacy</p>
+    <h2>15. Web Analysis and Product Analytics</h2>
+    <h3>RB2B</h3>
+    <p>When you visit or log in to our website, cookies and similar technologies may be used by our online data partners or vendors to associate these activities with other personal information they or others have about you, including by association with your email. We (or service providers on our behalf) may then send communications and marketing to these email. You may opt out of receiving this advertising by visiting https://app.retention.com/optout. You also have the option to opt out of the collection of your personal data in compliance with GDPR. To exercise this option, please visit https://www.rb2b.com/rb2b-gdpr-opt-out.</p>
+    <h2>16. Data Security and Protection Measures</h2>
+    <p>We take appropriate technical and organizational security measures to protect your personal data against accidental or unlawful destruction, loss, alteration, unauthorized disclosure or unauthorized access. When using third-party providers, we ensure their data protection compliance and use, where possible, services with servers in Switzerland or the EU, or with adequate data protection guarantees such as standard contractual clauses for data transfers to third countries.</p>
+    <h2>17. Data Retention</h2>
+    <p>We store personal data only as long as necessary to fulfill the respective purposes or as required by legal retention obligations. After the purpose ceases to apply, the data will be deleted unless its further retention is necessary for contract fulfillment or to comply with legal obligations.</p>
+    <h2>18. Purposes of Data Processing</h2>
+    <p>We process personal data for the following purposes:</p>
+    <ul>
+      <li>Business communication and customer support (email, WhatsApp, Instagram, phone, chatbots)</li>
+      <li>Lead generation, qualification, and CRM management</li>
+      <li>Marketing automation and campaign management</li>
+      <li>Appointment scheduling and video conferencing</li>
+      <li>Provision of AI-powered services and automation</li>
+      <li>Contract processing and electronic signatures</li>
+      <li>Payment processing and invoicing</li>
+      <li>Website hosting and technical operations</li>
+      <li>Analysis of website usage and product analytics</li>
+      <li>Voice dictation and productivity tools</li>
+      <li>Compliance with legal retention requirements</li>
+    </ul>
+    <h2>19. Withdrawal of Your Consent</h2>
+    <p>You have the right to withdraw consents given for data processing at any time with effect for the future. The withdrawal does not affect the lawfulness of processing carried out before the withdrawal.</p>
+    <h3>Methods for withdrawal:</h3>
+    <ul>
+      <li><strong>By email to:</strong> legal@falx.ch</li>
+      <li><strong>In writing to:</strong> Falx GmbH, Gussstrasse 6, 8180 Bülach, Switzerland</li>
+      <li><strong>Directly via the respective communication platform</strong> (e.g., WhatsApp, email unsubscribe)</li>
+    </ul>
+    <p>We will process your withdrawal request immediately, at the latest within 30 days of receipt. You will receive confirmation by email.</p>
+    <h2>20. Your Rights under nDSG</h2>
+    <p>According to the Federal Act on Data Protection (nDSG), you have the following rights:</p>
+    <p><strong>Right of Access (Art. 25 nDSG):</strong> You have the right to free information about your stored personal data, their origin and recipients, and the purpose of data processing.</p>
+    <p><strong>Right to Rectification (Art. 32 Para. 1 nDSG):</strong> You can request the correction of inaccurate data.</p>
+    <p><strong>Right to Erasure (Art. 32 Para. 2 lit. a nDSG):</strong> You have the right to request the deletion of your data, provided there are no legal retention obligations.</p>
+    <p><strong>Right to Data Portability (Art. 28 nDSG):</strong> You can receive your data in a structured, commonly used, and machine-readable format and have it transmitted to another controller.</p>
+    <p><strong>Right to Object:</strong> You have the right to object to the processing of your data at any time for reasons arising from your particular situation.</p>
+    <p><strong>Right to Lodge a Complaint (Art. 49 nDSG):</strong> You have the right to lodge a complaint with the competent supervisory authority.</p>
+    <h3>Competent Supervisory Authority:</h3>
+    <p><strong>Federal Data Protection and Information Commissioner (FDPIC)</strong><br />Feldeggweg 1<br />3003 Bern<br />Switzerland<br />Website: https://www.edoeb.admin.ch</p>
+    <h3>To exercise your rights, please contact:</h3>
+    <p><strong>Email:</strong> <a href="mailto:legal@falx.ch">legal@falx.ch</a><br /><strong>Address:</strong> Falx GmbH, Gussstrasse 6, 8180 Bülach, Switzerland</p>
+    <h2>21. Changes to this Privacy Policy</h2>
+    <p>We may adapt this privacy policy at any time without prior notice. The current version published on our website applies.</p>
+  </div>
+</LegalPage>

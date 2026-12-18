@@ -1,7 +1,7 @@
 ---
 // Shared shell for Impressum, Datenschutz and AGB.
-// The legal text itself is supplied by Falx; until then a marked
-// placeholder is shown.
+// The legal text is passed in through the slot by each page.
+// If a page passes nothing, a marked placeholder is shown.
 import Base from '../layouts/Base.astro';
 import { getStrings } from '../i18n';
 
@@ -42,5 +42,38 @@ const entry = t.legal[page];
     border: 2px dashed var(--navy);
     background: var(--wash);
     font-weight: 600;
+  }
+
+  /* Legal text passed through the slot. Uses the site tokens only. */
+  .legal :global(.legal-text) {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .legal :global(.legal-text h2) {
+    font-size: var(--step-1);
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--rule);
+  }
+
+  .legal :global(.legal-text h3) {
+    margin-top: var(--space-2);
+  }
+
+  .legal :global(.legal-meta) {
+    color: var(--text-soft);
+    font-size: var(--step--1);
+  }
+
+  .legal :global(.legal-text ul) {
+    padding-left: 1.25rem;
+    list-style: disc;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .legal :global(.legal-text a) {
+    overflow-wrap: anywhere;
   }
 </style>
