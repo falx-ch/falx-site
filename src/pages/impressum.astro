@@ -4,7 +4,8 @@ import LegalPage from '../components/LegalPage.astro';
 
 {/*
   Legal text taken verbatim from the current live site, https://falx.ch/legal/legal-notice
-  (fetched 2026-12-18). The live text is in English; it is kept unchanged.
+  (fetched 2026-12-18). The live text is in English; it is kept unchanged except
+  for the heading "Adress", corrected to "Address".
   Only markup changed: the live page title and breadcrumb are dropped
   because the page already has its German h1, and empty spacer lines
   are removed.
@@ -13,7 +14,7 @@ import LegalPage from '../components/LegalPage.astro';
   <div class="legal-text" lang="en">
     <p class="legal-meta">Legal Notice<br />Last updated<br />November 26, 2025</p>
     <h2>Information according to Art. 3 Para. 1 lit. s UWG</h2>
-    <h2>Adress</h2>
+    <h2>Address</h2>
     <p>Falx GmbH<br />Gussstrasse 6<br />8180 Bülach<br />Switzerland</p>
     <h2>Contact</h2>
     <p>E-Mail: <a href="mailto:legal@falx.ch">legal@falx.ch</a></p>

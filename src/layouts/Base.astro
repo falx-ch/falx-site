@@ -17,6 +17,22 @@ const locale = (Astro.currentLocale ?? defaultLocale) as Locale;
 const t = getStrings(locale);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const shareImage = new URL('/share.jpg', Astro.site);
+// Organization data, using only facts from the Impressum.
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Falx GmbH',
+  url: 'https://falx.ch',
+  email: 'legal@falx.ch',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Gussstrasse 6',
+    postalCode: '8180',
+    addressLocality: 'Bülach',
+    addressCountry: 'CH',
+  },
+};
+const organizationJson = JSON.stringify(organization).replace(/</g, '\u003c');
 ---
 
 <!doctype html>
@@ -39,6 +55,7 @@ const shareImage = new URL('/share.jpg', Astro.site);
     <meta property="og:image" content={shareImage} />
     <meta property="og:locale" content="de_CH" />
     <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={organizationJson} />
   </head>
   <body>
     <a class="skip" href="#inhalt">{t.meta.skipLink}</a>
