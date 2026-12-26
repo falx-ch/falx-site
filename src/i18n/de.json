@@ -198,8 +198,8 @@
         "a": "Ja, genau dort setzen wir an. Wir vereinfachen den Ablauf, verbinden Ihre Programme und automatisieren, was sich wiederholt. Neue Programme brauchen Sie meistens nicht."
       },
       {
-        "q": "Wo sind Sie, und wie treffen wir uns?",
-        "a": "Falx ist in Zürich. Meistens treffen wir uns per Video. Wenn Sie in der Nähe sind, komme ich gern persönlich vorbei."
+        "q": "Treffen wir uns persönlich oder per Videocall?",
+        "a": "Meistens per Videocall. Wir arbeiten mit Betrieben in der ganzen Schweiz. Falx ist in Bülach im Kanton Zürich, und in der Region komme ich auch gern persönlich bei Ihnen vorbei."
       },
       {
         "q": "Bauen Sie alles für uns, oder arbeitet unser Team mit?",
@@ -211,7 +211,7 @@
       },
       {
         "q": "Wie halten Sie es mit dem Datenschutz?",
-        "a": "Standardmässig setzen wir auf Dienste in Europa; je nach Lösung kommen auch US-Anbieter zum Einsatz, etwa für KI. Auf Wunsch läuft alles nur in Europa, in der Schweiz oder je nach Einsatzfall lokal bei Ihnen. Vor dem Start legen wir alle Dienste offen und halten uns an das Schweizer DSG und die DSGVO (GDPR)."
+        "a": "Standardmässig setzen wir auf Dienste in Europa. Je nach Lösung kommen auch US-Anbieter zum Einsatz, etwa für KI. Auf Wunsch läuft alles nur in Europa, in der Schweiz oder je nach Einsatzfall lokal bei Ihnen. Vor dem Start legen wir alle Dienste offen und halten uns an das Schweizer DSG und die DSGVO (GDPR)."
       }
     ]
   },
