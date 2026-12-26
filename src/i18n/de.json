@@ -211,7 +211,7 @@
       },
       {
         "q": "Wie halten Sie es mit dem Datenschutz?",
-        "a": "Wir bevorzugen Dienste, die Ihre Daten in Europa speichern. Je nach Lösung kommen auch Anbieter aus den USA zum Einsatz, zum Beispiel für KI. Vor dem Start erfahren Sie, welche Dienste wir einsetzen und wo Ihre Daten verarbeitet werden. Auf Wunsch setzen wir nur Dienste ein, die Ihre Daten ausschliesslich in Europa oder in der Schweiz verarbeiten. Wir halten uns an das Schweizer Datenschutzgesetz (DSG) und die DSGVO (GDPR)."
+        "a": "Standardmässig setzen wir auf Dienste in Europa; je nach Lösung kommen auch US-Anbieter zum Einsatz, etwa für KI. Auf Wunsch läuft alles nur in Europa, in der Schweiz oder je nach Einsatzfall lokal bei Ihnen. Vor dem Start legen wir alle Dienste offen und halten uns an das Schweizer nDSG und die DSGVO (GDPR)."
       }
     ]
   },
