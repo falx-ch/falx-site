@@ -420,7 +420,9 @@ function enter() {
   glide.set(Math.max(0, Math.min(LAST, at)));
   scrollTo(0, 0);
   if (tall) sheet.querySelector('details')!.open = false; // phones: the questions first, all of them
+  shown = -1; // sets everything again, also at the same stop
   copy();
+  onZoom();
   for (const [t, n, f, o] of off) t.addEventListener(n, f, o);
   pause();
   if (scene) {

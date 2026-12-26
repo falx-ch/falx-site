@@ -128,11 +128,9 @@ export class Wheel {
     if (dir !== this.dir) {
       // A tiny counter-move is the tail of a gesture, not a wish to turn round.
       // Many of them in a row are one.
-      if (this.spent && size < 6) {
-        this.against += size;
-        if (this.against < TRIGGER) return 0;
-      }
-      const slow = Math.max(0, this.against - size);
+      this.against += size;
+      if (this.spent && size < 6 && this.against < TRIGGER) return 0;
+      const slow = this.against - size;
       this.reset();
       this.dir = dir;
       this.sum = slow;
