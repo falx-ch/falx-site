@@ -179,23 +179,23 @@
     "items": [
       {
         "q": "Was passiert im Erstgespräch?",
-        "a": "Wir gehen Ihren Betrieb in vier Fragen durch. Wie werden Leute auf Sie aufmerksam? Wie schnell werden daraus Anfragen und Termine? Wie werden aus Anfragen bezahlte Aufträge? Und wie oft kommen Kunden wieder? Wo die Zahlen am schwächsten sind, setzen wir an."
+        "a": "Ich gehe mit Ihnen Ihren Betrieb in vier Fragen durch. Wie werden Leute auf Sie aufmerksam? Wie schnell werden daraus Anfragen und Termine? Wie werden aus Anfragen bezahlte Aufträge? Und wie oft kommen Kunden wieder? Wo die Zahlen am schwächsten sind, setze ich an."
       },
       {
         "q": "Und nach dem Gespräch?",
-        "a": "Wenn wir einen lösbaren Engpass finden, arbeiten wir einen Vorschlag aus. Den gehen wir in einem zweiten Gespräch mit Ihnen durch. Danach entscheiden Sie, ob wir starten."
+        "a": "Wenn sich ein lösbarer Engpass zeigt, arbeite ich einen Vorschlag aus. Den gehe ich in einem zweiten Gespräch mit Ihnen durch. Danach entscheiden Sie, ob wir starten."
       },
       {
         "q": "Was kostet das Erstgespräch?",
-        "a": "Nichts. Es dauert 30 Minuten und verpflichtet Sie zu nichts."
+        "a": "Das Erstgespräch ist kostenlos und unverbindlich. Es dauert 30 Minuten."
       },
       {
         "q": "Muss ich mich mit Technik auskennen?",
         "a": "Nein. Sie kennen Ihren Betrieb, wir kümmern uns um die Technik."
       },
       {
-        "q": "Brauche ich neue Programme?",
-        "a": "Meistens nicht. Wir verbinden die Programme, die Sie schon haben."
+        "q": "Wir haben schon Programme und Abläufe. Können Sie die verbessern?",
+        "a": "Ja, genau dort setzen wir an. Wir vereinfachen den Ablauf, verbinden Ihre Programme und automatisieren, was sich wiederholt. Neue Programme brauchen Sie meistens nicht."
       },
       {
         "q": "Wo sind Sie, und wie treffen wir uns?",
@@ -211,7 +211,7 @@
       },
       {
         "q": "Wie halten Sie es mit dem Datenschutz?",
-        "a": "Ihre Daten liegen in Europa. Wenn Sie die Schweiz brauchen, richten wir das so ein. Wir richten uns nach dem Schweizer Datenschutzgesetz (revDSG) und der DSGVO (GDPR)."
+        "a": "Ihre Daten liegen in Europa, auf Wunsch auch direkt in der Schweiz. Wir richten uns nach dem Schweizer Datenschutzgesetz (revDSG) und der DSGVO (GDPR)."
       }
     ]
   },
