@@ -178,7 +178,7 @@ float caustic(vec2 p, float t) {
   for (int n = 0; n < 4; n++) {
     float k = t * (1. - 3.5 / float(n + 1));
     i = p + vec2(cos(k - i.x) + sin(k + i.y), sin(k - i.y) + cos(k + i.x));
-    c += .005 / length(vec2(p.x, p.y) / max(abs(vec2(sin(i.x + k), cos(i.y + k))), vec2(1e-4)));
+    c += 200. / length(vec2(p.x, p.y) / max(abs(vec2(sin(i.x + k), cos(i.y + k))), vec2(1e-4)));
   }
   return min(pow(abs(1.17 - pow(c / 4., 1.4)), 8.), 4.);
 }

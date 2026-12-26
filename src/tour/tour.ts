@@ -148,7 +148,7 @@ function compose() {
   const size = (b[1] - a[1]) * H;
   const k = Math.min(Math.max(120, bottom - top) / size, tall ? Infinity : 0.8 / (b[0] - a[0]));
   const low = 0.5 + (b[1] - 0.5 + base.shift[1] / 2) * k;
-  STOPS[EXAMPLE][tall ? 'tall' : 'wide'] = { ...base, fov: widen(base.fov, k), shift: [base.shift[0], (low - bottom / H) * 2], haze: flow ? [0, 0, 1, 2] : base.haze };
+  STOPS[EXAMPLE][tall ? 'tall' : 'wide'] = { ...base, fov: widen(base.fov, k), shift: [base.shift[0], (low - bottom / H) * 2], haze: flow ? [0, 0, 1, 2] : tall ? [0, 0, 1, Math.max(base.haze[3], railBox.offsetHeight / H - 0.008)] : base.haze }; // upright: the name of the stop stands on clear ground
   path = route(tall);
 }
 

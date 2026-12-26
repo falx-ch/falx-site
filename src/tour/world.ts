@@ -32,7 +32,7 @@ export interface Story {
   dusk: number;
 }
 
-const WALL_DONE = 47.6;
+const [RING_OPEN, RING_DONE, WALL_OPEN, WALL_DONE] = [7, 36, 29, 47.6];
 const X_IN = -6.6;
 const X_OUT = 6.7;
 const LIP = -1.21;
@@ -61,6 +61,8 @@ export class World {
   private small: boolean;
   private look = new Vector3();
   private turn = new Quaternion();
+  private now: Story = { ring: RING_OPEN, wall: WALL_OPEN, supply: true, order: 0, ripe: 0, dusk: 0 };
+  private late = false; // the stones are behind the camera and catch up
 
   constructor(canvas: HTMLCanvasElement, small: boolean) {
     this.small = small;
@@ -201,6 +203,27 @@ export class World {
     return m;
   }
 
+  /**
+   * Quick ways back: the wall stays closed until the channel has run dry, then the stones catch up with the camera.
+   * On every other way they follow it directly.
+   */
+  private works(s: Story, dt: number): Story {
+    const now = this.now;
+    const dry = this.shared.uLevel.value < 0.03;
+    if (now.wall >= WALL_DONE && s.wall < WALL_DONE && !dry) this.late = true;
+    if (!this.late) return Object.assign(now, s);
+    const go = (cur: number, to: number, speed: number) => (cur < to ? Math.min(to, cur + speed * dt) : Math.max(to, cur - speed * dt));
+    if (now.wall < WALL_DONE || dry || s.wall >= WALL_DONE) {
+      // Down: wall, arch, row on the ground. Up again: the other way round.
+      const { wall, ring, order } = now;
+      if (ring >= RING_DONE) now.wall = go(wall, s.wall, 48);
+      if (wall <= WALL_OPEN && order >= 1) now.ring = go(ring, s.ring, 75);
+      if (ring <= RING_OPEN) now.order = go(order, s.order, 2.6);
+      this.late = now.wall !== s.wall || now.ring !== s.ring || now.order !== s.order;
+    }
+    return Object.assign(now, { ripe: s.ripe, dusk: s.dusk, supply: s.supply && (!this.late || s.wall >= WALL_DONE) });
+  }
+
   /** Everything that follows the camera stop directly. */
   private stones(s: Story) {
     let n = 0;
@@ -238,6 +261,9 @@ export class World {
   settle(s: Story) {
     const u = this.shared;
     const closed = s.wall >= WALL_DONE;
+    this.now = { ...s };
+    this.late = false;
+    u.uGap.value = closed ? 0 : 1;
     u.uLevel.value = s.supply ? 1 : 0;
     u.uFront.value = s.supply ? (closed ? X_OUT : LIP + 0.4) : X_IN;
     u.uHead.value = s.supply && !closed ? 1.3 : 0;
@@ -257,7 +283,7 @@ export class World {
       const end = closed ? X_OUT : LIP + 0.4;
       u.uFront.value = u.uFront.value > end ? end : go(u.uFront.value, end, 6.4);
     } else {
-      u.uLevel.value = go(u.uLevel.value, 0, 0.55);
+      u.uLevel.value = go(u.uLevel.value, 0, closed ? 1.3 : 0.55);
     }
     const pouring = !closed && u.uFront.value > LIP && u.uLevel.value > 0.16;
     if (pouring) {
@@ -279,6 +305,7 @@ export class World {
   /** Is the water still on its way? Used by the tests and to know when a still picture can be taken. */
   get calm() {
     const u = this.shared;
+    if (this.late) return false;
     return u.uGap.value === 0 ? u.uFront.value >= X_OUT && u.uGrow.value >= 1 : u.uLevel.value === 1 || (u.uLevel.value === 0 && u.uHead.value === 0);
   }
 
@@ -313,8 +340,9 @@ export class World {
 
   draw(story: Story, time: number, dt: number) {
     this.shared.uTime.value = time;
-    this.stones(story);
-    this.flow(story, dt);
+    const s = this.works(story, dt);
+    this.stones(s);
+    this.flow(s, dt);
     this.renderer.render(this.scene, this.camera);
   }
 

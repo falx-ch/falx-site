@@ -226,7 +226,7 @@ Square, solid, confident; one per screen.
 - **On dark:** gold fill and border with ink text, paper on hover, gold focus outline. In the tour the header button turns this way at dusk.
 
 ### Call to action group
-The button is always followed by its hint (cost and duration: "Kostenloses Gespräch, 30 Minuten." or "30 Minuten, kostenlos und unverbindlich.") in body text, line height 1.3. Only the small button in the header stands without it. Button and hint sit in a wrapping row with a 1 by 1.5rem gap. The label is always "Engpass finden"; every instance links to `CAL_LINK`.
+The button is always followed by its hint (cost and duration: "Kostenloses Gespräch, 30 Minuten." or "30 Minuten, kostenlos und unverbindlich.") in body text, line height 1.3. It stands without the hint only in the header, and at the questions on phones and in very low windows. Button and hint sit in a wrapping row with a 1 by 1.5rem gap. The label is always "Engpass finden"; every instance links to `CAL_LINK`.
 
 ### Navigation
 A bar 4.5rem high (4rem on narrow screens). On the plain and legal pages it is sticky on paper with a hairline below; in the tour it stands on the scene without a line, over a light veil, and changes to light logo and text when the dusk is half in. Links glide to their stop. Logo left (2.5rem tall, 2.25rem on narrow screens), two text links and the small button right. Links are body text at 550 with no underline at rest; on hover a 1.5px underline grows from the left (background-size transition, 0.3s). No language switcher until a second language exists.
@@ -273,7 +273,7 @@ Code in `src/tour/`: `glide.ts` (stop controller), `stops.ts` (route and story),
 ### Do:
 - **Do** keep every visible string in `src/i18n/<locale>.json` and read it through `getStrings`; components hold no copy.
 - **Do** give every new section its own place on the route, with a camera place and a point it looks at, for wide and upright windows.
-- **Do** pair every "Engpass finden" button with its hint.
+- **Do** pair every "Engpass finden" button with its hint, except in the header and at the questions on phones and in very low windows.
 - **Do** use the navy 3px focus outline on light ground and the gold one on deep-navy ground.
 - **Do** render new imagery from the same Blender scale model, and bake its light; live surfaces use the shared `finish()` in the shaders.
 - **Do** put copy on open ground or parchment, never over undimmed stone, water or wheat.
