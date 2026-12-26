@@ -222,7 +222,7 @@ The button is always followed by its hint (cost and duration: "Kostenloses Gespr
 A sticky bar on paper, 4.5rem high (4rem on narrow screens) with a hairline below. Logo left (2.5rem tall, 2.25rem on narrow screens), two text links and the small button right. Links are body text at 550 with no underline at rest; on hover a 1.5px underline grows from the left (background-size transition, 0.3s). No language switcher until a second language exists.
 
 ### Ruled lists
-The system's substitute for cards. Problem lines, work rows and FAQ items are stacked rows separated by 1px hairlines. Work rows repeat the 5 : 7 split inside each row. On phones the problem lines drop their rules and show two of four at a time, one pair after the other.
+The system's substitute for cards. Problem lines, work rows and FAQ items are stacked rows separated by 1px hairlines. Work rows repeat the 5 : 7 split inside each row. On phones and in small windows the problem lines show two of four at a time, one pair after the other; on upright ones they also drop their rules.
 
 ### FAQ disclosure
 Native `details`/`summary`. Question at lede size, weight 600, with the plus/cross toggle on the right; on hover the question text underlines. Answer max 62ch. The first answer is open, because it says what happens in the call.

@@ -14,6 +14,9 @@ const ANCHOR: Record<PictureSet, Table> = {
   phone: [[0, 0.35], [12, 0.35], [36, 0], [59, 0], [85, 0.5], [113, 0.5], [134, 0.1], [143, 0.1]],
 };
 
+// The same table the other way round: picture -> share of the scroll distance.
+const UNSCROLL: Table = SCROLL.slice(0, -1).map(([share, frame]) => [frame, share]);
+
 // At the end the whole model is shown, whatever the shape of the window.
 const CONTAIN: Table = [[0, 0], [126, 0], [138, 1], [143, 1]];
 
@@ -34,6 +37,7 @@ export function initSequence() {
   const stage = track.querySelector<HTMLElement>('.stage')!;
   const canvas = track.querySelector('canvas')!;
   const context = canvas.getContext('2d')!;
+  const sections = [...document.querySelectorAll<HTMLElement>('.after > section')];
   const mark = track.querySelector<HTMLElement>('[data-mark]')!;
   const stepsBlock = track.querySelector<HTMLElement>('[data-steps]')!;
   const pair = (value: string) => value.split(',').map(Number) as [number, number];
@@ -61,12 +65,58 @@ export function initSequence() {
   let raf = 0;
   let last = 0;
   let geo = { w: 0, h: 0, k: 0, pw: 0, ph: 0 };
+  // Where the visitor is, so that a new window shape does not move them away.
+  let spot: { share: number } | { section: HTMLElement; part: number } = { share: 0 };
+  let focused: Element | null = null; // the control in use, if it is in view
+  let shape = '';
 
-  const stick = () => parseFloat(getComputedStyle(stage).top) || 0;
+  const stick = () => (live.matches ? parseFloat(getComputedStyle(stage).top) || 0 : header());
+  const header = () => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
   // The last stage height of the track is the exit, see ScrollSequence.astro.
   const travel = () => Math.max(1, track.offsetHeight - 2 * stage.offsetHeight);
   const travelled = () => stick() - track.getBoundingClientRect().top;
   const target = () => along(SCROLL, clamp(travelled() / travel()));
+
+  const top = (el: Element) => el.getBoundingClientRect().top;
+  const inView = (el: Element) => top(el) >= header() - 1 && el.getBoundingClientRect().bottom <= innerHeight + 1;
+  // The picture in the middle of a text's time on stage.
+  const middle = (copy: (typeof copies)[number]) =>
+    copy === copies[0] ? 0 : (copy.fadeIn[1] + Math.min(FRAMES - 1, copy.fadeOut[0])) / 2;
+
+  function remember() {
+    const active = document.activeElement;
+    focused = active && active !== document.body && inView(active) ? active : null;
+    if (live.matches ? travelled() <= travel() : top(sections[0]) > innerHeight / 2) {
+      if (live.matches) spot = { share: clamp(travelled() / travel()) };
+      else {
+        const seen = copies.filter(({ el }) => top(el) <= innerHeight / 2);
+        spot = { share: along(UNSCROLL, middle(seen[seen.length - 1] ?? copies[0])) };
+      }
+      return;
+    }
+    const section = sections.filter((el) => top(el) <= header() + 1).pop() ?? sections[0];
+    spot = { section, part: (header() - top(section)) / section.offsetHeight };
+  }
+
+  function restore() {
+    let by: number;
+    if ('section' in spot) by = top(spot.section) + spot.part * spot.section.offsetHeight - header();
+    else if (live.matches) by = spot.share * travel() - travelled();
+    else {
+      const frame = along(SCROLL, spot.share);
+      const distance = (copy: (typeof copies)[number]) => Math.abs(middle(copy) - frame);
+      const near = copies.reduce((a, b) => (distance(b) < distance(a) ? b : a));
+      by = near === copies[0] ? -scrollY : top(near.el) - header();
+    }
+    scrollBy({ top: by, behavior: 'instant' });
+    if (focused && focused === document.activeElement && !inView(focused)) {
+      focused.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }
+  }
+
+  // Phone browsers report a new size whenever their address bar slides away.
+  // Only a change of the layout itself counts.
+  const layout = () => [live.matches, pick(), stage.offsetWidth, live.matches && stage.offsetHeight].join();
 
   function measure(pos: number) {
     const [iw, ih] = SIZES[set];
@@ -186,7 +236,6 @@ export function initSequence() {
   function setMethodTarget() {
     (live.matches ? stepsBlock : mark).removeAttribute('id');
     (live.matches ? mark : stepsBlock).id = 'methode';
-    if (location.hash === '#methode') document.getElementById('methode')!.scrollIntoView({ behavior: 'instant' });
   }
 
   function reset() {
@@ -212,11 +261,15 @@ export function initSequence() {
 
   // Runs again when the window turns, gets too small or large enough, or the
   // visitor changes the motion setting.
-  async function start() {
+  async function start(again = true) {
     const mine = ++run;
     reset();
     track.classList.toggle('live', live.matches);
-    if (!live.matches) return showStills();
+    setMethodTarget();
+    if (!live.matches) showStills();
+    if (again) restore();
+    shape = layout();
+    if (!live.matches) return;
 
     set = pick();
     [canvas.width, canvas.height] = SIZES[set];
@@ -244,17 +297,28 @@ export function initSequence() {
     if (mine === run) track.dataset.loaded = String(images.filter(Boolean).length);
   }
 
-  addEventListener('scroll', kick, { passive: true });
-  addEventListener('resize', () => {
+  function adapt() {
+    if (layout() === shape) return;
+    if (live.matches !== track.classList.contains('live') || (live.matches && pick() !== set)) return void start();
+    restore();
+    shape = layout();
     if (!live.matches) return;
-    if (pick() !== set) return void start();
     place();
     kick();
-  });
-  live.addEventListener('change', () => {
-    start();
-    setMethodTarget();
-  });
+  }
+
+  addEventListener(
+    'scroll',
+    () => {
+      if (layout() !== shape) return; // the browser moved the page, not the visitor
+      remember();
+      kick();
+    },
+    { passive: true },
+  );
+  addEventListener('focusin', () => layout() === shape && remember());
+  addEventListener('resize', adapt);
+  live.addEventListener('change', adapt);
 
   // Tabbing back up to the last button: the page below may already cover it.
   stage.addEventListener('focusin', (event) => {
@@ -263,7 +327,12 @@ export function initSequence() {
     if (over > 0) scrollBy({ top: -over, behavior: 'instant' });
   });
 
-  start();
-  setMethodTarget();
+  start(false);
+  // The browser looked for the steps before they had their place.
+  const visit = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  if (location.hash === '#methode' && visit?.type === 'navigate') {
+    document.getElementById('methode')!.scrollIntoView({ behavior: 'instant' });
+  }
+  remember();
   track.dataset.ready = '';
 }
