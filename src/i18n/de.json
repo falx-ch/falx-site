@@ -13,9 +13,8 @@
     "cta": "Engpass finden",
     "ctaLabel": "Engpass finden: kostenloses Gespräch, 30 Minuten"
   },
-  "sequence": {
-    "label": "Vom Engpass zum fertigen Ablauf",
-    "skipLink": "Animation überspringen",
+  "tour": {
+    "skipLink": "Rundgang überspringen",
     "sceneAlt": "Modell eines Aquädukts: Das Wasser läuft ab, der gebrochene Bogen wird repariert, dann fliesst das Wasser weiter.",
     "hero": {
       "heading": [
@@ -57,10 +56,59 @@
       "cta": "Engpass finden",
       "hint": "30 Minuten, kostenlos und unverbindlich."
     },
+    "rail": {
+      "label": "Stationen",
+      "next": "Weiter zur nächsten Station",
+      "stops": [
+        {
+          "id": "start",
+          "label": "Start"
+        },
+        {
+          "id": "engpass",
+          "label": "Wo klemmt es?"
+        },
+        {
+          "id": "schritt-1",
+          "label": "Vereinfachen"
+        },
+        {
+          "id": "schritt-2",
+          "label": "Automatisieren"
+        },
+        {
+          "id": "schritt-3",
+          "label": "Ausbauen"
+        },
+        {
+          "id": "beispiel",
+          "label": "Ein Beispiel"
+        },
+        {
+          "id": "zusammenarbeit",
+          "label": "Zusammenarbeit"
+        },
+        {
+          "id": "ueber-uns",
+          "label": "Über uns"
+        },
+        {
+          "id": "gespraech",
+          "label": "Engpass finden"
+        },
+        {
+          "id": "fragen",
+          "label": "Häufige Fragen"
+        }
+      ]
+    },
     "stills": {
-      "hero": "Modell eines Aquädukts. Ein Bogen fehlt, das Wasser stürzt in die Tiefe.",
-      "problem": "Das Aquädukt von oben. Das Wasser endet an der Lücke.",
+      "start": "Modell eines Aquädukts. Ein Bogen fehlt, das Wasser stürzt in die Tiefe.",
+      "problem": "Blick über die volle Wasserrinne. Das Wasser endet an der Lücke.",
       "method": "Der fehlende Bogen ist wieder aufgebaut, Stein für Stein.",
+      "example": "Das Aquädukt von vorn, das Wasser fliesst über die ganze Länge.",
+      "work": "Die Bögen des Aquädukts von der Rückseite.",
+      "about": "Blick über das fliessende Wasser in der Rinne.",
       "closing": "Das ganze Aquädukt. Das Wasser fliesst über die volle Länge."
     }
   },
@@ -166,12 +214,6 @@
         "a": "Ihre Daten liegen in Europa. Wenn Sie die Schweiz brauchen, richten wir das so ein. Wir richten uns nach dem Schweizer Datenschutzgesetz (revDSG) und der DSGVO (GDPR)."
       }
     ]
-  },
-  "closing": {
-    "heading": "Meistens bremst eine einzige Stelle den ganzen Betrieb.",
-    "text": "Genau dort setzen wir an.",
-    "cta": "Engpass finden",
-    "hint": "30 Minuten, kostenlos und unverbindlich."
   },
   "footer": {
     "company": "Falx GmbH",

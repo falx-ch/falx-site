@@ -45,13 +45,29 @@ not part of the build.
 | `src/i18n/de.json` | All visible text of the site, in German. |
 | `src/pages/` | The pages: `index.astro` and the legal pages. |
 | `src/layouts/Base.astro` | Page frame: head, header, footer. |
-| `src/components/ScrollSequence.astro` | The pinned opening with the aqueduct model, and its still version. |
-| `src/scripts/` | The scroll logic (`sequence.ts`) and the picture list (`frames.ts`). |
-| `public/scroll/c1/` | The rendered pictures, 144 per set, AVIF and WebP. |
+| `src/tour/` | The 3D tour: stop controller (`glide.ts`), camera route (`stops.ts`), scene (`world.ts`, `shaders.ts`), and the script that joins them with the copy (`tour.ts`). |
+| `src/styles/tour.css` | Styles of the home page: plain page first, then the tour. |
+| `src/components/Still.astro` | One still picture per section for the plain page. |
+| `public/models/` | The aqueduct with baked light, for desktops and a lighter file for phones. |
+| `public/stills/` | The still pictures, taken from the tour itself. |
 | `src/components/Aqueduct.astro` | The earlier painted aqueduct. No longer on a page. |
 | `src/styles/global.css` | Design tokens and base styles. |
 | `public/` | Logo files, favicon and the share image. |
 | `PRODUCT.md`, `BRIEF.md` | Product and design context. |
+
+## The 3D tour
+
+The home page is a plain page first. If the browser has WebGL and the
+visitor has not asked for reduced motion, `src/tour/tour.ts` turns the
+same markup into a tour around the model, drawn with
+[Three.js](https://threejs.org) (MIT licence).
+
+- To move a stop, change its entry in `src/tour/stops.ts`: camera place,
+  the point it looks at, angle and shift, for wide and upright windows.
+- The model files come from the Blender scene of the aqueduct. The scene
+  and the bake scripts are not part of this repository.
+- After a change of the route, take the pictures in `public/stills/`
+  again, so the plain page shows the same views.
 
 ## Adding English later
 

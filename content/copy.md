@@ -4,7 +4,7 @@ Sprache: Deutsch, Schweizer Schreibweise, Sie-Form.
 Die Seite spricht als «wir»: Chris Kobler und ein KI-Mitarbeiter.
 Auf der Seite stehen keine Preise.
 `CAL_LINK` ist der Buchungslink.
-Die Abschnitte 1 bis 3 stehen in der Scroll-Sequenz mit dem Aquädukt.
+Alle Abschnitte stehen in einem 3D-Rundgang um das Aquädukt mit zehn Stationen.
 Offene Punkte stehen am Ende.
 
 ---
@@ -52,10 +52,9 @@ Wo klemmt es bei Ihnen?
 - Rechnungen sind verschickt, aber das Geld kommt nicht.
 - Ihre Website hat Besucher, aber kaum jemand meldet sich.
 
-Auf dem Telefon stehen zuerst die ersten zwei Zeilen, dann an derselben
-Stelle die anderen zwei. Mehr Platz lässt das Bild nicht.
+Die vier Aussagen stehen zusammen als vier Steinplatten.
 
-Der frühere Schlusssatz steht jetzt im Abschluss (Abschnitt 8). Der Satz
+Der Satz
 «Jede Woche, die das so bleibt, kostet Sie Aufträge.» ist weggefallen: Er
 ist eine Behauptung ohne Beleg.
 
@@ -66,8 +65,8 @@ ist eine Behauptung ohne Beleg.
 **Überschrift:**
 Erst vereinfachen, dann automatisieren.
 
-In der bewegten Fassung hören nur Vorleseprogramme diese Überschrift, in
-der ruhigen Fassung ist sie sichtbar.
+Die Überschrift bleibt über drei Stationen stehen. Pro Station ist ein
+Schritt offen.
 
 **Schritt 1: Vereinfachen**
 Wir gehen den Ablauf mit Ihnen durch und streichen alles Unnötige.
@@ -78,14 +77,7 @@ Was sich wiederholt, erledigt künftig ein System.
 **Schritt 3: Ausbauen**
 Wenn das läuft, kommt der nächste Engpass dran.
 
-**Ende der Sequenz:**
-Finden wir Ihren Engpass.
-
-**Knopf:** Engpass finden → `CAL_LINK`
-
-**Hinweis beim Knopf:** 30 Minuten, kostenlos und unverbindlich.
-
-Hier nicht verwendet (kein Platz im Bogen): «Wir bauen es mit Ihren
+Hier nicht verwendet: «Wir bauen es mit Ihren
 bestehenden Programmen.» Der Satz zur KI steht jetzt in «Über uns».
 
 ---
@@ -208,14 +200,20 @@ und der DSGVO (GDPR).
 ## 8. Abschluss
 
 **Überschrift:**
-Meistens bremst eine einzige Stelle den ganzen Betrieb.
-
-**Text:**
-Genau dort setzen wir an.
+Finden wir Ihren Engpass.
 
 **Knopf:** Engpass finden → `CAL_LINK`
 
 **Hinweis beim Knopf:** 30 Minuten, kostenlos und unverbindlich.
+
+---
+
+## Bedienung des Rundgangs
+
+- Rundgang überspringen (Sprunglink für die Tastatur)
+- Stationen: Start, Wo klemmt es?, Vereinfachen, Automatisieren, Ausbauen,
+  Ein Beispiel, Zusammenarbeit, Über uns, Engpass finden, Häufige Fragen
+- Weiter zur nächsten Station
 
 ---
 
@@ -256,9 +254,10 @@ Genau dort setzen wir an.
    die Programme, die Sie schon haben.», «Abgeschlossen ist das Projekt erst,
    wenn alles so läuft, wie Sie es brauchen.» und «Falx ist in Zürich.» (Sitz
    laut Impressum: Bülach).
-7. **Abschluss:** «Meistens bremst eine einzige Stelle den ganzen Betrieb.»
-   ist unsere Haltung, kein belegter Wert. Chris bestätigt den Satz als
-   Überschrift.
+7. **Abschluss:** «Meistens bremst eine einzige Stelle den ganzen Betrieb.
+   Genau dort setzen wir an.» steht nicht mehr auf der Seite: Der Rundgang
+   zeigt es, und der Abschluss hat nur noch eine Überschrift. Chris sagt, ob
+   der Satz zurückkommen soll.
 8. **Zeitleiste im Beispiel:** Chris prüft die drei Beschriftungen.
 9. **Datenschutzerklärung:** Der Rechtstext nennt Cookies, Werbung und
    Dienste wie retention.com und rb2b.com. Diese Website verwendet nichts

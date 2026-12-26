@@ -56,6 +56,7 @@ const organizationJson = JSON.stringify(organization).replace(/</g, '\u003c');
     <meta property="og:locale" content="de_CH" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={organizationJson} />
+    <slot name="head" />
   </head>
   <body>
     <a class="skip" href="#inhalt">{t.meta.skipLink}</a>
@@ -65,6 +66,7 @@ const organizationJson = JSON.stringify(organization).replace(/</g, '\u003c');
       <div class="wrap head__in">
         <a class="logo" href="/" aria-label={t.meta.homeLabel}>
           <img src="/logo-dark.svg" alt="" width="333" height="129" />
+          <img class="logo__light" src="/logo-light.svg" alt="" width="333" height="129" />
         </a>
         <nav class="nav" aria-label={t.nav.label}>
           <div class="links">
@@ -128,7 +130,13 @@ const organizationJson = JSON.stringify(organization).replace(/</g, '\u003c');
 
   .logo {
     display: block;
+    position: relative;
     padding-block: 0.25rem;
+  }
+
+  /* Only the tour turns the header dark, at its last stop. */
+  .logo__light {
+    display: none;
   }
 
   .nav,

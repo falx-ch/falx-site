@@ -1,413 +1,174 @@
 ---
+// The home page is one walk around the aqueduct. Each section is a stop of the camera.
+// Written as a plain page first (picture and copy, section after section); the class "live"
+// on <html> turns the same markup into the 3D tour. See src/tour/ and DESIGN.md.
 import Base from '../layouts/Base.astro';
-import ScrollSequence from '../components/ScrollSequence.astro';
+import Still from '../components/Still.astro';
 import { CAL_LINK } from '../config';
 import { getStrings } from '../i18n';
+import '../styles/tour.css';
 
 const t = getStrings(Astro.currentLocale);
-const days = t.example.timeline.items;
-const lastDay = days[days.length - 1].day;
+const s = t.tour;
+const last = t.example.timeline.items.at(-1)!.day;
+const LIVE = '(prefers-reduced-motion: no-preference) and (min-height: 500px) and (min-width: 320px)';
 ---
 
 <Base title={t.meta.title} description={t.meta.description}>
-  <a slot="skip" class="skip" href="#beispiel">{t.sequence.skipLink}</a>
-  <ScrollSequence />
+  <script slot="head" is:inline define:vars={{ LIVE }}>
+    // Runs before the first paint, so nothing jumps. Taken back if the module behind it does not arrive.
+    (() => {
+      const root = document.documentElement;
+      root.dataset.live = LIVE;
+      const gl = () => { try { const c = document.createElement('canvas').getContext('webgl2'); c?.getExtension('WEBGL_lose_context')?.loseContext(); return !!c; } catch { return false; } };
+      if (matchMedia(LIVE).matches && gl()) root.classList.add('live');
+      addEventListener('load', () => 'tour' in root.dataset || root.classList.remove('live'));
+    })();
+  </script>
+  <a slot="skip" class="skip" href="#fragen">{s.skipLink}</a>
 
-  <div class="after">
-    <section class="wash" id="beispiel">
-      <div class="wrap section">
-        <div class="split">
-          <h2>{t.example.heading}</h2>
-          <h3 class="example__title">{t.example.title}</h3>
-        </div>
-        <dl class="pair">
-          <div class="pair__before">
-            <dt>{t.example.beforeLabel}</dt>
-            <dd>{t.example.before}</dd>
-          </div>
-          <div class="pair__after">
-            <dt>{t.example.afterLabel}</dt>
-            <dd>{t.example.after}</dd>
-          </div>
-        </dl>
-        <ol class="days" aria-label={t.example.timeline.label} style={`--last:${lastDay}`}>
-          {
-            days.map((item) => (
-              <li style={`--day:${item.day}`}>
-                <strong>{item.title}</strong>
-                <span>{item.text}</span>
-              </li>
-            ))
-          }
-        </ol>
+  <div class="world" data-world data-large="/models/aquaedukt.glb" data-small="/models/aquaedukt-klein.glb" role="img" aria-label={s.sceneAlt}>
+    <Still name="auftakt" alt="" />
+    <canvas></canvas>
+  </div>
+
+  <section class="stop start" id="start" data-stops="0" tabindex="-1">
+    <div class="copy">
+      <h1 class="in">{s.hero.heading.map((line) => <span>{line} </span>)}</h1>
+      <p class="lede in">{s.hero.text}</p>
+      <div class="cta in">
+        <a class="button" href={CAL_LINK}>{s.hero.cta}</a>
+        <p class="hint">{s.hero.hint}</p>
       </div>
-    </section>
+    </div>
+    <Still name="start" alt={s.stills.start} />
+  </section>
 
-    <section class="section wrap" id="zusammenarbeit">
-      <h2>{t.work.heading}</h2>
-      <ul class="rows">
+  <section class="stop problem" id="engpass" data-stops="1" tabindex="-1">
+    <div class="copy" data-scroll>
+      <h2 class="in">{s.problem.heading}</h2>
+      <ul class="course">
+        {s.problem.items.map((item) => <li class="in">{item}</li>)}
+      </ul>
+    </div>
+    <Still name="engpass" alt={s.stills.problem} />
+  </section>
+
+  <section class="stop method" id="methode" data-stops="2 3 4" tabindex="-1">
+    <div class="copy" data-scroll>
+      <h2 class="in">{s.method.heading}</h2>
+      <ol class="steps in">
+        {
+          s.method.steps.map((step, i) => (
+            <li data-step data-at={i + 2} id={`schritt-${i + 1}`}>
+              <h3>{step.title}</h3>
+              <div><p>{step.text}</p></div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+    <Still name="methode" alt={s.stills.method} />
+  </section>
+
+  <section class="stop example" id="beispiel" data-stops="5" tabindex="-1">
+    <div class="copy" data-scroll>
+      <div class="example__head in">
+        <h2>{t.example.heading}</h2>
+        <h3>{t.example.title}</h3>
+      </div>
+      <dl class="pair in">
+        <div class="before">
+          <dt>{t.example.beforeLabel}</dt>
+          <dd>{t.example.before}</dd>
+        </div>
+        <div class="after">
+          <dt>{t.example.afterLabel}</dt>
+          <dd>{t.example.after}</dd>
+        </div>
+      </dl>
+    </div>
+    <ol class="days" aria-label={t.example.timeline.label} style={`--last:${last}`}>
+      {
+        t.example.timeline.items.map((item) => (
+          <li class="in" data-day={item.day} style={`--day:${item.day}`}>
+            <strong>{item.title}</strong>
+            <span>{item.text}</span>
+          </li>
+        ))
+      }
+    </ol>
+    <Still name="beispiel" alt={s.stills.example} />
+  </section>
+
+  <section class="stop work" id="zusammenarbeit" data-stops="6" tabindex="-1">
+    <div class="copy" data-scroll>
+      <h2 class="in">{t.work.heading}</h2>
+      <ul class="terms">
         {
           t.work.items.map((item) => (
-            <li>
+            <li class="in">
               <h3>{item.title}</h3>
               <p>{item.text}</p>
             </li>
           ))
         }
       </ul>
-      <div class="cta">
+      <div class="cta in">
         <a class="button" href={CAL_LINK}>{t.work.cta}</a>
         <p class="hint">{t.work.hint}</p>
       </div>
-    </section>
+    </div>
+    <Still name="zusammenarbeit" alt={s.stills.work} />
+  </section>
 
-    <section class="wash" id="ueber-uns">
-      <div class="wrap section split">
-        <h2>{t.about.heading}</h2>
-        <div>
-          <p class="lead">{t.about.lead}</p>
-          {
-            t.about.photo && (
-              <img class="photo" src={t.about.photo} alt={t.about.photoAlt} width="480" height="600" loading="lazy" />
-            )
-          }
-          <div class="prose stack">
-            {t.about.paragraphs.map((p) => <p>{p}</p>)}
-          </div>
-        </div>
+  <section class="stop about" id="ueber-uns" data-stops="7" tabindex="-1">
+    <div class="copy" data-scroll>
+      <h2 class="in">{t.about.heading}</h2>
+      <p class="lead in">{t.about.lead}</p>
+      {t.about.photo && <img class="photo in" src={t.about.photo} alt={t.about.photoAlt} width="480" height="600" loading="lazy" />}
+      <div class="prose in">
+        {t.about.paragraphs.map((p) => <p>{p}</p>)}
       </div>
-    </section>
+    </div>
+    <Still name="ueber-uns" alt={s.stills.about} />
+  </section>
 
-    <section class="section wrap split" id="fragen">
-      <h2>{t.faq.heading}</h2>
-      <div class="faq">
+  <section class="stop closing" id="gespraech" data-stops="8" tabindex="-1">
+    <div class="copy">
+      <h2 class="in">{s.closing.heading}</h2>
+      <div class="cta in">
+        <a class="button" href={CAL_LINK}>{s.closing.cta}</a>
+        <p class="hint">{s.closing.hint}</p>
+      </div>
+    </div>
+    <Still name="gespraech" alt={s.stills.closing} />
+  </section>
+
+  <section class="stop faq" id="fragen" data-stops="9" tabindex="-1">
+    <div class="copy">
+      <h2 class="in">{t.faq.heading}</h2>
+      <div class="sheet in" data-scroll>
         {
           t.faq.items.map((item, i) => (
             <details open={i === 0}>
-              <summary>
-                <span>{item.q}</span>
-              </summary>
+              <summary><span>{item.q}</span></summary>
               <p>{item.a}</p>
             </details>
           ))
         }
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="end">
-      <div class="wrap end__in">
-        <h2>{t.closing.heading}</h2>
-        <div class="end__act">
-          <p class="lede">{t.closing.text}</p>
-          <div class="cta">
-            <a class="button button--onDark" href={CAL_LINK}>{t.closing.cta}</a>
-            <p class="hint">{t.closing.hint}</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
+  <nav class="rail" aria-label={s.rail.label} data-rail>
+    <ol>
+      {s.rail.stops.map((stop, i) => <li><a href={`#${stop.id}`} data-to={i}><span>{stop.label}</span></a></li>)}
+    </ol>
+    <button type="button" data-next aria-label={s.rail.next}></button>
+  </nav>
 </Base>
 
-<style>
-  /* The page below the pinned sequence slides up over its last picture. */
-  .after {
-    position: relative;
-    z-index: 1;
-    background: var(--paper);
-  }
-
-  :global(.seq.live) ~ .after {
-    margin-top: calc(-1 * var(--stage));
-  }
-
-  :global(.seq:not(.live)) ~ .after {
-    margin-top: var(--space-5);
-  }
-
-  .wash {
-    background: var(--wash);
-  }
-
-  .split,
-  .pair {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: var(--space-4) var(--space-5);
-    align-items: start;
-  }
-
-  .split > h2 {
-    max-width: 18ch;
-  }
-
-  .example__title {
-    font-size: var(--step-title);
-    padding-top: 0.2em;
-  }
-
-  .pair {
-    margin-top: var(--space-4);
-  }
-
-  .pair > div {
-    border-top: 2px solid var(--deep);
-    padding-top: var(--space-2);
-  }
-
-  .pair dt {
-    font-weight: 700;
-    margin-bottom: var(--space-1);
-  }
-
-  .pair__before dd {
-    color: var(--text-soft);
-    max-width: 36ch;
-  }
-
-  .pair__after dd {
-    font-family: var(--font-display);
-    font-size: var(--step-1);
-    line-height: 1.3;
-    max-width: 36ch;
-  }
-
-  /* A true scale: one tick per day, a square on the days when something happens. */
-  .days {
-    --label: 10rem; /* room for the label of the last day */
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(var(--last), minmax(0, 1fr)) var(--label);
-    margin-top: var(--space-5);
-    padding-top: 2.25rem;
-  }
-
-  .days::before {
-    content: '';
-    position: absolute;
-    inset: 0.25rem var(--label) auto 0;
-    height: 0.5rem;
-    background:
-      linear-gradient(var(--deep), var(--deep)) center / 100% 1px no-repeat,
-      repeating-linear-gradient(90deg, var(--deep) 0 1px, transparent 1px calc(100% / var(--last)));
-  }
-
-  .days li {
-    position: relative;
-    grid-row: 1;
-    grid-column: calc(var(--day) + 1) / span 3;
-    display: grid;
-    gap: 0.125rem;
-  }
-
-  .days li:last-child {
-    grid-column: calc(var(--day) + 1) / span 1;
-  }
-
-  .days li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: -2.25rem;
-    width: 1rem;
-    height: 1rem;
-    background: var(--deep);
-  }
-
-  .days strong {
-    font-family: var(--font-display);
-    font-size: var(--step-1);
-    font-weight: 500;
-    font-variant-numeric: lining-nums;
-    line-height: 1.2;
-  }
-
-  .rows {
-    margin-block: var(--space-4);
-  }
-
-  .rows li {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: var(--space-2) var(--space-5);
-    align-items: baseline;
-    padding-block: var(--space-4);
-    border-top: 1px solid var(--rule);
-  }
-
-  .rows li:last-child {
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .rows h3 {
-    font-size: var(--step-title);
-    max-width: 16ch;
-  }
-
-  .rows p {
-    font-size: var(--step-1);
-    line-height: 1.4;
-    max-width: 40ch;
-  }
-
-  .lead {
-    font-family: var(--font-display);
-    font-size: var(--step-title);
-    font-weight: 500;
-    line-height: 1.25;
-    letter-spacing: -0.012em;
-    padding-top: 0.2em;
-    max-width: 26ch;
-    text-wrap: balance;
-  }
-
-  .photo {
-    margin-top: var(--space-4);
-    width: min(100%, 14rem);
-    height: auto;
-  }
-
-  .stack {
-    margin-top: var(--space-3);
-  }
-
-  .stack > * + * {
-    margin-top: var(--space-2);
-  }
-
-  .faq details {
-    border-top: 1px solid var(--rule);
-  }
-
-  .faq details:last-child {
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .faq summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3);
-    padding-block: var(--space-3);
-    font-size: var(--step-1);
-    font-weight: 600;
-    line-height: 1.3;
-    cursor: pointer;
-    list-style: none;
-  }
-
-  .faq summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .faq summary::after {
-    content: '';
-    flex: none;
-    width: 1rem;
-    height: 1rem;
-    background:
-      linear-gradient(var(--deep), var(--deep)) center / 100% 2px no-repeat,
-      linear-gradient(var(--deep), var(--deep)) center / 2px 100% no-repeat;
-    transition: transform 0.3s var(--ease-out);
-  }
-
-  .faq details[open] summary::after {
-    transform: rotate(45deg);
-  }
-
-  .faq summary:hover span {
-    text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 0.2em;
-  }
-
-  .faq details p {
-    padding-bottom: var(--space-3);
-    max-width: 62ch;
-  }
-
-  /* The last word stands on the footer's ground. */
-  .end {
-    background: var(--deep);
-    color: var(--paper);
-  }
-
-  .end__in {
-    display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-    gap: var(--space-4) var(--space-5);
-    align-items: end;
-    padding-block: var(--space-6);
-    border-bottom: 1px solid rgb(251 251 253 / 0.25);
-  }
-
-  .end h2 {
-    font-size: var(--step-3);
-    max-width: 16ch;
-  }
-
-  .end__act {
-    display: grid;
-    gap: var(--space-3);
-  }
-
-  .end :focus-visible {
-    outline-color: var(--gold);
-  }
-
-  @media (max-width: 56rem) {
-    .split,
-    .pair,
-    .rows li,
-    .end__in {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .split,
-    .pair {
-      gap: var(--space-3);
-    }
-
-    .rows li {
-      padding-block: var(--space-3);
-      gap: var(--space-1);
-    }
-
-    .rows h3 {
-      max-width: none;
-    }
-
-    .example__title,
-    .lead {
-      padding-top: 0;
-    }
-  }
-
-  @media (max-width: 56rem) {
-    /* The same scale, standing: each entry is as far from the next as the days between them. */
-    .days {
-      display: block;
-      padding: 0 0 0 2.25rem;
-    }
-
-    .days::before {
-      inset: 0.5rem auto 2.5rem 0.5rem;
-      width: 1px;
-      height: auto;
-      background: var(--deep);
-    }
-
-    .days li + li {
-      margin-top: var(--space-3);
-    }
-
-    .days li + li:last-child {
-      margin-top: calc(var(--space-3) * 7 / 3);
-    }
-
-    .days li::before {
-      left: -2.25rem;
-      top: 0.375rem;
-    }
-  }
-</style>
+<script>
+  import '../tour/tour';
+</script>
