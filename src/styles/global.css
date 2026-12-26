@@ -181,7 +181,8 @@ svg {
 .skip {
   position: absolute;
   left: 1rem;
-  top: -4rem;
+  top: 0;
+  transform: translateY(-110%);
   z-index: 10;
   background: var(--deep);
   color: var(--paper);
@@ -190,6 +191,7 @@ svg {
 
 .skip:focus {
   top: 1rem;
+  transform: none;
 }
 
 /* Button: the one call to action */

@@ -114,12 +114,12 @@ const smooth = (a: number, b: number, x: number) => {
 };
 const line = (a: number, b: number, x: number) => Math.min(1, Math.max(0, (x - a) / (b - a)));
 
-/** State of the works at any place of the route. */
-export function story(p: number): Story {
+/** State of the works at any place of the route. On the way back the water is shut off first, so the channel is empty when it opens. */
+export function story(p: number, target = p): Story {
   return {
     ring: 7 + 29 * line(2.0, 2.96, p),
     wall: 29 + 19 * line(3.0, 3.52, p),
-    supply: p < 1.04 || p > 3.54,
+    supply: p < 1.04 || (p > 3.54 && target > 3.54),
     order: line(1.18, 1.94, p),
     ripe: smooth(4.12, 4.85, p),
     dusk: smooth(8.15, 9, p),

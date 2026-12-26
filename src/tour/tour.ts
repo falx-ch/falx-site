@@ -69,13 +69,15 @@ function copy() {
   history.replaceState({ ...history.state, stop: shown }, '', location.pathname + location.search + (shown ? rail[shown].hash : ''));
 }
 
+/** Where the content of a copy ends, measured from its top. offsetTop leaves out the small shift that waiting copy has. */
+const end = (c: HTMLElement) =>
+  Math.max(...[...c.children].flatMap((x) => (getComputedStyle(x).display === 'contents' ? [...x.children] : [x])).map((x) => (x as HTMLElement).offsetTop + (x as HTMLElement).offsetHeight));
+
 /** Only copy that really needs more room than it has may scroll; everything else keeps its shadows and movement uncut. */
 function rooms() {
   for (const s of stops) {
     const c = s.el.querySelector<HTMLElement>('.copy')!;
-    // offsetTop leaves out the small shift that waiting copy has.
-    const need = Math.max(...[...c.children].map((x) => (x as HTMLElement).offsetTop + (x as HTMLElement).offsetHeight));
-    c.classList.toggle('full', 'scroll' in c.dataset && need > c.clientHeight + 4);
+    c.classList.toggle('full', 'scroll' in c.dataset && !s.el.classList.contains('flow') && end(c) > c.clientHeight + 4);
   }
   more();
 }
@@ -130,30 +132,44 @@ function compose() {
       STOPS[i].wide = { ...wide, fov: widen(wide.fov, k), shift: [wide.shift[0] + 2 * extra, wide.shift[1]], haze: [l, r, below, reach + extra * dir] };
     }
   }
-  if (tall) {
-    // At dusk the works stand between the list of questions and the footer.
-    const base = COMPOSED[FAQ].tall;
-    scene.place(base);
-    const [a, b] = [scene.project([-6.4, 0, 3.03])[1], scene.project([7.2, -2.4, 0])[1]];
-    const wide = scene.project([7.2, 0, 0])[0] - scene.project([-7.2, 0, 0])[0];
-    const button = document.querySelector<HTMLElement>('.faq .cta')!; // the last thing above the free ground
-    const [top, bottom] = [box(FAQ)[0] + button.offsetTop + button.offsetHeight + 12, H - 72];
-    const k = Math.min(0.94 / wide, Math.max(70, bottom - top) / ((b - a) * H));
-    const low = 0.5 + (b - 0.5 + base.shift[1] / 2) * k;
-    STOPS[FAQ].tall = { ...base, fov: widen(base.fov, k), shift: [0, (low - bottom / H) * 2], haze: bottom - top < 70 ? [0, 0, 1, 2] : base.haze };
-  }
+  dusking();
   // In the example the whole model has to stand below the copy.
   const base = COMPOSED[EXAMPLE][tall ? 'tall' : 'wide'];
   scene.place(base);
   const [a, b] = tall ? [scene.project([-6.7, 0, 3]), scene.project([2.5, 0, 3])] : [scene.project([-6.4, 0, 3.03]), scene.project([7.2, -2.4, -0.72])];
-  const top = box(EXAMPLE)[1] + (tall ? 20 : 28 + 84);
+  const el = stops.find((s) => s.of.includes(EXAMPLE))!.el;
+  el.classList.remove('flow');
+  const copyEl = el.querySelector<HTMLElement>('.copy')!;
+  const top = copyEl.offsetTop + end(copyEl) + (tall ? 20 : 28 + 84);
   const bottom = tall ? H - 40 : H - Math.max(20, H * 0.045);
+  // Much enlarged text leaves no room for the works: then the days follow the text as a list and the stop scrolls.
+  const flow = bottom - top < 120;
+  el.classList.toggle('flow', flow);
   const size = (b[1] - a[1]) * H;
   const k = Math.min(Math.max(120, bottom - top) / size, tall ? Infinity : 0.8 / (b[0] - a[0]));
-  // Scaling happens around the middle of the window; the shift then puts the lower edge where it belongs.
   const low = 0.5 + (b[1] - 0.5 + base.shift[1] / 2) * k;
-  STOPS[EXAMPLE][tall ? 'tall' : 'wide'] = { ...base, fov: widen(base.fov, k), shift: [base.shift[0], (low - bottom / H) * 2] };
+  STOPS[EXAMPLE][tall ? 'tall' : 'wide'] = { ...base, fov: widen(base.fov, k), shift: [base.shift[0], (low - bottom / H) * 2], haze: flow ? [0, 0, 1, 2] : base.haze };
   path = route(tall);
+}
+
+/** Upright windows: at dusk the works stand on the free ground between the button and the footer. */
+function dusking() {
+  if (!scene || !tall) return;
+  const H = world.clientHeight;
+  const button = document.querySelector<HTMLElement>('.faq .cta')!;
+  if (!button.offsetParent) return;
+  const base = COMPOSED[FAQ].tall;
+  scene.place(base);
+  const [a, b] = [scene.project([-6.4, 0, 3.03])[1], scene.project([7.2, -2.4, 0])[1]];
+  const wide = scene.project([7.2, 0, 0])[0] - scene.project([-7.2, 0, 0])[0];
+  const top = (button.offsetParent as HTMLElement).offsetTop + button.offsetTop + button.offsetHeight + 12;
+  const bottom = H - 72;
+  const k = Math.min(0.94 / wide, Math.max(70, bottom - top) / ((b - a) * H));
+  // Scaling happens around the middle of the window; the shift then puts the lower edge where it belongs.
+  const low = 0.5 + (b - 0.5 + base.shift[1] / 2) * k;
+  const gone = Math.min(1, Math.max(0, (100 - (bottom - top)) / 30)); // open answers need the ground: the works fade away
+  STOPS[FAQ].tall = { ...base, fov: widen(base.fov, k), shift: [0, (low - bottom / H) * 2], haze: gone ? [0, 0, gone, 2] : base.haze };
+  scene.place(pose);
 }
 
 /** The marks of the seven days stand on the channel itself. */
@@ -260,7 +276,8 @@ function onKey(e: KeyboardEvent) {
     return go(k === 'Home' ? 0 : LAST);
   }
   if (!dir) return;
-  const panel = scroller(stops.find((s) => s.of.includes(glide.target))?.el.querySelector('[data-scroll]') ?? null, dir);
+  const here = stops.find((s) => s.of.includes(glide.target))!.el;
+  const panel = scroller(here.matches('.flow') ? here : here.querySelector('[data-scroll]'), dir);
   if (panel && !glide.moving) {
     e.preventDefault();
     return panel.scrollBy({ top: dir * (k.startsWith('Arrow') ? 90 : panel.clientHeight * 0.85), behavior: 'smooth' });
@@ -309,8 +326,8 @@ function fit() {
   }
   [width, height] = [w, h];
   scene.resize(w, h, DPR());
-  rooms();
   marks();
+  rooms();
   pose = look();
 }
 
@@ -324,7 +341,7 @@ function frame(now: number) {
   const dt = Math.min(raw, 0.05);
   glide.tick(dt);
   copy();
-  const s = story(glide.p);
+  const s = story(glide.p, glide.target);
   if (s.dusk !== dusk) {
     dusk = s.dusk;
     for (const el of [world, railBox]) el.style.setProperty('--dusk', dusk.toFixed(3));
@@ -382,6 +399,13 @@ const off: [EventTarget, string, EventListener, AddEventListenerOptions?][] = [
   [sheet, 'toggle', () => setTimeout(more, 500), { capture: true }],
 ];
 
+/** Opening an answer moves the button: the picture behind it follows. */
+new ResizeObserver(() => {
+  if (!live || !scene || !tall || !width) return;
+  dusking();
+  path = route(tall);
+}).observe(sheet);
+
 let building = false;
 let lost = false; // the 3D picture failed; the plain page stays
 async function build() {
@@ -391,13 +415,15 @@ async function build() {
   await w.load(small ? world.dataset.small! : world.dataset.large!);
   scene = w;
   fit();
-  // Every state is drawn once out of sight, so the graphics card has nothing left to prepare during the first walk.
+  // Every state and every copy is drawn once out of sight, so nothing is left to prepare during the first walk.
+  root.classList.add('warm');
   for (const p of [0, 1.4, 2.5, 3.5, 4, 5.5, 6, 7, 8.5, 9]) {
     w.settle(story(p));
     w.place(path(p));
     for (const dt of [0, 0.05]) w.draw(story(p), 0, dt);
     await new Promise(requestAnimationFrame);
   }
+  root.classList.remove('warm');
   w.settle(story(glide.p));
   canvas.addEventListener('webglcontextlost', () => {
     lost = true;
@@ -459,7 +485,7 @@ function leave() {
   for (const [t, n, f, o] of off) t.removeEventListener(n, f, o);
   for (const el of [world, railBox]) el.style.removeProperty('--dusk');
   dusk = 0;
-  root.classList.remove('live', 'ready', 'dark', 'zoomed');
+  root.classList.remove('live', 'ready', 'warm', 'dark', 'zoomed');
   foot.inert = false;
   place = glide.target;
   const li = steps.find((x) => Number(x.dataset.at) === glide.target);

@@ -475,6 +475,14 @@ html:not(.live) .example .still {
   opacity: 0.002; /* as good as invisible, but already painted */
 }
 
+.live.warm .stop {
+  visibility: visible;
+}
+
+.live.warm .stop:not(.on) .in {
+  opacity: 0.002;
+}
+
 .live .past .in {
   transform: translateY(-1.25rem);
 }
@@ -659,6 +667,47 @@ html:not(.live) .example .still {
   bottom: 1.5rem;
 }
 
+/* Much enlarged text: the days follow the text as a list, and the stop scrolls. */
+.live .example.flow.on {
+  overflow-y: auto;
+  pointer-events: auto;
+}
+
+/* The text runs out at the header and at the marks, not under them. */
+.live .stop.example.flow {
+  inset: var(--head) 0 var(--rail, 0px);
+  padding-block: 1.25rem;
+}
+
+.live .example.flow .copy {
+  max-height: none;
+}
+
+.live .example.flow .days {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) 0;
+}
+
+.live .example.flow .days li {
+  position: static;
+  width: auto;
+}
+
+.live .example.flow .days li::before,
+.live .example.flow .days li::after {
+  display: none;
+}
+
+.live .example.flow .days :is(strong, span) {
+  position: static;
+  display: block;
+  white-space: normal;
+  transform: none;
+}
+
 .live .work .copy {
   justify-self: end;
   width: min(48rem, 49vw);
@@ -752,11 +801,21 @@ html:not(.live) .example .still {
   margin: 0;
   overflow: visible;
   min-height: 0;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template: auto minmax(0, 1fr) / minmax(0, 4fr) minmax(0, 8fr);
   row-gap: clamp(1rem, 3.4vh, 1.75rem);
 }
 
+/* The tour goes by the shape of the window, the plain page by its width: both places are named here. */
+.live .faq h2 {
+  grid-area: 1 / 1;
+}
+
+.live .faq .sheet {
+  grid-area: 1 / 2 / span 2;
+}
+
 .live .faq .cta {
+  grid-area: 2 / 1;
   flex-direction: column;
   align-items: flex-start;
   align-self: start;
@@ -1165,6 +1224,10 @@ html:not(.live) .example .still {
     height: 1px;
   }
 
+  .live .example.flow .days {
+    padding-inline: var(--edge);
+  }
+
   .live .days strong,
   .live .days span {
     left: var(--words);
@@ -1190,7 +1253,7 @@ html:not(.live) .example .still {
 
   /* The last light stands behind the works, between the questions and the footer. */
   .live .evening::after {
-    background: linear-gradient(#071c38 0%, #12294b 30%, #3b3857 58%, #8a5355 73%, #c9804f 82%, #4a3a52 89%, #0a1c38 94%, #001428 100%);
+    background: linear-gradient(#071c38 0%, #12294b 30%, #3b3857 58%, #8a5355 72%, #c9804f 80.5%, #4a3a52 87%, #0a1c38 91.5%, #001428 100%);
   }
 
   /* The button stands in the header already. */
@@ -1260,7 +1323,8 @@ html:not(.live) .example .still {
     display: none;
   }
 
-  .live .faq .copy > * {
+  .live .faq .copy > *:nth-child(n) {
+    grid-area: auto;
     margin: 0;
   }
 
@@ -1357,5 +1421,33 @@ html:not(.live) .example .still {
   .live:not([data-stop='0']) .rail button {
     opacity: 0;
     visibility: hidden;
+  }
+}
+
+/* Very narrow phones: the name stands above the marks, so every mark stays wide enough for a finger. */
+@media (max-width: 380px) and (max-aspect-ratio: 1/1) {
+  .live {
+    --rail: calc(3.125rem + env(safe-area-inset-bottom));
+  }
+
+  .live .rail ol,
+  .live.dark .rail ol {
+    padding: 0.875rem 0 0;
+  }
+
+  .live .rail ol a[aria-current] span,
+  .live.dark .rail ol:nth-child(n) a[aria-current] span {
+    top: 0.125rem;
+  }
+
+  /* The footer stands higher here, so night has to begin higher too. */
+  .live .evening::after {
+    background: linear-gradient(#071c38 0%, #12294b 30%, #3b3857 56%, #8a5355 69%, #c9804f 77%, #4a3a52 83%, #0a1c38 88%, #001428 100%);
+  }
+}
+
+@media (max-width: 340px) and (max-aspect-ratio: 1/1) {
+  .live .foot__brand {
+    display: none;
   }
 }

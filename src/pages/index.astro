@@ -4,6 +4,7 @@
 // on <html> turns the same markup into the 3D tour. See src/tour/ and DESIGN.md.
 import Base from '../layouts/Base.astro';
 import Still from '../components/Still.astro';
+import Whole from '../components/Whole.astro';
 import { CAL_LINK } from '../config';
 import { getStrings } from '../i18n';
 import '../styles/tour.css';
@@ -125,10 +126,10 @@ const LIVE = '(prefers-reduced-motion: no-preference) and (min-height: 560px) an
 
   <section class="stop about" id="ueber-uns" data-stops="7" tabindex="-1">
     <div class="copy" data-scroll>
-      <h2 class="in">{t.about.heading}</h2>
+      <h2 class="in"><Whole text={t.about.heading} /></h2>
       <p class="direct in">{t.about.direct}</p>
       <div class="prose in">
-        {t.about.paragraphs.map((p) => <p>{p.split('KI-Agenten').map((part, i) => <>{i > 0 && <span class="whole">KI-Agenten</span>}{part}</>)}</p>)}
+        {t.about.paragraphs.map((p) => <p><Whole text={p} /></p>)}
       </div>
     </div>
     <Still name="ueber-uns" alt={s.stills.about} />

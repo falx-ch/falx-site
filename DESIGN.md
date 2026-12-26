@@ -137,7 +137,7 @@ Everything around the model stays quiet: navy text, square deep-navy buttons, ge
 - Navy and deep-navy text and controls; gold only on dark ground, as button hover and as selection.
 - Square corners everywhere.
 - Vollkorn 500 headings, Source Sans 3 body, all sizes fluid.
-- One call to action, "Engpass finden", with its hint beside or below it (without it only in the header and under the questions on phones).
+- One call to action, "Engpass finden", with its hint beside or below it (without it only in the header, and at the questions on phones and in very low windows).
 - A complete plain page with still pictures for reduced motion, without WebGL and without JavaScript.
 
 ## Colors
