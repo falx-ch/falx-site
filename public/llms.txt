@@ -20,7 +20,7 @@ Falx GmbH is based in Bülach, Switzerland, and works from Zürich. Meetings are
 
 ## Pages
 
-- [Home](https://falx.ch/): the offer, the method, an example, how the collaboration works, about Chris Kobler, and frequently asked questions.
+- [Home](https://falx.ch/): the offer, the method, an example, how the collaboration works, about Falx, and frequently asked questions.
 - [Impressum](https://falx.ch/impressum/): legal notice of Falx GmbH.
 - [Datenschutz](https://falx.ch/datenschutz/): privacy policy of Falx GmbH.
 - [AGB](https://falx.ch/agb/): terms of service of Falx GmbH.

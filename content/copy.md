@@ -1,9 +1,10 @@
-# Texte Startseite (Entwurf 4, zur Durchsicht)
+# Texte Startseite (Entwurf 7, zur Durchsicht)
 
 Sprache: Deutsch, Schweizer Schreibweise, Sie-Form.
-Die Seite spricht als «wir». Nur wo es um Chris Kobler geht, steht «ich».
+Die Seite spricht als «wir»: Chris Kobler und spezialisierte KI-Agenten.
 Auf der Seite stehen keine Preise.
-`CAL_LINK` ist der Platzhalter für den Buchungslink.
+`CAL_LINK` ist der Buchungslink.
+Alle Abschnitte stehen in einem 3D-Rundgang um das Aquädukt mit zehn Stationen.
 Offene Punkte stehen am Ende.
 
 ---
@@ -21,7 +22,7 @@ ist kostenlos.
 ## Navigation
 
 - So gehen wir vor
-- Über mich
+- Über uns
 - Knopf: Engpass finden → `CAL_LINK`
 
 ---
@@ -51,9 +52,11 @@ Wo klemmt es bei Ihnen?
 - Rechnungen sind verschickt, aber das Geld kommt nicht.
 - Ihre Website hat Besucher, aber kaum jemand meldet sich.
 
-**Schlusssatz:**
-Meistens bremst eine einzige Stelle den ganzen Betrieb. Genau dort setzen
-wir an. Jede Woche, die das so bleibt, kostet Sie Aufträge.
+Die vier Aussagen stehen zusammen als vier Steinplatten.
+
+Der Satz
+«Jede Woche, die das so bleibt, kostet Sie Aufträge.» ist weggefallen: Er
+ist eine Behauptung ohne Beleg.
 
 ---
 
@@ -62,22 +65,20 @@ wir an. Jede Woche, die das so bleibt, kostet Sie Aufträge.
 **Überschrift:**
 Erst vereinfachen, dann automatisieren.
 
-**Einleitung:**
-Ein umständlicher Ablauf wird nicht besser, nur weil er automatisch
-läuft.
+Die Überschrift bleibt über drei Stationen stehen. Pro Station ist ein
+Schritt offen.
 
 **Schritt 1: Vereinfachen**
 Wir gehen den Ablauf mit Ihnen durch und streichen alles Unnötige.
 
 **Schritt 2: Automatisieren**
-Was sich wiederholt, erledigt künftig ein System. Wir bauen es mit Ihren
-bestehenden Programmen.
+Was sich wiederholt, erledigt künftig ein System.
 
 **Schritt 3: Ausbauen**
 Wenn das läuft, kommt der nächste Engpass dran.
 
-**Zusatz:**
-KI setzen wir nur dort ein, wo sie etwas bringt.
+Hier nicht verwendet: «Wir bauen es mit Ihren
+bestehenden Programmen.» Der Satz zur KI steht jetzt in «Über uns».
 
 ---
 
@@ -96,8 +97,13 @@ Offerten nachfassen
 Offerten gehen raus, und niemand fragt nach.
 
 **Nachher:**
-Nach 3 und nach 7 Tagen geht automatisch eine freundliche Erinnerung
-raus. Sie sehen jederzeit, welche Offerten noch offen sind.
+Freundliche Erinnerungen gehen automatisch raus. Sie sehen jederzeit,
+welche Offerten noch offen sind.
+
+**Zeitleiste:**
+- Tag 0: Offerte geht raus
+- Tag 3: Erste Erinnerung
+- Tag 7: Zweite Erinnerung
 
 ---
 
@@ -110,42 +116,57 @@ So läuft die Zusammenarbeit.
 Wenn sich Ihr Problem nicht mit einem System lösen lässt, sagen wir Ihnen
 das.
 
+**Erst vereinfachen**
+Ein umständlicher Ablauf wird nicht besser, nur weil er automatisch läuft.
+
 **Klare Abmachung**
 Vor dem Start steht schriftlich fest, was wir bauen und bis wann.
 
-**Jede Woche ein Blick aufs Ergebnis**
+**Jede Woche ein Blick**
 Einmal pro Woche sehen Sie in 30 Minuten, was schon läuft.
 
 **Knopf:** Engpass finden → `CAL_LINK`
 
 ---
 
-## 6. Über mich
+## 6. Über uns
+
+«Über uns» steht nur in der Navigation, nicht als Überschrift.
 
 **Überschrift:**
-Über mich
+Wir, das sind Chris Kobler und spezialisierte KI-Agenten.
 
-**Bild:** Foto von Chris Kobler (liefert Chris).
+**Direkt darunter:**
+Vom ersten Gespräch bis zur Übergabe haben Sie mit Chris persönlich zu tun.
 
 **Text:**
-Ich bin Chris Kobler und arbeite seit 2015 in der Informatik. Angefangen
-habe ich als Softwareentwickler. Später habe ich Schweizer Firmen beraten
-und im Onlinehandel gearbeitet. 2024 habe ich Falx gegründet.
+Chris spricht mit Ihnen und trifft die Entscheidungen. Die KI-Agenten
+arbeiten im Hintergrund mit. In Ihrem Betrieb setzen wir KI nur dort ein,
+wo sie etwas bringt.
 
-Neben Falx arbeite ich Teilzeit an einer Zürcher Hochschule. Dort betreue
-ich Geschäftsanwendungen und gebe Schulungen.
+Chris ist seit 2015 in der Informatik, hat 2024 Falx gegründet und arbeitet
+daneben Teilzeit an einer Zürcher Hochschule.
 
-Bei Falx haben Sie vom ersten Gespräch bis zur Übergabe mit mir zu tun.
+**Bild:** Keines (Entscheid von Chris, Dezember 2026).
 
 ---
 
 ## 7. Häufige Fragen
+
+**Knopf:** Engpass finden → `CAL_LINK`
+
+**Hinweis beim Knopf (nur auf breiten Fenstern):** Kostenloses Gespräch, 30 Minuten.
 
 **Was passiert im Erstgespräch?**
 Wir gehen Ihren Betrieb in vier Fragen durch. Wie werden Leute auf Sie
 aufmerksam? Wie schnell werden daraus Anfragen und Termine? Wie werden
 aus Anfragen bezahlte Aufträge? Und wie oft kommen Kunden wieder? Wo die
 Zahlen am schwächsten sind, setzen wir an.
+
+**Und nach dem Gespräch?**
+Wenn wir einen lösbaren Engpass finden, arbeiten wir einen Vorschlag aus.
+Den gehen wir in einem zweiten Gespräch mit Ihnen durch. Danach
+entscheiden Sie, ob wir starten.
 
 **Was kostet das Erstgespräch?**
 Nichts. Es dauert 30 Minuten und verpflichtet Sie zu nichts.
@@ -175,31 +196,44 @@ Ihre Daten liegen in Europa. Wenn Sie die Schweiz brauchen, richten wir
 das so ein. Wir richten uns nach dem Schweizer Datenschutzgesetz (revDSG)
 und der DSGVO (GDPR).
 
-**Und nach dem Gespräch?**
-Wenn wir einen lösbaren Engpass finden, arbeiten wir einen Vorschlag aus.
-Den gehen wir in einem zweiten Gespräch mit Ihnen durch. Danach
-entscheiden Sie, ob wir starten.
-
 ---
 
 ## 8. Abschluss
 
 **Überschrift:**
-Finden wir Ihren Engpass.
+Wo steckt Ihr Engpass?
 
-**Text:**
-30 Minuten, kostenlos und unverbindlich.
+Weitere Möglichkeiten, falls Chris vergleichen will:
+- «Finden Sie Ihren Engpass.»
+- «Was bremst Ihren Betrieb?»
+- «An welcher Stelle hakt es bei Ihnen?»
 
 **Knopf:** Engpass finden → `CAL_LINK`
+
+**Hinweis beim Knopf:** 30 Minuten, kostenlos und unverbindlich.
+
+---
+
+## Bedienung des Rundgangs
+
+- Rundgang überspringen (Sprunglink für die Tastatur)
+- Stationen: Start, Wo klemmt es?, Vereinfachen, Automatisieren, Ausbauen,
+  Ein Beispiel, Zusammenarbeit, Über uns, Engpass finden, Häufige Fragen
+- Weiter zur nächsten Station
 
 ---
 
 ## Fusszeile
 
-- Falx GmbH
+- © 2026 Falx GmbH
 - Impressum
 - Datenschutz
 - AGB
+- So gehen wir vor, Über uns (nur auf den schlichten Seiten; im Rundgang
+  stehen diese zwei Links bloss in der Kopfzeile)
+
+Bei den häufigen Fragen steht «Engpass finden» nur einmal, als goldener Knopf
+bei den Fragen. Die Kopfzeile zeigt dort das Logo und die zwei Seitenlinks.
 
 ---
 
@@ -213,11 +247,37 @@ Finden wir Ihren Engpass.
    Kunden aus derselben Branche da sind.
 3. **Beispiel:** Abschnitt 4 ist ein Beispiel, kein Kundenfall. Er wird
    durch einen echten Kundenfall ersetzt, sobald es einen gibt.
-4. **Über mich:** Vorerst nur Fakten. Chris ergänzt den Abschnitt bei
-   Bedarf in eigenen Worten. Das Foto liefert Chris. Noch zu entscheiden:
-   den Satz zur Teilzeit an der Hochschule streichen, nur die Schulungen
-   erwähnen oder so lassen.
-5. **FAQ Datenschutz:** Neu formuliert nach Angabe von Chris (Standard
-   Europa, Schweiz auf Wunsch, DSG und DSGVO). Chris prüft den Wortlaut.
-6. **Fusszeile:** Vorerst ohne LinkedIn und Instagram. Die Links kommen
-   dazu, sobald die Profile gepflegt sind.
+4. **Über uns:** Neuer Text, ersetzt «Über mich». Chris bestätigt:
+   - die neue Überschrift mit «spezialisierte KI-Agenten»;
+   - «Chris spricht mit Ihnen und trifft die Entscheidungen. Die KI-Agenten
+     arbeiten im Hintergrund mit.»;
+   - den gekürzten Werdegang (Softwareentwicklung, Beratung und
+     Onlinehandel stehen nicht mehr darin) und ob der Satz zur Hochschule
+     bleibt.
+5. **FAQ Datenschutz:** «Ihre Daten liegen in Europa.» und der Satz zu
+   revDSG und DSGVO müssen für jedes eingesetzte Programm stimmen, auch für
+   die KI-Agenten. Chris prüft den Wortlaut, bevor die Seite online geht.
+6. **FAQ weitere Aussagen:** Chris bestätigt «Meistens nicht. Wir verbinden
+   die Programme, die Sie schon haben.», «Abgeschlossen ist das Projekt erst,
+   wenn alles so läuft, wie Sie es brauchen.» und «Falx ist in Zürich.» (Sitz
+   laut Impressum: Bülach).
+7. **Abschluss:** «Meistens bremst eine einzige Stelle den ganzen Betrieb.
+   Genau dort setzen wir an.» steht nicht mehr auf der Seite: Der Rundgang
+   zeigt es, und der Abschluss hat nur noch eine Überschrift. Chris sagt, ob
+   der Satz zurückkommen soll.
+8. **Zeitleiste im Beispiel:** Chris prüft die drei Beschriftungen.
+9. **Datenschutzerklärung:** Der Rechtstext nennt Cookies, Werbung und
+   Dienste wie retention.com und rb2b.com. Diese Website verwendet nichts
+   davon. Chris lässt den Text anpassen.
+10. **Fusszeile:** Vorerst ohne LinkedIn und Instagram. Die Links kommen
+    dazu, sobald die Profile gepflegt sind.
+11. **Gekürzte Texte:** Chris bestätigt drei Kürzungen:
+   - «Erst vereinfachen, dann automatisieren» heisst in der Zusammenarbeit
+     jetzt «Erst vereinfachen» (der ganze Satz ist die Überschrift der
+     Methode);
+   - «Jede Woche ein Blick aufs Ergebnis» heisst «Jede Woche ein Blick»;
+   - beim Beispiel steht «Nach 3 und nach 7 Tagen» nur noch auf der
+     Zeitleiste, nicht mehr im Text unter «Nachher».
+12. **Abschluss-Überschrift:** «Finden wir Ihren Engpass.» klang übersetzt
+    und heisst neu «Wo steckt Ihr Engpass?». Chris bestätigt oder wählt eine
+    der Möglichkeiten in Abschnitt 8.

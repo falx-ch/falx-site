@@ -88,8 +88,10 @@ Do not invent one.
 - No social links for now. A Falx LinkedIn page and the owner's LinkedIn
   and Instagram exist but are not active; links are added once they are.
 - No prices appear on the site.
-- The site speaks as "wir". "Ich" is used only where the text is about
-  Chris Kobler personally.
+- The site speaks as "wir": Chris Kobler and specialised AI agents
+  ("KI-Agenten", always plural; the owner rejected "KI-Mitarbeiter"). The section "Über uns" replaces "Über mich"
+  (decided by the owner, December 2026). AI stays a tool there too, never
+  the headline of the offer.
 - How an engagement runs (confirmed by the owner):
   - Falx continues after the first analysis only if a system can actually
     fix the problem.
