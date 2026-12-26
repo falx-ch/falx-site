@@ -184,9 +184,9 @@ vec3 sky(vec3 r) {
   return day;
 }
 /** Reflected sky, the sun on the crests and, in the evening, the warm band over the horizon. */
-vec3 shine(vec3 body, vec3 n, vec3 v, out vec3 glow) {
+vec3 shine(vec3 body, vec3 n, vec3 up, vec3 v, out vec3 glow) {
   float f = .025 + .55 * pow(1. - clamp(dot(n, v), 0., 1.), 5.);
-  vec3 r = reflect(-v, n), flat_ = reflect(-v, vec3(0., 0., 1.)), rs = reflect(-v, normalize(n + vec3(0., 0., .35)));
+  vec3 r = reflect(-v, n), flat_ = reflect(-v, up), rs = reflect(-v, normalize(n + up * .35)); // up: the way the water faces without its ripples
   // The sun is drawn half way towards the mirrored view, so its glitter is found from every stop.
   vec3 s = normalize(normalize(SUN) + flat_ * .9);
   float g = max(dot(rs, s), 0.), spark = pow(g, 260.) * .36 + pow(g, 60.) * .13; // soft gleams on the backs of the ripples, no white dots
@@ -194,25 +194,28 @@ vec3 shine(vec3 body, vec3 n, vec3 v, out vec3 glow) {
   return mix(body, sky(r), f) + vec3(1., .97, .90) * spark;
 }`;
 
-export const channelVert = /* glsl */ `
-uniform float uLevel, uGap, uTime; varying vec3 vPos;
-void main() {
-  vec3 p = position; float lip = smoothstep(-1.75, -1.21, p.x) * step(p.x, -1.0) * uGap;
-  float e = uLevel; p.z = 2.742 + .203 * e * (1. - .30 * lip * e) - .012 * (1. - e);
-  p.z += (sin(p.x * 9. - uTime * 5.) * .0022 + sin(p.x * 17. + p.y * 11. - uTime * 7.4) * .0013) * e;
-  vPos = p; gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(p, 1.);
+/** The skin of the stream. The fall begins on the same line with the same heights, so there is no joint between the two. */
+const surface = /* glsl */ `
+uniform float uLevel, uGap, uTime;
+float surface(vec2 p) {
+  float lip = smoothstep(-1.75, -1.21, p.x) * step(p.x, -1.0) * uGap, e = uLevel;
+  return 2.742 + .203 * e * (1. - .30 * lip * e) - .012 * (1. - e)
+    + (sin(p.x * 9. - uTime * 5.) * .0022 + sin(p.x * 17. + p.y * 11. - uTime * 7.4) * .0013) * e;
 }`;
 
-export const channelFrag = /* glsl */ `
-uniform float uLevel, uGap, uFront, uTravel; varying vec3 vPos; ${finish} ${noise} ${waterLight}
-void main() {
-  float px = sqrt(length(dFdx(vPos.xy)) * length(dFdy(vPos.xy))); // before anything is left out, so it is always defined
-  float wob = (vnoise(vec2(vPos.y * 9., uTime * 1.6)) - .5) * .34 - abs(vPos.y) * .35;
-  float ahead = vPos.x - (uFront + wob);
-  if (ahead > 0. || (uGap > .5 && abs(vPos.x) < 1.212) || (uGap > .5 && vPos.x > 0. && uFront < 1.3)) discard;
-  float side = abs(vPos.y);
+/**
+ * The look of running water, for the stream and the fall alike. at: place along and across the stream; past the lip the
+ * way along goes on as the water would have run on level ground, so the ripples travel over the edge and are drawn out by the fall.
+ * t, up: along the water and out of it. pull: how much the fall has drawn it out. drop: 0 in the channel, 1 well below the lip.
+ * thin: 0 for deep water, 1 for a clear sheet with nothing but air behind it.
+ */
+const current = /* glsl */ `
+uniform float uTravel;
+struct Water { vec3 c, glow; float shore, foam, fold; };
+Water current(vec2 at, vec3 t, vec3 up, vec3 v, float pull, float drop, float thin, float lip, float px) {
+  Water o; float side = abs(at.y);
   // The stream is quick in the middle and held back by the walls; the ripples bend with it.
-  vec2 q = vec2(vPos.x - uTravel, vPos.y);
+  vec2 q = vec2(at.x - uTravel, at.y);
   q.x += side * side * 1.5;
   vec3 slow = wave(q * vec2(1.7, 4.2));
   q += (slow.yz * .035 - .02) * vec2(1., .5);
@@ -220,54 +223,101 @@ void main() {
     + layer(q, vec2(8.3, 17.), vec2(-uTime * 1.3, -uTime * .5), .0200, px)
     + layer(q, vec2(19., 31.), vec2(-uTime * 2.4, uTime * 1.1), .0095, px)
     + layer(q, vec2(43., 59.), vec2(-uTime * 4.2, -uTime * 1.9), .0030, px);
-  vec3 n = normalize(vec3(-w.yz, 1.)), v = normalize(cameraPosition - vPos);
+  // Falling water is drawn into cords: long folds across the sheet that catch the sky and the sun like the ripples above.
+  vec3 cord = vec3(0.);
+  if (drop > 0.) cord = (wave(q * vec2(1.3, 15.)) - vec3(.5, 0., 0.)) + .45 * (wave(q * vec2(2.9, 37.) + 5.) - vec3(.5, 0., 0.));
+  w.yz = w.yz * (1. + .5 * drop) + vec2(0., cord.z * .34) * drop;
+  vec3 n = normalize(up - t * w.y * pull - vec3(0., 1., 0.) * w.z);
   // Depth: deep blue in the middle, clear and light over the stone at the sides.
   float shore = smoothstep(.17, .385, side + w.x * .9 + (slow.x - .5) * .05);
+  shore = mix(shore, shore * .35 + .30 * smoothstep(-.1, .6, cord.x), drop); // no stone below the fall: light comes through where it is thin
   vec3 body = mix(vec3(.003, .082, .235), vec3(.070, .345, .420), shore);
-  body *= 1. + clamp(dot(w.yz, vec2(.45, .95)), -.55, .9); // slopes towards the sun let more light through
+  body = mix(body, mix(vec3(.120, .345, .540), vec3(.330, .580, .710), clamp(shore + cord.x * .5 + .2, 0., 1.)), thin * .88); // little water, much air: pale and clear
+  body *= 1. + clamp(dot(w.yz, vec2(.45, .95)), -.55, .9) * (1. - .5 * thin); // slopes towards the sun let more light through
   float net = caustic(q * vec2(5.6, 9.5) + w.yz * .25 + slow.x * 3., uTime * .75) * (1. - smoothstep(.016, .060, px));
-  body += vec3(.30, .46, .44) * min(net, 1.5) * mix(.58, .86, shore);
-  vec3 glow, c = shine(body, n, v, glow);
-  // Contact: a dark wet joint along the wall with a fine light rim on the water beside it.
+  body += vec3(.30, .46, .44) * min(net, 1.5) * mix(.58, .86, shore) * mix(1., .55, drop);
+  o.c = shine(body, n, up, v, o.glow);
+  // Contact: a dark wet joint along the wall with a fine light rim on the water beside it. It ends with the wall.
   float joint = smoothstep(.366, .384, side + w.x * .25), brim = (1. - smoothstep(0., .012 + px, abs(side - .357 + w.x * .25)));
-  c = mix(c, vec3(.020, .060, .075), joint * .75) + vec3(.62, .74, .76) * brim * .28;
+  float wall = 1. - smoothstep(0., .25, drop);
+  o.c = mix(o.c, vec3(.020, .060, .075), joint * .75 * wall) + vec3(.62, .74, .76) * brim * .28 * wall;
+  // Foam: a few flecks before the lip, torn open more and more on the way down.
+  o.foam = 0.;
+  if (lip > 0.) {
+    float fleck = fbm(q * vec2(5., 22.)), tear = fbm(q * vec2(2.6, 11.) + 9.);
+    o.foam = lip * smoothstep(.56, .80, fleck) * .45 * (1. - drop) + drop * smoothstep(.66 - .24 * drop, .92 - .20 * drop, tear * .5 + fleck * .3 + (cord.x + .7) * .15 + w.x * 1.2);
+    // Fine threads of air, drawn out by the fall.
+    float thread = vnoise(q * vec2(1.6, 46.)) * .6 + vnoise(q * vec2(2.7, 83.) + 3.) * .4;
+    o.foam = max(o.foam, thin * .62 * smoothstep(.56, .80, thread) * (1. - smoothstep(.010, .030, px)));
+  }
+  o.shore = shore; o.fold = clamp(.5 + cord.x * .8, 0., 1.);
+  return o;
+}`;
+
+export const channelVert = /* glsl */ `
+varying vec3 vPos; ${surface}
+void main() {
+  vec3 p = position; p.z = surface(p.xy);
+  vPos = p; gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
+}`;
+
+export const channelFrag = /* glsl */ `
+uniform float uLevel, uGap, uFront; varying vec3 vPos; ${finish} ${noise} ${waterLight} ${current}
+void main() {
+  float px = sqrt(length(dFdx(vPos.xy)) * length(dFdy(vPos.xy))); // before anything is left out, so it is always defined
+  float wob = (vnoise(vec2(vPos.y * 9., uTime * 1.6)) - .5) * .34 - abs(vPos.y) * .35;
+  float ahead = vPos.x - (uFront + wob);
+  if (ahead > 0. || (uGap > .5 && vPos.x > 0. && uFront < 1.3)) discard;
+  float lip = uGap * smoothstep(-1.75, -1.215, vPos.x) * step(vPos.x, -1.);
+  Water o = current(vPos.xy, vec3(1., 0., 0.), vec3(0., 0., 1.), normalize(cameraPosition - vPos), 1., 0., 0., lip, px);
+  vec2 q = vec2(vPos.x - uTravel + vPos.y * vPos.y * 1.5, vPos.y);
   float froth = (1. - smoothstep(.0, .55, -ahead)) * smoothstep(.34, .62, fbm(q * vec2(7., 15.)) + .25 * (1. - smoothstep(0., .22, -ahead))) * step(uFront, 6.3);
-  float lip = uGap * smoothstep(-1.62, -1.22, vPos.x) * step(vPos.x, -1.) * smoothstep(.50, .72, fbm(vec2(vPos.x * 5. - uTravel * 5., vPos.y * 26.)));
-  // Towards the edge the stream gets thin and light, so it goes over into the fall without a step.
-  c = mix(c, vec3(.11, .30, .46), uGap * step(vPos.x, -1.) * smoothstep(-2.05, -1.23, vPos.x) * .62);
-  c = mix(c, vec3(.90, .95, .97), clamp(max(froth * .85, lip * .55), 0., 1.));
-  float alpha = smoothstep(.02, .16, uLevel) * mix(.80, mix(.97, .74, shore), uLevel);
-  vec3 o = finish(c, glow); gl_FragColor = vec4(o * alpha, alpha) * clear();
+  vec3 c = mix(o.c, vec3(.90, .95, .97), clamp(max(froth * .85 * (1. - lip), o.foam), 0., 1.));
+  // At the lip the bed ends: there the water covers by itself, so what lies behind it draws no line.
+  float alpha = smoothstep(.02, .16, uLevel) * mix(mix(.80, mix(.97, .74, o.shore), uLevel), .97, lip);
+  vec3 g = finish(c, o.glow); gl_FragColor = vec4(g * alpha, alpha) * clear();
 }`;
 
 export const fallVert = /* glsl */ `
-uniform float uTime, uBack; varying vec2 vS;
+uniform float uBack; varying vec3 vPos, vAlong; varying vec2 vAt; ${surface}
 void main() {
-  float s = position.x, u = position.y, dz = s * 3.02, r = sqrt(dz);
-  vec3 p = vec3(-1.21 + .827 * r / (1. + .102 * r), u * .372 * (1. - .16 * s), 2.905 - dz * .986);
-  float k = smoothstep(0., .5, s);
-  p.x += k * (sin(u * 7. + r * 8. - uTime * 9.) * .012 + sin(u * 17. - uTime * 13. + r * 14.) * .008) - uBack * (.035 + .02 * s);
-  p.y += k * sin(r * 11. - uTime * 8. + u * 3.) * .009;
-  vS = vec2(s, u); gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(p, 1.);
+  // r grows with the time since the lip; the water keeps its pace along x and drops with the square of r.
+  float r = position.x, u = position.y, s = r * r / 3.02, run = 1. + .102 * r;
+  float x = -1.21 + .827 * r / run, y = u * .388, free = smoothstep(0., 1.2, r);
+  vec3 p = vec3(x, y * (1. - .18 * smoothstep(0., 1.738, r)), surface(vec2(-1.21, y)) - r * r * .986);
+  p.x += free * (sin(u * 7. + r * 8. - uTime * 9.) * .012 + sin(u * 17. - uTime * 13. + r * 14.) * .008) - uBack * free * .055;
+  p.y += free * sin(r * 11. - uTime * 8. + u * 3.) * .009;
+  vPos = p; vAt = vec2(r, y); vAlong = vec3(.827 / (run * run), 0., -1.972 * r);
+  gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
 }`;
 
 export const fallFrag = /* glsl */ `
-uniform float uFlow, uHead, uTail, uBack; varying vec2 vS; ${finish} ${noise} ${waterLight}
+uniform float uFlow, uHead, uTail, uBack; varying vec3 vPos, vAlong; varying vec2 vAt; ${finish} ${noise} ${waterLight} ${current}
 void main() {
-  float s = vS.x, u = vS.y, r = sqrt(s * 3.02);
-  float strand = fbm(vec2(u * 9. + uBack * 5., r * 1.5 - uTime * 2.3)), fine = vnoise(vec2(u * 34. + uBack * 9., r * 5. - uTime * 6.5));
+  float r = vAt.x, s = r * r / 3.02, u = vAt.y / .388, run = 1. + .102 * r, drop = smoothstep(0., 1.25, r), thin = smoothstep(0., 1.05, r);
+  vec2 at = vec2(-1.21 + .827 * r / run, vAt.y);
+  float px = sqrt(length(dFdx(at)) * length(dFdy(at)));
   float rag = (vnoise(vec2(u * 8., uTime * 2.)) - .5) * .30;
   if (s > uHead + rag * uHead || s < uTail + rag * step(.001, uTail)) discard;
-  float body = strand * .72 + fine * .28;
-  float open = mix(-.05, .43, smoothstep(.02, 1., s)) + (1. - uFlow) * .42 + smoothstep(.80, 1.02, abs(u)) * .35;
-  float a = smoothstep(open - .06, open + .16, body);
-  float white = clamp(smoothstep(.46, .74, body) * mix(.35, 1., s) + smoothstep(.0, .05, s) * .12 + s * .28, 0., 1.);
-  vec3 c = mix(vec3(.018, .200, .350), vec3(.93, .97, .99), white);
-  c = mix(c, vec3(.55, .78, .90), .16 * (1. - white));
-  float bend = 1. - smoothstep(.0, .20, s); // the bend still has the colour of the channel, the strands open below it
-  c = mix(c, vec3(.11, .30, .46) + .22 * smoothstep(.45, .8, body), bend * .85); a = mix(a, 1., bend * .9);
-  a *= mix(.90, .72, s) * (1. - .35 * uBack);
-  gl_FragColor = vec4(finish(c) * a, a) * clear();
+  vec3 t = normalize(vAlong), up = vec3(-t.z, 0., t.x), v = normalize(cameraPosition - vPos);
+  if (dot(up, v) < 0.) up = -up; // seen from behind
+  Water o = current(at + uBack * vec2(3.7, 0.), t, up, v, .827 / (run * run) / length(vAlong), drop, thin, 1., px);
+  // At the foot it breaks up into the foam of the pond instead of ending in a cut.
+  float foot = s + (vnoise(vec2(u * 7. + uBack * 4., uTime * 3.)) - .5) * .12;
+  float white = clamp(max(o.foam * .9, .70 * smoothstep(.72, .98, foot)), 0., 1.);
+  vec3 c = mix(o.c, vec3(.90, .95, .97), white);
+  // Whole at the lip; further down the edges fray and the sheet opens between the strands.
+  float strand = fbm(vec2(at.x * 2.2 - uTravel * 2.2 + uBack * 5., at.y * 24.));
+  float open = mix(-.3, .34, drop) + (1. - uFlow) * .42 * smoothstep(0., .3, r) + smoothstep(.72, 1.02, abs(u)) * .42 * smoothstep(.05, .9, r);
+  // The bend still covers like the stream. Then the sheet clears: what stands behind it shows through the thin water,
+  // while folds, foam and the mirrored light keep their body.
+  float gleam = smoothstep(.45, 1.1, dot(o.c, vec3(.3, .55, .15)));
+  float film = mix(.97, mix(.40, .68, o.fold), thin);
+  film = max(film, mix(film, .84, max(white, gleam * .8)));
+  float a = smoothstep(open - .08, open + .14, strand) * film;
+  a *= 1. - smoothstep(.88, .99, foot);
+  a *= mix(1., .55 * smoothstep(.1, .6, r), uBack);
+  gl_FragColor = vec4(finish(c, o.glow) * a, a) * clear();
 }`;
 
 export const poolFrag = /* glsl */ `
@@ -299,7 +349,7 @@ void main() {
   float deep = smoothstep(.03, .72, dep + w.x * 1.5);
   vec3 body = mix(vec3(.085, .345, .400), vec3(.004, .080, .215), deep) * (1. + clamp(dot(w.yz, vec2(.45, .95)), -.5, .8));
   body += vec3(.30, .46, .44) * min(caustic(q * 4.6 + w.yz * .3, uTime * .55), 1.3) * (1. - smoothstep(.016, .060, px)) * mix(.76, .30, deep) * (1. - .8 * uSplash * (1. - smoothstep(.6, 1.6, l)));
-  vec3 glow, c = shine(body, n, v, glow);
+  vec3 glow, c = shine(body, n, vec3(0., 0., 1.), v, glow);
   // Foam drifts outwards in two pictures that take turns, so it never draws out into rays.
   vec2 out_ = d / (l + .22); float ta = fract(uTime * .55), tb = fract(ta + .5), swap = abs(2. * ta - 1.);
   vec2 qa = vPos.xy - out_ * ta * .55 + floor(uTime * .55) * 3.7, qb = vPos.xy - out_ * tb * .55 + floor(uTime * .55 + .5) * 5.3;
