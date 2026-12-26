@@ -56,6 +56,7 @@ export class World {
   } satisfies Uniforms;
   private movers: { ob: Object3D; rows: number[][]; wall: boolean; placed: IUniform; fallen?: number[] }[] = [];
   private pour: Mesh[] = [];
+  private span!: Mesh; // the water over the gap, once it is closed
   private small: boolean;
   private look = new Vector3();
   private turn = new Quaternion();
@@ -165,15 +166,25 @@ export class World {
 
   private water(pool: Mesh) {
     const clear = { transparent: true, premultipliedAlpha: true, depthWrite: false };
-    const skin = new PlaneGeometry(12.788, 0.776, this.small ? 220 : 420, 10);
-    this.add(new Mesh(skin, this.mat(glsl.channelVert, glsl.channelFrag, {}, clear)), 2);
+    // The stream ends exactly at the lip, with the same row of points the fall begins with: no gap and no overlap.
+    const across = 18;
+    const stream = this.mat(glsl.channelVert, glsl.channelFrag, {}, clear);
+    const skin = (from: number, to: number) => {
+      const g = new PlaneGeometry(to - from, 0.776, Math.ceil((to - from) * (this.small ? 17.2 : 32.8)), across).translate((from + to) / 2, 0, 0);
+      const x = g.getAttribute('position');
+      for (let i = 0; i < x.count; i++) for (const end of [from, to]) if (Math.abs(x.getX(i) - end) < 1e-4) x.setX(i, end);
+      return this.add(new Mesh(g, stream), 2);
+    };
+    skin(-6.394, LIP);
+    this.span = skin(LIP, -LIP);
+    skin(-LIP, 6.394);
     pool.material = this.mat(glsl.plainVert, glsl.poolFrag, {}, clear);
     this.add(pool, 1);
 
-    const [n, m] = [48, 18];
+    const [n, m] = [56, across];
     const at: number[] = [];
     const ix: number[] = [];
-    for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) at.push((i / n) ** 1.6, (j / m) * 2 - 1, 0);
+    for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) at.push((i / n) * Math.sqrt(3.02), (j / m) * 2 - 1, 0); // even steps in time, so the bend at the lip is fine
     for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) {
       const a = i * (m + 1) + j;
       ix.push(a, a + 1, a + m + 2, a, a + m + 2, a + m + 1);
@@ -340,6 +351,7 @@ export class World {
     const s = this.works(story, dt);
     this.stones(s);
     this.flow(s, dt);
+    this.span.visible = this.shared.uGap.value === 0;
     this.renderer.render(this.scene, this.camera);
   }
 
