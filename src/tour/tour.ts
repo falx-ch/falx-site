@@ -31,7 +31,13 @@ let live = false;
 /* ---------------------------------------------------------------- copy */
 
 const stopOf = (hash: string) => {
-  const el = hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+  let id = '';
+  try {
+    id = decodeURIComponent(hash.slice(1));
+  } catch {
+    // a broken address leads to the start
+  }
+  const el = id ? document.getElementById(id) : null;
   const own = el?.closest<HTMLElement>('[data-at]')?.dataset.at;
   if (own) return Number(own);
   const s = el && stops.find((x) => x.el.contains(el));
@@ -59,7 +65,8 @@ function copy() {
   next.disabled = shown === LAST;
   rooms();
   rail.forEach((a) => (Number(a.dataset.to) === shown ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current')));
-  history.replaceState({ ...history.state, stop: shown }, '');
+  // The address always names the stop on show, so it can be shared.
+  history.replaceState({ ...history.state, stop: shown }, '', location.pathname + location.search + (shown ? rail[shown].hash : ''));
 }
 
 /** Only copy that really needs more room than it has may scroll; everything else keeps its shadows and movement uncut. */
@@ -195,8 +202,12 @@ function scroller(from: EventTarget | null, dir: number) {
   return null;
 }
 
+/** The visitor has enlarged the page with two fingers: scrolling then moves the enlarged page. */
+const zoomed = () => (window.visualViewport?.scale ?? 1) > 1.02;
+const onZoom = () => root.classList.toggle('zoomed', zoomed());
+
 function onWheel(e: WheelEvent) {
-  if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  if (e.ctrlKey || zoomed() || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
   const px = wheelPixels(e, innerHeight);
   if (!glide.moving && scroller(e.target, px)) return wheel.spend(e.timeStamp, px);
   e.preventDefault();
@@ -210,7 +221,7 @@ function onTouchStart(e: TouchEvent) {
   touch = e.touches.length === 1 ? { x: t.clientX, y: t.clientY, free: true, own: false } : null;
 }
 function onTouchMove(e: TouchEvent) {
-  if (!touch || e.touches.length > 1) return;
+  if (!touch || e.touches.length > 1 || zoomed()) return;
   const t = e.touches[0];
   const dy = touch.y - t.clientY;
   if (touch.own) return;
@@ -277,8 +288,8 @@ let share = 1; // part of the full resolution, lowered on slow devices
 const DPR = () => Math.min(devicePixelRatio || 1, tall ? 2 : 1.75) * share;
 
 function fit() {
-  if (!scene) return;
   const [w, h] = [world.clientWidth, world.clientHeight];
+  if (!scene || !w || !h) return;
   if (upright.matches !== tall) {
     tall = upright.matches;
     path = route(tall);
@@ -352,12 +363,15 @@ const off: [EventTarget, string, EventListener, AddEventListenerOptions?][] = [
   [document, 'focusin', onFocus as EventListener],
   [document, 'visibilitychange', pause],
   [window, 'popstate', ((e: PopStateEvent) => go(e.state?.stop ?? Math.max(0, stopOf(location.hash)))) as EventListener],
+  ...(window.visualViewport ? [[window.visualViewport, 'resize', onZoom] as [EventTarget, string, EventListener]] : []),
   [next, 'click', () => step(1)],
   [sheet, 'scroll', more, { passive: true }],
   [sheet, 'transitionend', more],
   [sheet, 'toggle', () => setTimeout(more, 500), { capture: true }],
 ];
 
+let building = false;
+let lost = false; // the 3D picture failed; the plain page stays
 async function build() {
   const { World: Make } = await import('./world');
   const small = tall || (navigator as { deviceMemory?: number }).deviceMemory! <= 4 || Math.min(screen.width, screen.height) < 700;
@@ -372,28 +386,55 @@ async function build() {
     for (const dt of [0, 0.05]) w.draw(story(p), 0, dt);
     await new Promise(requestAnimationFrame);
   }
-  if (!live) return;
   w.settle(story(glide.p));
+  canvas.addEventListener('webglcontextlost', () => {
+    lost = true;
+    leave();
+  }, { once: true });
+  if (!live) return; // meanwhile on the plain page; enter() shows the scene later
   pose = look();
-  canvas.addEventListener('webglcontextlost', leave, { once: true });
   scene.place(pose);
   scene.draw(story(glide.p), performance.now() / 1000, 0);
   root.classList.add('ready');
 }
 
+/** The stop that belongs to what is being read on the plain page. */
+function reading() {
+  const line = innerHeight * 0.5;
+  const above = (el: HTMLElement) => el.getBoundingClientRect().top <= line;
+  const s = stops.filter((x) => above(x.el)).pop() ?? stops[0];
+  const li = s.of.length > 1 ? steps.filter(above).pop() : null;
+  return li ? Number(li.dataset.at) : s.of[0];
+}
+// Kept while the plain page is read: when the window grows again, everything has already moved.
+let place = -1;
+const keep = () => {
+  if (!live && !LIVE.matches) place = reading();
+};
+
 function enter() {
-  if (live) return;
+  if (live || lost) return;
   live = true;
   root.classList.add('live');
-  const at = history.state?.stop ?? stopOf(location.hash);
+  const at = place >= 0 ? place : (history.state?.stop ?? stopOf(location.hash));
   glide.set(Math.max(0, Math.min(LAST, at)));
   scrollTo(0, 0);
   if (tall) sheet.querySelector('details')!.open = false; // phones: the questions first, all of them
   copy();
   for (const [t, n, f, o] of off) t.addEventListener(n, f, o);
   pause();
-  if (scene) fit();
-  else build().catch(leave);
+  if (scene) {
+    scene.settle(story(glide.p));
+    flight = null;
+    fit();
+    root.classList.add('ready');
+  } else if (!building) {
+    building = true;
+    build().catch(() => {
+      lost = true;
+      leave();
+    });
+  }
 }
 
 /** Back to the plain page: too little room, reduced motion switched on, or the 3D picture failed. */
@@ -404,12 +445,16 @@ function leave() {
   for (const [t, n, f, o] of off) t.removeEventListener(n, f, o);
   for (const el of [world, railBox]) el.style.removeProperty('--dusk');
   dusk = 0;
-  root.classList.remove('live', 'ready', 'dark');
+  root.classList.remove('live', 'ready', 'dark', 'zoomed');
   foot.inert = false;
-  stops.find((s) => s.of.includes(glide.target))?.el.scrollIntoView({ behavior: 'instant' });
+  place = glide.target;
+  const li = steps.find((x) => Number(x.dataset.at) === glide.target);
+  if (li) li.scrollIntoView({ behavior: 'instant', block: 'center' });
+  else stops.find((s) => s.of.includes(glide.target))?.el.scrollIntoView({ behavior: 'instant' });
 }
 
 LIVE.addEventListener('change', () => (LIVE.matches ? enter() : leave()));
+addEventListener('scroll', keep, { passive: true });
 addEventListener('pagehide', () => cancelAnimationFrame(raf));
 addEventListener('pageshow', (e) => e.persisted && pause());
 if (root.classList.contains('live')) enter();

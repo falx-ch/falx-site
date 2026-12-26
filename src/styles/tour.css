@@ -324,7 +324,12 @@ html:not(.live) .example .still {
   inset: 0;
   overflow: hidden;
   background: var(--parchment);
-  touch-action: none;
+  touch-action: pinch-zoom;
+}
+
+/* Enlarged with two fingers: one finger moves the enlarged page, not the tour. */
+.live.zoomed :is(body, .sheet, .copy.full) {
+  touch-action: auto;
 }
 
 .live .world {
@@ -692,7 +697,7 @@ html:not(.live) .example .still {
   max-height: 100%;
   overflow-y: auto;
   overscroll-behavior: contain;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   scrollbar-width: thin;
   scrollbar-color: rgb(0 53 102 / 0.4) transparent;
 }

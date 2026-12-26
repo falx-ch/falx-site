@@ -108,6 +108,7 @@ export class Glide {
 /** Turns a stream of wheel events into single wishes. A trackpad keeps sending for a second after the fingers left: that is still one gesture. */
 export class Wheel {
   private sum = 0;
+  private against = 0;
   private last = -1e9;
   private fired = -1e9;
   private dir = 0;
@@ -126,10 +127,16 @@ export class Wheel {
     if (gap > this.pause) this.reset();
     if (dir !== this.dir) {
       // A tiny counter-move is the tail of a gesture, not a wish to turn round.
-      if (this.spent && size < 6 && this.sum < TRIGGER) return 0;
+      // Many of them in a row are one.
+      if (this.spent && size < 6) {
+        this.against += size;
+        if (this.against < TRIGGER) return 0;
+      }
+      const slow = Math.max(0, this.against - size);
       this.reset();
       this.dir = dir;
-    }
+      this.sum = slow;
+    } else this.against = 0;
     this.notched = size >= 90 && gap > 22 ? this.notched + 1 : 0; // a trackpad sends far closer together
     if (this.spent) {
       const since = now - this.fired;
@@ -161,6 +168,7 @@ export class Wheel {
 
   private reset() {
     this.sum = 0;
+    this.against = 0;
     this.spent = false;
     this.dir = 0;
     this.low = 0;

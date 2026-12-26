@@ -163,7 +163,7 @@ const LIVE = '(prefers-reduced-motion: no-preference) and (min-height: 500px) an
 
   <nav class="rail" aria-label={s.rail.label} data-rail>
     <ol>
-      {s.rail.stops.map((stop, i) => <li><a href={`#${stop.id}`} data-to={i}><span>{stop.label}</span></a></li>)}
+      {s.rail.stops.map((stop, i) => <li><a href={`#${stop.id}`} data-to={i} aria-label={stop.label}><span aria-hidden="true">{stop.label}</span></a></li>)}
     </ol>
     <button type="button" data-next aria-label={s.rail.next}></button>
   </nav>
