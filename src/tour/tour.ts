@@ -150,6 +150,29 @@ function compose() {
   const k = Math.min(Math.max(120, bottom - top) / size, tall ? Infinity : 0.8 / (b[0] - a[0]));
   const low = 0.5 + (b[1] - 0.5 + base.shift[1] / 2) * k;
   STOPS[EXAMPLE][tall ? 'tall' : 'wide'] = { ...base, fov: widen(base.fov, k), shift: [base.shift[0], (low - bottom / H) * 2], haze: flow ? [0, 0, 1, 2] : tall ? [0, 0, 1, Math.max(base.haze[3], railBox.offsetHeight / H - 0.008)] : base.haze }; // upright: the name of the stop stands on clear ground
+  // On wide windows the closing keeps its composed place, unless the copy above reaches down to the works.
+  // Then the works move down and, where the window is too low for that, shrink to stay in view.
+  if (!tall) {
+    const base = COMPOSED[CLOSING].wide;
+    const copyEl = stops.find((s) => s.of.includes(CLOSING))!.el.querySelector<HTMLElement>('.copy')!;
+    const clear = copyEl.offsetTop + copyEl.offsetHeight + 28;
+    const floor = H - 16;
+    const span = () => [scene.project([-6.4, 0, 3.03])[1] * H, scene.project([7.2, -3, -0.8])[1] * H];
+    scene.place(base);
+    let [top, low] = span();
+    STOPS[CLOSING].wide = base;
+    if (top < clear) {
+      const room = floor - clear;
+      const k = Math.min(1, Math.max(70, room) / (low - top)); // never zero or below: that would flip the works
+      const scaled = { ...base, fov: widen(base.fov, k) };
+      scene.place(scaled);
+      [top] = span();
+      scene.place({ ...scaled, shift: [scaled.shift[0], scaled.shift[1] - 0.1] });
+      const moved = scene.project([-6.4, 0, 3.03])[1] * H - top;
+      const gone = Math.min(1, Math.max(0, (100 - room) / 30)); // hardly any room under the copy: the works fade away
+      STOPS[CLOSING].wide = { ...scaled, shift: [scaled.shift[0], scaled.shift[1] - (0.1 * (clear - top)) / moved], haze: gone ? [0, 0, gone, 2] : scaled.haze };
+    }
+  }
   path = route(tall);
 }
 
