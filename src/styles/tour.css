@@ -1,0 +1,1463 @@
+/* The home page: first as a plain page, then as the 3D tour (html.live). */
+:root {
+  --parchment: #faf5eb;
+  --slab: #c9beaa; /* cut stone: clearly darker than the page */
+  --slab-light: #d7cebd;
+}
+
+/* ================================================================ plain page */
+.world,
+.rail {
+  display: none;
+}
+
+.stop {
+  outline: none;
+}
+
+.stop:not(.faq) {
+  width: var(--page);
+  margin-inline: auto;
+  padding-block: var(--space-5);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-4) var(--space-5);
+  align-items: center;
+}
+
+.stop:is(.problem, .work, .closing) > .copy {
+  order: 2;
+}
+
+.still img {
+  width: 100%;
+  height: auto;
+}
+
+/* The pictures have no frame: they fade into the page like the scene does in the tour. */
+.stop > .still img {
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 9%, #000 80%, transparent);
+  mask-composite: intersect;
+}
+
+.copy > * + * {
+  margin-top: var(--space-3);
+}
+
+h1 span {
+  display: block;
+}
+
+.start .cta {
+  margin-top: var(--space-4);
+}
+
+/* Four statements, laid like four courses of stone: every second one is set in. */
+.course {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.course li {
+  display: grid;
+  align-content: center;
+  width: min(24rem, 100% - 2.5rem);
+  padding: 0.875rem 1.375rem;
+  background: linear-gradient(var(--slab-light), var(--slab));
+  box-shadow:
+    inset 0 1px rgb(255 255 255 / 0.95),
+    inset 0 -1px rgb(94 70 28 / 0.28),
+    0 0.0625rem 0.125rem rgb(43 33 14 / 0.22),
+    0 0.625rem 1.125rem -0.25rem rgb(43 33 14 / 0.26);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 500;
+  line-height: 1.28;
+  text-wrap: balance;
+}
+
+.course li:nth-child(even) {
+  margin-left: 2.5rem;
+}
+
+.steps {
+  counter-reset: step;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  align-items: baseline;
+}
+
+.steps li::before {
+  content: counter(step);
+  font-family: var(--font-display);
+  font-size: var(--step-title);
+  font-variant-numeric: lining-nums;
+  line-height: 1.2;
+  color: var(--navy);
+}
+
+.steps h3 {
+  font-size: var(--step-title);
+}
+
+.steps li > div {
+  grid-column: 2;
+}
+
+.steps p {
+  padding-top: var(--space-1);
+  font-size: var(--step-1);
+  line-height: 1.4;
+  max-width: 30ch;
+}
+
+.example h3 {
+  margin-top: var(--space-1);
+  font-size: var(--step-title);
+  color: var(--text-soft);
+}
+
+.pair {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.pair dt {
+  font-weight: 700;
+}
+
+.pair .before dd {
+  color: var(--text-soft);
+}
+
+.pair dd {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-variant-numeric: lining-nums;
+  line-height: 1.32;
+  max-width: 38ch;
+}
+
+.days strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
+  line-height: 1.2;
+}
+
+html:not(.live) .days {
+  grid-column: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+html:not(.live) .example .still {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.terms {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.terms h3 {
+  font-size: var(--step-1);
+}
+
+.terms p {
+  margin-top: 0.25rem;
+  max-width: 46ch;
+}
+
+.direct {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 500;
+  line-height: 1.3;
+  max-width: 34ch;
+  text-wrap: balance;
+}
+
+.about .prose > * + * {
+  margin-top: 0.875rem;
+}
+
+.whole {
+  white-space: nowrap;
+}
+
+.closing h2 {
+  font-size: var(--step-3);
+  max-width: 12ch;
+}
+
+.faq {
+  background: var(--deep);
+  color: var(--paper);
+  padding-block: var(--space-5);
+}
+
+.faq .copy {
+  width: var(--page);
+  margin-inline: auto;
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--space-4) var(--space-5);
+  align-items: start;
+}
+
+.faq .copy > * {
+  margin-top: 0;
+}
+
+/* The way to the talk stands under the heading; on narrow pages below the list. */
+.faq .sheet {
+  grid-area: 1 / 2 / span 2;
+}
+
+.faq .cta {
+  grid-area: 2 / 1;
+}
+
+.sheet {
+  background: var(--parchment);
+  color: var(--text);
+  padding: 0.75rem clamp(1.25rem, 2.6vw, 2.5rem);
+}
+
+.faq details + details {
+  border-top: 1px solid rgb(0 29 61 / 0.12);
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 3.5rem;
+  padding-block: 0.875rem;
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: '';
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  background:
+    linear-gradient(var(--deep), var(--deep)) center / 100% 2px no-repeat,
+    linear-gradient(var(--deep), var(--deep)) center / 2px 100% no-repeat;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.faq details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq summary:hover span {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+.faq details p {
+  padding-bottom: var(--space-3);
+  max-width: 62ch;
+}
+
+.faq details::details-content {
+  height: 0;
+  overflow: clip;
+  opacity: 0;
+  transition:
+    height 0.45s var(--ease-out),
+    opacity 0.35s var(--ease-out),
+    content-visibility 0.45s allow-discrete;
+}
+
+.faq details[open]::details-content {
+  height: auto;
+  opacity: 1;
+}
+
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+}
+
+@media (max-width: 56rem) {
+  .stop:not(.faq),
+  .faq .copy {
+    grid-template: none / minmax(0, 1fr);
+  }
+
+  .stop:is(.problem, .work, .closing) > .copy {
+    order: 0;
+  }
+
+  .faq .copy > * {
+    grid-area: auto;
+  }
+
+  html:not(.live) .example .still {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+/* ================================================================ the tour */
+.live {
+  --edge: max(2.75rem, (100vw - 82rem) / 2, 4vw); /* the rail stands in it */
+  --top: clamp(1.25rem, 30vh - 6.75rem, 14rem); /* one common height for the headings beside the model */
+  font-size: max(100%, min(0.94vw, 1.67vh)); /* large screens get a larger page, not a small one in the middle */
+  overflow: hidden;
+  overscroll-behavior: none;
+  scroll-behavior: auto;
+}
+
+.live body {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--parchment);
+  touch-action: pinch-zoom;
+}
+
+/* Enlarged with two fingers: one finger moves the enlarged page, not the tour. */
+.live.zoomed :is(body, .sheet, .copy.full) {
+  touch-action: auto;
+}
+
+.live .world {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(var(--paper) 0%, #f9f5ed 52%, #ecdfc9 100%);
+}
+
+/* Evening in two layers: first the golden hour, over it the blue that leaves a warm band behind the works. */
+.live .evening,
+.live .evening::before {
+  position: absolute;
+  inset: 0;
+}
+
+.live .evening::before,
+.live .evening::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  will-change: opacity;
+}
+
+.live .evening::before {
+  background: linear-gradient(#cdb9cc 0%, #f0c7a0 32%, #ef9f5c 62%, #c9764f 100%);
+  opacity: clamp(0.002, 2.4 * var(--dusk, 0), 1); /* never quite 0: painted before it is needed, not during the glide */
+}
+
+.live .evening::after {
+  background:
+    radial-gradient(64% 31% at 22% 56%, rgb(255 176 92 / 0.62), rgb(214 108 66 / 0.34) 48%, transparent),
+    linear-gradient(#071c38 0%, #12294b 24%, #36355a 42%, #6b4656 56%, #33304f 68%, #0a1c38 82%, #001428 100%);
+  opacity: clamp(0.002, 1.6 * var(--dusk, 0) - 0.6, 1);
+}
+
+/* Light behind the header, so it stays readable when stone passes under it. */
+.live .world::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--head) * 1.6);
+  background: linear-gradient(rgb(251 251 253 / 0.94) 30%, rgb(251 251 253 / 0.7) 62%, transparent);
+  will-change: opacity;
+  opacity: calc(1 - 1.8 * var(--dusk, 0));
+}
+
+.live .world canvas,
+.live .world .still img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.live .world .still img {
+  object-fit: cover;
+  transition: opacity 0.6s linear;
+}
+
+.live .world canvas {
+  opacity: 0;
+  transition: opacity 0.6s linear;
+}
+
+.live.ready .world canvas {
+  opacity: 1;
+}
+
+.live.ready .world .still img {
+  opacity: 0;
+}
+
+.live .stop > .still {
+  display: none;
+}
+
+.live .stop {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  margin: 0;
+  padding: calc(var(--head) + clamp(1.25rem, 5vh, 3.5rem)) var(--edge) clamp(1.5rem, 5vh, 4rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  pointer-events: none;
+  background: none;
+}
+
+.live .stop.on {
+  z-index: 1;
+}
+
+.live .stop > .copy {
+  order: 0;
+  position: relative;
+  max-height: 100%;
+}
+
+/* Set by the script when the text needs more room than the window has (enlarged text, very low windows). */
+.live .copy.full {
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.live :is(.start, .problem, .method, .work, .about) {
+  align-items: start;
+  padding-top: calc(var(--head) + var(--top));
+}
+
+.live .stop.on .copy {
+  pointer-events: auto;
+}
+
+/* The old copy goes quickly; the new one arrives piece by piece when the camera is nearly there. */
+.live .in {
+  will-change: opacity, transform;
+  opacity: 0;
+  transform: translateY(1.75rem);
+  transition:
+    opacity 0.26s ease-in,
+    transform 0.32s ease-in;
+}
+
+.live .near .in {
+  opacity: 0.002; /* as good as invisible, but already painted */
+}
+
+.live.warm .stop {
+  visibility: visible;
+}
+
+.live.warm .stop:not(.on) .in {
+  opacity: 0.002;
+}
+
+.live .past .in {
+  transform: translateY(-1.25rem);
+}
+
+.live .on .in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.75s var(--ease-out),
+    transform 0.95s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 75ms);
+}
+
+.live .copy > .in:nth-child(2) { --i: 1; }
+.live .copy > .in:nth-child(3) { --i: 2; }
+.live .copy > .in:nth-child(4) { --i: 3; }
+.live li.in:nth-child(1) { --i: 1; }
+.live li.in:nth-child(2) { --i: 2; }
+.live li.in:nth-child(3) { --i: 3; }
+.live li.in:nth-child(4) { --i: 4; }
+.live .terms + .in { --i: 5; }
+
+/* ---- where the copy stands */
+.live .start .copy {
+  width: min(46rem, 50vw);
+}
+
+.live .start h1 {
+  max-width: none;
+  font-size: clamp(2.5rem, min(4.7vw, 8.2vh), 4.75rem);
+  line-height: 1.04;
+}
+
+.live .problem .copy {
+  width: max-content;
+  max-width: 47vw;
+}
+
+.live :is(.problem, .work) h2 {
+  max-width: none;
+  white-space: nowrap;
+}
+
+/* In low windows the statements get smaller rather than cut. */
+.live .course li {
+  padding-block: min(0.875rem, 1.7vh);
+  font-size: min(var(--step-1), 1.4rem, 2.9vh, 1.95vw);
+}
+
+.live .problem h2,
+.live .work h2,
+.live .faq h2 {
+  font-size: clamp(2rem, min(3.6vw, 6.4vh), 3.5rem);
+}
+
+.live .method .copy {
+  width: min(33rem, 40vw);
+}
+
+.live .method h2 {
+  font-size: clamp(1.875rem, min(3.1vw, 5.8vh), 3rem);
+}
+
+/* One step is open, the other two wait as headings. */
+.live .steps {
+  margin-top: var(--space-4);
+  gap: var(--space-2);
+}
+
+.live .steps li {
+  color: var(--text-soft);
+  transition: color 0.5s ease;
+}
+
+.live .steps li.open {
+  color: var(--text);
+}
+
+.live .steps li > div {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.7s var(--ease-out),
+    opacity 0.4s ease;
+}
+
+.live .steps li.open > div {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.live .steps p {
+  min-height: 0;
+  overflow: hidden;
+  padding-top: 0;
+}
+
+.live .example {
+  align-items: start;
+}
+
+/* Three columns on two shared lines: heading and labels, then the three texts. */
+.live .example .copy {
+  display: grid;
+  grid-template: auto auto / max-content minmax(0, 17rem) minmax(0, 27rem);
+  gap: 0 clamp(2rem, 4.6vw, 4.5rem);
+}
+
+.live .example__head,
+.live .pair > div {
+  display: grid;
+  grid-row: 1 / span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0.5rem;
+  align-items: baseline;
+}
+
+.live .pair {
+  display: contents;
+}
+
+.live .example .copy :is(h2, h3) {
+  margin: 0;
+}
+
+.live .pair .before { --i: 1; }
+.live .pair .after { --i: 2; }
+
+.live .example h2 {
+  font-size: clamp(2rem, min(3.6vw, 6.4vh), 3.5rem);
+}
+
+.live .days {
+  position: absolute;
+  inset: 0;
+}
+
+.live .days li {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 0;
+}
+
+/* A mark on the water and a fine line to its words, like the measures in a drawing. */
+.live .days li::before {
+  content: '';
+  position: absolute;
+  left: -0.3125rem;
+  top: -0.3125rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  background: var(--deep);
+  outline: 2px solid var(--parchment);
+}
+
+.live .days li::after {
+  content: '';
+  position: absolute;
+  left: -0.5px;
+  bottom: 0.4375rem;
+  width: 1px;
+  height: 0.875rem;
+  background: var(--deep);
+}
+
+.live .days strong,
+.live .days span {
+  position: absolute;
+  left: 0;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.live .days strong {
+  bottom: 2.95rem;
+  font-size: var(--step-title);
+}
+
+.live .days span {
+  bottom: 1.5rem;
+}
+
+/* Much enlarged text: the days follow the text as a list, and the stop scrolls. */
+.live .example.flow.on {
+  overflow-y: auto;
+  pointer-events: auto;
+}
+
+/* The text runs out at the header and at the marks, not under them. */
+.live .stop.example.flow {
+  inset: var(--head) 0 var(--rail, 0px);
+  padding-block: 1.25rem;
+}
+
+.live .example.flow .copy {
+  max-height: none;
+}
+
+.live .example.flow .days {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) 0;
+}
+
+.live .example.flow .days li {
+  position: static;
+  width: auto;
+}
+
+.live .example.flow .days li::before,
+.live .example.flow .days li::after {
+  display: none;
+}
+
+.live .example.flow .days :is(strong, span) {
+  position: static;
+  display: block;
+  white-space: normal;
+  transform: none;
+}
+
+.live .work .copy {
+  justify-self: end;
+  width: min(48rem, 49vw);
+}
+
+.live .terms {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(1.5rem, 2.4vw, 2.5rem);
+  margin-top: clamp(1.25rem, 4.4vh, 2.75rem);
+}
+
+.live .terms h3 {
+  font-size: clamp(1.125rem, min(1.75vw, 3.2vh), 1.5rem);
+}
+
+/* Heading beside heading, text beside text. */
+.live .terms li {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+
+.live .terms p {
+  margin-top: 0.375rem;
+  font-size: clamp(1rem, min(1.36vw, 2.5vh), 1.1875rem);
+  line-height: 1.45;
+}
+
+.live .terms h3 {
+  align-self: end;
+}
+
+.live .terms li:nth-child(n + 3) h3 {
+  padding-top: clamp(1.25rem, 3.6vh, 2.25rem);
+}
+
+.live .work .cta {
+  margin-top: clamp(1.25rem, 4.4vh, 2.75rem);
+}
+
+.live .about .copy {
+  width: min(33rem, 42vw);
+}
+
+.live .about h2 {
+  max-width: none;
+  font-size: clamp(1.875rem, min(3.1vw, 5.8vh), 3rem);
+}
+
+.live .direct {
+  font-size: clamp(1.1875rem, min(1.8vw, 3vh), 1.5rem);
+}
+
+.live .about .prose {
+  font-size: clamp(0.9375rem, min(1.46vw, 2.45vh), 1.1875rem);
+  line-height: 1.5;
+}
+
+.live .closing {
+  align-items: start;
+  justify-items: center;
+}
+
+.live .closing .copy {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding-top: 2vh;
+}
+
+.live .closing h2 {
+  max-width: none;
+  font-size: clamp(2.5rem, min(5.4vw, 9vh), 5.25rem);
+}
+
+.live .closing .cta {
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+/* ---- questions at dusk, the footer stands on the same ground */
+.live .faq {
+  --foot: 5.25rem;
+  padding-bottom: calc(var(--foot) + 1.25rem);
+  align-items: stretch;
+}
+
+.live .faq .copy {
+  width: auto;
+  margin: 0;
+  overflow: visible;
+  min-height: 0;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 4fr) minmax(0, 8fr);
+  row-gap: clamp(1rem, 3.4vh, 1.75rem);
+}
+
+/* The tour goes by the shape of the window, the plain page by its width: both places are named here. */
+.live .faq h2 {
+  grid-area: 1 / 1;
+}
+
+.live .faq .sheet {
+  grid-area: 1 / 2 / span 2;
+}
+
+.live .faq .cta {
+  grid-area: 2 / 1;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: start;
+}
+
+.live .sheet {
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y pinch-zoom;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(0 53 102 / 0.4) transparent;
+}
+
+/* More questions above or below: the list runs out softly instead of ending like a finished card. */
+.live .sheet::before,
+.live .sheet::after {
+  content: '';
+  position: sticky;
+  z-index: 1;
+  display: block;
+  height: 4rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.live .sheet::before {
+  top: -0.75rem;
+  margin: -0.75rem 0 -3.25rem;
+  background: linear-gradient(var(--parchment) 12%, transparent);
+}
+
+.live .sheet::after {
+  bottom: -0.75rem;
+  margin: -3.25rem 0 -0.75rem;
+  background: linear-gradient(transparent, var(--parchment) 88%);
+}
+
+.live .sheet.above::before,
+.live .sheet.below::after {
+  opacity: 1;
+}
+
+.live .faq summary {
+  min-height: clamp(2.75rem, 5.6vh, 3.5rem);
+  padding-block: 0.5rem;
+  font-size: clamp(1.125rem, 2.6vh, 1.375rem);
+}
+
+.live .faq details p {
+  padding-bottom: clamp(0.75rem, 2vh, 1.5rem);
+}
+
+.live .foot {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  height: 5.25rem;
+  padding: 0 var(--edge);
+  display: grid;
+  align-items: center;
+  background: none;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+  transition: opacity 0.3s ease;
+}
+
+.live .foot .wrap {
+  width: auto;
+}
+
+.live .foot__in {
+  margin: 0;
+  flex-wrap: nowrap;
+}
+
+/* At the questions everything stands once: the pages in the header, the action beside the questions, the legal links down here. */
+.live .foot__pages {
+  display: none;
+}
+
+.live.dark .foot {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.5s ease 0.15s;
+}
+
+/* ---- header on the scene */
+.live .head {
+  position: absolute;
+  inset: 0 0 auto;
+  background: none;
+  border: 0;
+  transition: color 0.12s ease;
+}
+
+.live .head .wrap {
+  width: auto;
+  margin-inline: var(--edge);
+}
+
+.live .logo__light {
+  display: block;
+  position: absolute;
+  inset: 0.25rem auto auto 0;
+  opacity: 0;
+}
+
+.live .logo img {
+  will-change: opacity;
+  transition: opacity 0.12s ease;
+}
+
+.live.dark .head {
+  color: var(--paper);
+}
+
+.live.dark .logo img:not(.logo__light) {
+  opacity: 0;
+}
+
+.live.dark .logo__light {
+  opacity: 1;
+}
+
+/* The gold button stands beside the questions; the header leaves it the stage and its links move to the edge. */
+.live .head .button {
+  transition: opacity 0.25s ease, visibility 0.25s, background-size 0.3s var(--ease-out);
+}
+
+.live .links {
+  transition: transform 0.5s var(--ease-out);
+}
+
+.live[data-stop='9'] .head .button {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.live[data-stop='9'] .links {
+  transform: translateX(calc(var(--cta, 0px) + var(--space-4)));
+}
+
+.live.dark :focus-visible {
+  outline-color: var(--gold);
+}
+
+.live.dark .sheet :focus-visible {
+  outline-color: var(--navy);
+}
+
+/* ---- the rail: one short mark per stop */
+.live .rail {
+  display: grid;
+  justify-items: end;
+  position: absolute;
+  z-index: 3;
+  right: clamp(0.375rem, calc(var(--edge) - 3.25rem), 2.5rem);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--deep);
+  transition: color 0.12s ease;
+}
+
+/* A light plate keeps the marks readable when stone passes under them. */
+.rail ol {
+  padding-block: 0.375rem;
+  position: relative;
+  background: rgb(250 245 235 / calc(0.82 - 0.82 * var(--dusk, 0)));
+}
+
+.live.dark .rail ol {
+  background: rgb(0 20 40 / 0.55);
+}
+
+.live.dark .rail {
+  color: var(--paper);
+}
+
+.rail a {
+  position: relative;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  width: 2rem;
+  height: 1.625rem;
+}
+
+.rail a::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  background: currentColor;
+  opacity: 0.62;
+  transition:
+    height 0.5s var(--ease-out),
+    opacity 0.3s ease;
+}
+
+.rail a:hover::before {
+  opacity: 1;
+}
+
+.rail a[aria-current]::before {
+  height: 1.375rem;
+  opacity: 1;
+}
+
+.rail a span {
+  position: absolute;
+  right: 2.25rem;
+  padding: 0.125rem 0.625rem;
+  background: var(--deep);
+  color: var(--paper);
+  font-size: var(--step--1);
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(0.375rem);
+  transition: 0.25s var(--ease-out);
+  transition-property: opacity, transform, visibility;
+}
+
+.rail ol:hover span,
+.rail a:focus-visible span {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/* Pointing at the rail opens one sheet with all names. */
+.rail ol::before {
+  content: '';
+  position: absolute;
+  inset: 0 100% 0 auto;
+  width: 9.75rem;
+  background: var(--parchment);
+  box-shadow: 0 0.625rem 1rem rgb(43 33 14 / 0.17);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.25s var(--ease-out);
+  transition-property: opacity, visibility;
+}
+
+.rail ol:hover::before {
+  opacity: 1;
+  visibility: visible;
+}
+
+.rail ol:hover a:not([aria-current]) span {
+  background: none;
+  color: var(--deep);
+}
+
+.rail ol a:hover span {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+.live.dark .rail a[aria-current] span,
+.live.dark .rail ol:not(:hover) a span {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.rail button {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  background: var(--deep);
+  color: var(--paper);
+  cursor: pointer;
+  transition:
+    opacity 0.3s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.rail button:hover {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.rail button::before {
+  content: '';
+  width: 0.625rem;
+  height: 0.625rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-0.1875rem) rotate(45deg);
+}
+
+/* At the first stop the arrow nods a few times: there is more to come. */
+.live.ready[data-stop='0'] .rail button::before {
+  animation: nod 2.4s var(--ease-out) 1.5s 4;
+}
+
+@keyframes nod {
+  0%, 60%, 100% { transform: translateY(-0.1875rem) rotate(45deg); }
+  30% { transform: translateY(0.125rem) rotate(45deg); }
+}
+
+.rail button:disabled {
+  opacity: 0;
+}
+
+/* Very low windows: smaller words at the marks; the hint would stand in the evening glow. */
+@media (max-height: 37rem) and (min-aspect-ratio: 1/1) {
+  .live .days strong {
+    font-size: var(--step-1);
+  }
+
+  .live .days span {
+    font-size: 0.875rem;
+  }
+
+  .live .faq .hint {
+    display: none;
+  }
+}
+
+/* ================================================================ upright windows */
+@media (max-aspect-ratio: 1/1) {
+  .live {
+    --edge: max(1.25rem, 5vw);
+    --top: 1rem;
+    font-size: 100%;
+    --rail: calc(2.25rem + env(safe-area-inset-bottom));
+  }
+
+  .live .stop:nth-of-type(n) {
+    padding: calc(var(--head) + 1rem) 0 calc(var(--rail) + 0.75rem);
+    align-items: end;
+  }
+
+  .live .stop > .copy {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0 var(--edge);
+    justify-self: stretch;
+  }
+
+  .live .stop:is(.start, .example, .closing) {
+    align-items: start;
+  }
+
+  .live .start .copy,
+  .live .closing .copy {
+    padding-top: 2vh;
+  }
+
+  .live .copy > * + * {
+    margin-top: clamp(0.75rem, 2vh, 1.5rem);
+  }
+
+  .live .stop h2 {
+    white-space: normal;
+    font-size: clamp(1.75rem, min(7.6vw, 4.4vh), 3.25rem);
+  }
+
+  .live .start h1,
+  .live .closing h2 {
+    font-size: clamp(2rem, min(10.2vw, 5.6vh), 4.5rem);
+  }
+
+  .course {
+    gap: 0.5rem;
+  }
+
+  .live .course li:nth-child(n) {
+    width: auto;
+    margin-right: 2.25rem;
+    padding: 0.8rem 1.125rem;
+    font-size: clamp(1.0625rem, 4.7vw, 1.5rem);
+  }
+
+  .live .course li:nth-child(even) {
+    margin: 0 0 0 2.25rem;
+  }
+
+  .live .steps {
+    margin-top: 1.25rem;
+    gap: 0.625rem;
+  }
+
+  .steps li {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+  }
+
+  /* All three texts keep their room, so the heading does not move from step to step. */
+  .live .steps {
+    min-height: 12rem;
+    align-content: start;
+  }
+
+  .live .example .copy {
+    grid-template: none / minmax(0, 1fr);
+    gap: 0.625rem;
+  }
+
+  .live .example__head,
+  .live .pair > div {
+    display: block;
+    grid-row: auto;
+  }
+
+  .live .days li::after {
+    left: 0.4375rem;
+    bottom: -0.5px;
+    width: calc(var(--words) - 0.875rem);
+    height: 1px;
+  }
+
+  .live .example.flow .days {
+    padding-inline: var(--edge);
+  }
+
+  .live .days strong,
+  .live .days span {
+    left: var(--words);
+    transform: none;
+  }
+
+  .live .days strong {
+    bottom: auto;
+    top: -0.9em;
+    font-size: var(--step-1);
+  }
+
+  .live .days span {
+    bottom: auto;
+    top: 0.5rem;
+  }
+
+  .live .terms {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(0.625rem, 1.6vh, 1.25rem);
+    margin-top: clamp(0.75rem, 2vh, 1.5rem);
+  }
+
+  /* The last light stands behind the works, between the questions and the footer. */
+  .live .evening::after {
+    background: linear-gradient(#071c38 0%, #12294b 30%, #3b3857 58%, #8a5355 72%, #c9804f 80.5%, #4a3a52 87%, #0a1c38 91.5%, #001428 100%);
+  }
+
+  /* The button stands in the header already. */
+  .live .work .cta {
+    display: none;
+  }
+
+  .live .terms li:nth-child(n) {
+    display: block;
+    grid-row: auto;
+  }
+
+  .live .terms li:nth-child(n) h3 {
+    padding-top: 0;
+    font-size: var(--step-1);
+  }
+
+  .live .pair dd {
+    font-size: clamp(1.0625rem, 2.7vh, 1.75rem);
+  }
+
+  .live .foot p,
+  .live .foot a {
+    font-size: clamp(0.8125rem, 3.7vw, 1rem);
+    white-space: nowrap;
+  }
+
+  .live .terms p,
+  .live .about .prose {
+    margin-top: 0.125rem;
+    font-size: clamp(0.9375rem, 4.1vw, 1.1875rem);
+    line-height: 1.42;
+  }
+
+  .live .about .copy > .prose {
+    margin-top: 0.75rem;
+  }
+
+  .live .about .prose > * + * {
+    margin-top: 0.625rem;
+  }
+
+  .live .stop.faq {
+    --foot: 3.25rem;
+    padding-bottom: calc(var(--foot) + var(--rail));
+    align-items: stretch;
+  }
+
+  .live .faq summary {
+    min-height: 2.75rem;
+    font-size: clamp(1rem, 4.1vw, 1.5rem);
+  }
+
+  .live .faq .copy {
+    grid-template: auto minmax(0, auto) auto / minmax(0, 1fr);
+    align-content: start;
+    gap: 0.875rem;
+  }
+
+  .live .faq .cta {
+    display: block;
+  }
+
+  .live .faq .cta .button {
+    width: 100%;
+  }
+
+  .live .faq .hint {
+    display: none;
+  }
+
+  .live .faq .copy > *:nth-child(n) {
+    grid-area: auto;
+    margin: 0;
+  }
+
+  .live .foot {
+    height: 3.25rem;
+    bottom: var(--rail);
+  }
+
+  .live .foot__in {
+    gap: 0.75rem;
+  }
+
+  .live .foot__links {
+    gap: clamp(0.375rem, 2.4vw, 1.25rem);
+    flex-wrap: nowrap;
+  }
+
+  .live .rail {
+    inset: auto 0 0;
+    transform: none;
+    padding: 0 var(--edge) env(safe-area-inset-bottom);
+    display: block;
+    justify-items: stretch;
+  }
+
+  /* The name of the stop on show, then one mark per stop. */
+  .rail ol,
+  .live.dark .rail ol {
+    display: flex;
+    padding: 0 0 0 6.75rem;
+    background: none;
+  }
+
+  .rail ol::before {
+    display: none;
+  }
+
+  .rail li {
+    flex: 1;
+  }
+
+  .rail a {
+    width: 100%;
+    height: 2.25rem;
+    justify-items: stretch;
+  }
+
+  .rail a::before,
+  .rail a[aria-current]::before {
+    width: auto;
+    height: 0.25rem;
+    margin-inline: 0.125rem;
+  }
+
+  .rail a:not([aria-current]) span {
+    display: none;
+  }
+
+  .rail a[aria-current] {
+    position: static;
+  }
+
+  .live .rail ol a[aria-current] span,
+  .live.dark .rail ol:nth-child(n) a[aria-current] span {
+    right: auto;
+    left: 0;
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+
+  /* The arrow stands above the marks until the first glide. */
+  .rail button {
+    position: absolute;
+    left: calc(50% - 1.5rem);
+    bottom: calc(var(--rail) + 0.25rem);
+    width: 3rem;
+    height: 2.75rem;
+    background: rgb(250 245 235 / 0.92);
+    color: var(--deep);
+  }
+
+  .live:not([data-stop='0']) .rail button {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Very narrow phones: the name stands above the marks, so every mark stays wide enough for a finger. */
+@media (max-width: 380px) and (max-aspect-ratio: 1/1) {
+  .live {
+    --rail: calc(3.125rem + env(safe-area-inset-bottom));
+  }
+
+  .live .rail ol,
+  .live.dark .rail ol {
+    padding: 0.875rem 0 0;
+  }
+
+  .live .rail ol a[aria-current] span,
+  .live.dark .rail ol:nth-child(n) a[aria-current] span {
+    top: 0.125rem;
+  }
+
+  /* The footer stands higher here, so night has to begin higher too. */
+  .live .evening::after {
+    background: linear-gradient(#071c38 0%, #12294b 30%, #3b3857 56%, #8a5355 69%, #c9804f 77%, #4a3a52 83%, #0a1c38 88%, #001428 100%);
+  }
+}
+
+@media (max-width: 340px) and (max-aspect-ratio: 1/1) {
+  .live .foot p {
+    display: none;
+  }
+}

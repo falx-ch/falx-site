@@ -1,0 +1,14 @@
+---
+// One picture of a stop, taken from the 3D scene itself (see README). Shown on the plain page and while the scene loads.
+// Lazy, because each picture is hidden in one of the two versions and must not be fetched there.
+interface Props {
+  name: string;
+  alt: string;
+}
+const { name, alt } = Astro.props;
+---
+
+<picture class="still">
+  <source media="(max-aspect-ratio: 1/1)" srcset={`/stills/${name}-hoch.webp`} width="900" height="1200" />
+  <img src={`/stills/${name}.webp`} alt={alt} width="1920" height="1200" loading="lazy" decoding="async" />
+</picture>

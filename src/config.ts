@@ -1,3 +1,3 @@
 // Booking link for every "Engpass finden" button.
-// Replace the placeholder with the real calendar URL.
-export const CAL_LINK = 'CAL_LINK';
+// Taken from the live site https://falx.ch (checked 2026-12-18).
+export const CAL_LINK = 'https://cal.com/chrispkobler/discovery';

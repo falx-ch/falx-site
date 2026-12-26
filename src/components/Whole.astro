@@ -1,0 +1,9 @@
+---
+// Text in which words with a hyphen stay on one line.
+interface Props {
+  text: string;
+}
+const parts = Astro.props.text.split(/([^\s-]+-[^\s.,]+)/);
+---
+
+{parts.map((part, i) => (i % 2 ? <span class="whole">{part}</span> : part))}
