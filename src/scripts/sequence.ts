@@ -290,10 +290,22 @@ export function initSequence() {
     // Every eighth picture first, so that scrolling works early, then the rest.
     const rest = [...Array(FRAMES).keys()].filter((i) => i !== first);
     const queue = [...new Set([...rest.filter((i) => i % 8 === 0), ...rest])];
+    let lost: number[] = [];
     const worker = async () => {
-      while (queue.length && mine === run) await load(queue.shift()!, mine).catch(() => {});
+      while (queue.length && mine === run) {
+        const i = queue.shift()!;
+        await load(i, mine).catch(() => lost.push(i));
+      }
     };
     await Promise.all(Array.from({ length: 6 }, worker));
+    // Browsers now and then refuse to unpack a picture while the window is
+    // changing. A little later the same picture works.
+    for (let pause = 250; pause <= 1000 && lost.length && mine === run; pause *= 2) {
+      await new Promise((done) => setTimeout(done, pause));
+      const again = lost;
+      lost = [];
+      await Promise.all(again.map((i) => load(i, mine).catch(() => lost.push(i))));
+    }
     if (mine === run) track.dataset.loaded = String(images.filter(Boolean).length);
   }
 
