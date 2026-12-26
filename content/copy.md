@@ -1,7 +1,7 @@
-# Texte Startseite (Entwurf 5, zur Durchsicht)
+# Texte Startseite (Entwurf 6, zur Durchsicht)
 
 Sprache: Deutsch, Schweizer Schreibweise, Sie-Form.
-Die Seite spricht als «wir»: Chris Kobler und ein KI-Mitarbeiter.
+Die Seite spricht als «wir»: Chris Kobler und spezialisierte KI-Agenten.
 Auf der Seite stehen keine Preise.
 `CAL_LINK` ist der Buchungslink.
 Alle Abschnitte stehen in einem 3D-Rundgang um das Aquädukt mit zehn Stationen.
@@ -97,8 +97,8 @@ Offerten nachfassen
 Offerten gehen raus, und niemand fragt nach.
 
 **Nachher:**
-Nach 3 und nach 7 Tagen geht automatisch eine freundliche Erinnerung
-raus. Sie sehen jederzeit, welche Offerten noch offen sind.
+Freundliche Erinnerungen gehen automatisch raus. Sie sehen jederzeit,
+welche Offerten noch offen sind.
 
 **Zeitleiste:**
 - Tag 0: Offerte geht raus
@@ -116,13 +116,13 @@ So läuft die Zusammenarbeit.
 Wenn sich Ihr Problem nicht mit einem System lösen lässt, sagen wir Ihnen
 das.
 
-**Erst vereinfachen, dann automatisieren**
+**Erst vereinfachen**
 Ein umständlicher Ablauf wird nicht besser, nur weil er automatisch läuft.
 
 **Klare Abmachung**
 Vor dem Start steht schriftlich fest, was wir bauen und bis wann.
 
-**Jede Woche ein Blick aufs Ergebnis**
+**Jede Woche ein Blick**
 Einmal pro Woche sehen Sie in 30 Minuten, was schon läuft.
 
 **Knopf:** Engpass finden → `CAL_LINK`
@@ -131,30 +131,31 @@ Einmal pro Woche sehen Sie in 30 Minuten, was schon läuft.
 
 ## 6. Über uns
 
+«Über uns» steht nur in der Navigation, nicht als Überschrift.
+
 **Überschrift:**
-Über uns
+Wir, das sind Chris Kobler und spezialisierte KI-Agenten.
 
-**Bild:** Vorerst keines. Chris liefert bei Bedarf ein Foto.
-
-**Leitsatz:**
-Wir, das sind Chris Kobler und ein KI-Mitarbeiter.
+**Direkt darunter:**
+Vom ersten Gespräch bis zur Übergabe haben Sie mit Chris persönlich zu tun.
 
 **Text:**
-Chris spricht mit Ihnen und trifft die Entscheidungen. Die KI arbeitet im
-Hintergrund mit. In Ihrem Betrieb setzen wir KI nur dort ein, wo sie etwas
-bringt.
+Chris spricht mit Ihnen und trifft die Entscheidungen. Die KI-Agenten
+arbeiten im Hintergrund mit. In Ihrem Betrieb setzen wir KI nur dort ein,
+wo sie etwas bringt.
 
-Chris arbeitet seit 2015 in der Informatik: zuerst in der
-Softwareentwicklung, später in der Beratung von Schweizer Firmen und im
-Onlinehandel. 2024 kam die Gründung von Falx. Daneben arbeitet Chris
-Teilzeit an einer Zürcher Hochschule, betreut dort Geschäftsanwendungen und
-gibt Schulungen.
+Chris ist seit 2015 in der Informatik, hat 2024 Falx gegründet und arbeitet
+daneben Teilzeit an einer Zürcher Hochschule.
 
-Vom ersten Gespräch bis zur Übergabe haben Sie mit Chris persönlich zu tun.
+**Bild:** Keines (Entscheid von Chris, Dezember 2026).
 
 ---
 
 ## 7. Häufige Fragen
+
+**Knopf:** Engpass finden → `CAL_LINK`
+
+**Hinweis beim Knopf (nur auf breiten Fenstern):** Kostenloses Gespräch, 30 Minuten.
 
 **Was passiert im Erstgespräch?**
 Wir gehen Ihren Betrieb in vier Fragen durch. Wie werden Leute auf Sie
@@ -239,17 +240,15 @@ Finden wir Ihren Engpass.
 3. **Beispiel:** Abschnitt 4 ist ein Beispiel, kein Kundenfall. Er wird
    durch einen echten Kundenfall ersetzt, sobald es einen gibt.
 4. **Über uns:** Neuer Text, ersetzt «Über mich». Chris bestätigt:
-   - den Leitsatz und die Bezeichnung «KI-Mitarbeiter»;
-   - «Chris spricht mit Ihnen und trifft die Entscheidungen. Die KI
-     arbeitet im Hintergrund mit.»;
-   - «zuerst in der Softwareentwicklung» (laut `PRODUCT.md` auch eine Lehre
-     in der Systemtechnik);
-   - «betreut dort Geschäftsanwendungen und gibt Schulungen» (laut
-     `PRODUCT.md` IT-Support in Teilzeit) und ob der Satz zur Hochschule
+   - die neue Überschrift mit «spezialisierte KI-Agenten»;
+   - «Chris spricht mit Ihnen und trifft die Entscheidungen. Die KI-Agenten
+     arbeiten im Hintergrund mit.»;
+   - den gekürzten Werdegang (Softwareentwicklung, Beratung und
+     Onlinehandel stehen nicht mehr darin) und ob der Satz zur Hochschule
      bleibt.
 5. **FAQ Datenschutz:** «Ihre Daten liegen in Europa.» und der Satz zu
    revDSG und DSGVO müssen für jedes eingesetzte Programm stimmen, auch für
-   den KI-Mitarbeiter. Chris prüft den Wortlaut, bevor die Seite online geht.
+   die KI-Agenten. Chris prüft den Wortlaut, bevor die Seite online geht.
 6. **FAQ weitere Aussagen:** Chris bestätigt «Meistens nicht. Wir verbinden
    die Programme, die Sie schon haben.», «Abgeschlossen ist das Projekt erst,
    wenn alles so läuft, wie Sie es brauchen.» und «Falx ist in Zürich.» (Sitz
@@ -264,3 +263,10 @@ Finden wir Ihren Engpass.
    davon. Chris lässt den Text anpassen.
 10. **Fusszeile:** Vorerst ohne LinkedIn und Instagram. Die Links kommen
     dazu, sobald die Profile gepflegt sind.
+8. **Gekürzte Texte:** Chris bestätigt drei Kürzungen:
+   - «Erst vereinfachen, dann automatisieren» heisst in der Zusammenarbeit
+     jetzt «Erst vereinfachen» (der ganze Satz ist die Überschrift der
+     Methode);
+   - «Jede Woche ein Blick aufs Ergebnis» heisst «Jede Woche ein Blick»;
+   - beim Beispiel steht «Nach 3 und nach 7 Tagen» nur noch auf der
+     Zeitleiste, nicht mehr im Text unter «Nachher».

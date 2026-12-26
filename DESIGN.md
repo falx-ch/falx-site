@@ -1,6 +1,6 @@
 ---
 name: Falx
-description: One walk around a scale model of an aqueduct in real-time 3D; ten stops, one scroll each; navy type, parchment slabs, square deep-navy buttons, dusk at the end.
+description: One walk around a scale model of an aqueduct in real-time 3D; ten stops, one scroll each; navy type, slabs of cut stone, square deep-navy buttons, golden hour and dusk at the end.
 colors:
   navy: "#003566"
   deep-navy: "#001d3d"
@@ -11,7 +11,10 @@ colors:
   wash: "#eef2f8"
   parchment: "#faf5eb"
   sky-low: "#ecdfc9"
-  dusk-top: "#0b2747"
+  slab: "#c9beaa"
+  slab-light: "#d7cebd"
+  dusk-top: "#071c38"
+  dusk-glow: "#c9804f"
   dusk-low: "#001428"
   rule: "rgb(0 29 61 / 0.2)"
   scene-sky-top: "#0d4f8f"
@@ -97,7 +100,7 @@ components:
     textColor: "{colors.paper}"
     padding: "2.5rem 0"
   statement-slab:
-    backgroundColor: "{colors.parchment}"
+    backgroundColor: "{colors.slab}"
     textColor: "{colors.deep-navy}"
     typography: "{typography.title}"
     rounded: "{rounded.none}"
@@ -118,7 +121,7 @@ components:
 
 **Creative North Star: "The Aqueduct, Repaired"**
 
-The home page is one place: a sunlit scale model of a Roman-style aqueduct on open ground. The visitor does not scroll past it but walks around it. One scroll, one glide, one stop. At every stop the model shows what the copy says: water falls where one arch is missing; the water is shut off and the stones lie in order; they fly into the arch; the water runs on to the dry field; the channel becomes the time line of the example. At the end dusk falls, and the questions stand in front of the dimmed model.
+The home page is one place: a sunlit scale model of a Roman-style aqueduct on open ground. The visitor does not scroll past it but walks around it. One scroll, one glide, one stop. At every stop the model shows what the copy says: water falls where one arch is missing; the water is shut off and the stones lie in order; they fly into the arch; the water runs on to the dry field; the channel becomes the time line of the example. At the end the light turns golden, then dusk falls, and the questions stand in front of the works in the last warm light.
 
 Everything around the model stays quiet: navy text, square deep-navy buttons, generous space, a few parchment surfaces cut like the stones. The type pairs an old-style serif (Vollkorn) for headings with a humanist sans (Source Sans 3) for everything read, which gives a classical, grounded voice without looking like a consultancy deck or a tech startup.
 
@@ -126,6 +129,7 @@ Everything around the model stays quiet: navy text, square deep-navy buttons, ge
 
 - **25 December 2026:** rendered 3D imagery is allowed; the aqueduct may leave the static hero; scroll may drive the camera. AI-generated images stay off the live site.
 - **26 December 2026:** the whole home page is one real-time 3D tour. This replaces the pinned picture sequence and the still page below it. The owner asked for smooth stops instead of 1:1 scrubbing, for warm parchment or frosted surfaces, for typographic cards instead of thin lines around the problem statements, and for a dimmed backdrop behind the questions.
+- **26 December 2026, second round:** the view from above stays; the water has to look rich and crisp from there and close up. No photo in Über uns, the stop is carried by type. "KI-Agenten" in the plural, never "KI-Mitarbeiter".
 
 **Key Characteristics:**
 - One model, ten stops, no cut: the camera is always somewhere on the same ground.
@@ -133,7 +137,7 @@ Everything around the model stays quiet: navy text, square deep-navy buttons, ge
 - Navy and deep-navy text and controls; gold only on dark ground, as button hover and as selection.
 - Square corners everywhere.
 - Vollkorn 500 headings, Source Sans 3 body, all sizes fluid.
-- One call to action, "Engpass finden", always with its hint beside or below it.
+- One call to action, "Engpass finden", with its hint beside or below it (without it only in the header and under the questions on phones).
 - A complete plain page with still pictures for reduced motion, without WebGL and without JavaScript.
 
 ## Colors
@@ -145,12 +149,13 @@ Blue, gold and white are the owner's fixed colours (from the Colerus von Geldern
 - **Falx Navy** (`navy`): focus outlines on light ground, step numerals, the dashed legal placeholder border, the scrollbar thumb. A slightly lighter blue that marks interaction and sequence.
 
 ### Secondary
-- **Arms Gold** (`gold`): the button hover fill (with ink text), link hover and focus outline on the deep-navy footer, the header button at dusk, and text selection. The rendered water is blue.
+- **Arms Gold** (`gold`): the button hover fill (with ink text), link hover and focus outline on the deep-navy footer, the header button and the button of the questions at dusk, and text selection. The rendered water is blue.
 
 ### Neutral
 - **Paper** (`paper`): page background, button text, footer text. In the tour it is the top of the sky, which runs down to a warm sand (`sky-low`) at the bottom of the window.
-- **Parchment** (`parchment`): the statement slabs, the sheet with the questions, the plate behind the rail. Solid, never see-through where text stands on it.
-- **Dusk** (`dusk-top` to `dusk-low`): the sky at the last stop.
+- **Parchment** (`parchment`): the sheet with the questions, the plate behind the rail. Solid, never see-through where text stands on it.
+- **Cut stone** (`slab-light` to `slab`): the statement slabs, at least 1.3:1 darker than the page around them.
+- **Dusk** (`dusk-top` over `dusk-glow` to `dusk-low`): the sky at the last stop. On the way there it passes through a golden hour. The warm band belongs to the light, not to the interface.
 - **Ink** (`ink`): text on gold (button hover, selection). Never used as a large surface.
 - **Soft Navy Text** (`text-soft`): secondary text such as the "before" description. Still reads as navy, not grey.
 - **Wash** (`wash`): the legal placeholder fill.
@@ -174,7 +179,7 @@ Used only by the older painting drawn in code (`Aqueduct.astro`, kept in the rep
 ### Hierarchy
 - **Display** (500): h1 and the closing h2. In the tour the sizes follow the window's width and height (h1 40 to 76px, closing 40 to 84px); on the plain page `display`. The hero stands in three lines on every window.
 - **Headline** (500): section h2, 32 to 56px in the tour, on one line in wide windows.
-- **Subhead** (500, `subhead` clamp 22 to 32px, 1.2): the example title, the step titles, the day names and the lead sentence in Über uns.
+- **Subhead** (500, `subhead` clamp 22 to 32px, 1.2): the example title, the step titles, and the day names. The heading of Über uns is the sentence that says who "wir" is.
 - **Title** (500, `title` clamp 20 to 24px, 1.2): the four statements, the before and after text, the four terms in Zusammenarbeit.
 - **Lede** (400, same fluid size as Title, 1.4, max 34ch): the hero sentence; also the size of the questions (600).
 - **Body** (400, `body` clamp 17 to 19px, 1.55): running text, held to 34 to 62ch. In low windows it shrinks with the height, never below 15px.
@@ -204,7 +209,7 @@ Spacing steps: 0.5, 1, 1.5, 2.5rem, then two fluid steps (56 to 96px and 80 to 1
 Depth belongs to the model, which has its own light and shadow. In the interface only one thing casts a shadow: the four statement slabs, because they stand in the scene like cut stones. Text over the scene is kept readable by haze (the model fades towards the copy, in the shader), by a light veil behind the header and by solid parchment, not by blur or glass.
 
 ### Named Rules
-**The One Shadow Rule.** Only the statement slabs cast a shadow, soft and close. Everything else is flat.
+**The One Shadow Rule.** Only the statement slabs cast a shadow, soft and close, with a fine light line along the upper edge. Everything else is flat.
 
 ## Shapes
 
@@ -227,22 +232,22 @@ The button is always followed by its hint (cost and duration: "Kostenloses Gespr
 A bar 4.5rem high (4rem on narrow screens). On the plain and legal pages it is sticky on paper with a hairline below; in the tour it stands on the scene without a line, over a light veil, and changes to light logo and text when the dusk is half in. Links glide to their stop. Logo left (2.5rem tall, 2.25rem on narrow screens), two text links and the small button right. Links are body text at 550 with no underline at rest; on hover a 1.5px underline grows from the left (background-size transition, 0.3s). No language switcher until a second language exists.
 
 ### Stop rail
-Ten square marks on a parchment plate at the right edge; the current one is a tall bar. Pointing at the rail shows all names, and a click glides there. Below the marks a navy square with an arrow leads to the next stop; at the first stop it nods a few times. On upright windows the marks are ten short bars at the bottom, and the arrow only stands at the first stop.
+Ten square marks on a parchment plate at the right edge; the current one is a tall bar. Pointing at the rail shows all names, and a click glides there. Below the marks a navy square with an arrow leads to the next stop; at the first stop it nods a few times. On upright windows the marks are ten short bars at the bottom with the name of the current stop beside them, and the arrow only stands at the first stop.
 
 ### Statement slabs
-The four problem statements, laid like a course of masonry: 7 and 5 columns, then 5 and 7, so no joint stands above another. Parchment, serif, one soft shadow. On upright windows they are staggered to the left and right. They arrive one after the other.
+The four problem statements as four equal slabs of 24rem, every second one set in by 2.5rem, clear of the first pier. Cut stone, serif, a light upper edge, one soft shadow. The same on upright windows. They arrive one after the other.
 
 ### Steps
 The heading stays through three stops. All three titles are visible; only the current step is open.
 
 ### Day marks
-Tag 0, 3 and 7 stand on the water of the channel at true distances. On upright windows the camera looks down on the works and the words stand beside the marks.
+Tag 0, 3 and 7 stand on the water of the channel at true distances, each with a hairline to its words, like the measures in an architect's drawing. On upright windows the camera looks straight down, the dry end of the works runs out below the window so the channel can be large, and the words stand beside the marks.
 
 ### Terms
-Four short agreements in two columns, heading beside heading and text beside text. No rules, no cards.
+Four short agreements in two columns, heading beside heading and text beside text. Every title fits on one line. No rules, no cards. On upright windows without the button, which stands in the header.
 
 ### Question sheet
-Native `details`/`summary` on one parchment sheet. The plus turns to a cross. In wide windows the first answer is open; on phones all are closed, so all nine questions can be seen. If the list is longer than the window, it runs out softly at that edge.
+Native `details`/`summary` on one parchment sheet. The plus turns to a cross. In wide windows the first answer is open; on phones all are closed, so all nine questions can be seen. If the list is longer than the window, it runs out softly at that edge. The gold button stands under the heading, on upright windows below the list.
 
 ### Footer
 Light text on deep navy: logo and company left, page links and Impressum, Datenschutz, AGB right. In the tour it stands on the dusk ground of the last stop. Links turn gold on hover and have at least 2.75rem hit size.
@@ -254,10 +259,14 @@ A single column with a headline-size h1 (not display), a prose block (max 62ch) 
 Code in `src/tour/`: `glide.ts` (stop controller), `stops.ts` (route and story), `world.ts` with `shaders.ts` (scene), `tour.ts` (joins them with the copy). Styles in `src/styles/tour.css`.
 
 - **Controller:** wheel deltas are normalised; one gesture is one wish; at most two stops wait; a change of direction drops everything pending and starts from the visible place with no old speed. Wheel, trackpad, swipe, arrow and page keys, Home, End, rail, header links, browser back and keyboard focus all use it. The address always names the stop on show. Two fingers enlarge the page; while it is enlarged, scrolling moves the enlarged page and not the tour.
-- **Glide:** one eased curve per stop, 2 to 3.4 seconds. The old copy leaves in a quarter of a second, the new one arrives piece by piece when the camera is nearly there. Jumps over several stops fly over the model.
+- **Glide:** one eased curve per stop, 2 to 3.4 seconds up to the finished repair, 1.8 to 2 seconds after it. The old copy leaves in a quarter of a second, the new one arrives piece by piece when the camera is nearly there. Jumps over several stops fly over the model.
 - **Model:** `public/models/`, one file for desktops and a lighter one for phones. Light and shade are baked in Blender (Cycles) for the broken and the repaired state; the repair blends between them. The twelve moving pieces are separate meshes on a path taken from the Blender animation. Water, plants and haze are drawn live, with the same tone response as the baked surfaces.
+- **Order:** at the start the seven arch stones lie about where they fell. On the way to "Vereinfachen" they are picked up one after the other and set down in a row.
+- **Water surface:** four layers of ripples that move at different speeds, quick in the middle and held back by the walls; deep blue in the middle, clear over the stone at the sides; a net of light on the ground, sun glints on the crests, a wet dark joint and wet stone at the walls. Every layer fades out before it would become finer than the picture, so nothing flickers from far away.
+- **Field:** the new wheat comes up green as soon as the water passes and ripens to gold on the way to the example.
+- **Evening:** golden hour first, then blue. The low sun stands to the right and catches edges, the sides of the piers and the crests of the water.
 - **Water keeps its own time:** it drains, breaks off and comes back by itself, so a stop is reached first and the water follows.
-- **Plain page:** the same markup without the class `live`, with one picture per section from `public/stills/`. Used with reduced motion, without WebGL, without JavaScript, when the model does not load, and in windows lower than 500px.
+- **Plain page:** the same markup without the class `live`, with one picture per section from `public/stills/`. Used with reduced motion, without WebGL, without JavaScript, when the model does not load, and in windows lower than 560px.
 
 ## Do's and Don'ts
 

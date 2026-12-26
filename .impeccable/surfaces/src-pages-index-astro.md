@@ -15,17 +15,19 @@ Proof on hand: the method made visible, one labelled example, the people by name
 
 Confirmed by the owner: the scale model in real time instead of 144 still pictures; one scroll glides to the next stop; every section inside the 3D world; warm parchment or frosted surfaces, calm typographic cards, a dimmed backdrop for the FAQ (26 December 2026); "Über uns" instead of "Über mich"; no reference to Vindonissa or any real aqueduct.
 
-Rejected by the owner in the draft before: stuttering 1:1 scrubbing; text that snaps; thin horizontal lines around the problem lines; the closing call to action cramped at the picture's edge; sections that look attached below the scene.
+Confirmed in the second round: the tour and the view from above; "KI-Agenten" in the plural; no photo in "Über uns".
+
+Rejected by the owner in the draft before: "ein KI-Mitarbeiter"; stuttering 1:1 scrubbing; text that snaps; thin horizontal lines around the problem lines; the closing call to action cramped at the picture's edge; sections that look attached below the scene.
 
 Not wanted: AI or tech-startup look, big-consultancy look, generic agency template, a small label above headings, an oversized full-sentence headline, an italic serif headline, yellow text on white.
 
-Unresolved: copy points listed at the end of `content/copy.md`; logo version; photo of Chris; a check on real phones and in Safari.
+Unresolved: copy points listed at the end of `content/copy.md`; logo version; a check on real phones and in Safari.
 
 ## Direction contract
 
 THESIS: One scale model of an aqueduct with a missing arch. The visitor walks around it, watches it being repaired, and finds every section of the page at a place of the model. The page shows the bottleneck instead of describing it.
 
-OWN-WORLD: A sunlit stone model on open off-white ground under a warm sky. Navy text, square deep-navy buttons, parchment slabs cut like the stones. At the end dusk falls and the page turns deep navy. Gold only as fill, hover and focus on dark. Old-style serif headings, humanist sans body.
+OWN-WORLD: A sunlit stone model on open off-white ground under a warm sky. Navy text, square deep-navy buttons, slabs cut like the stones. At the end the light turns golden and dusk falls. Gold only as fill, hover and focus on dark. Old-style serif headings, humanist sans body.
 
 STORY: Water falls at a gap; where businesses get stuck; the water is shut off and the stones lie in order; they fly into the arch; the water runs on; the channel becomes the time line of the example; through the arch to the way of working; along the running water to the people; the whole work and the call; the questions at dusk.
 

@@ -1,7 +1,7 @@
 /** The aqueduct as a live 3D scene: baked light on stone and earth, live water, plants and moving stones. */
 import {
   BufferGeometry, Float32BufferAttribute, InstancedBufferAttribute, InstancedBufferGeometry, Mesh, PerspectiveCamera, PlaneGeometry, Points, Scene,
-  ShaderMaterial, Texture, Vector3, WebGLRenderer, DoubleSide, Vector2, Vector4, SRGBColorSpace, LinearMipmapLinearFilter, type IUniform, type Object3D,
+  Quaternion, ShaderMaterial, Texture, Vector3, WebGLRenderer, DoubleSide, Vector2, Vector4, SRGBColorSpace, LinearMipmapLinearFilter, type IUniform, type Object3D,
 } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader, DRACO_GLTF_CONFIG } from 'three/examples/jsm/loaders/DRACOLoader.js';
@@ -24,6 +24,10 @@ export interface Story {
   wall: number;
   /** Is water let into the channel? */
   supply: boolean;
+  /** 0 = the arch stones lie about where they fell, 1 = they lie sorted in a row. */
+  order: number;
+  /** 0 = the new wheat is still green, 1 = ripe like the rest. */
+  ripe: number;
   /** 0 = day, 1 = dusk. */
   dusk: number;
 }
@@ -32,20 +36,31 @@ const WALL_DONE = 47.6;
 const X_IN = -6.6;
 const X_OUT = 6.7;
 const LIP = -1.21;
+/** Where the seven arch stones lie before anyone has put them in order: x, y, height, lean (x, y), turn. */
+const FALLEN: Record<string, number[]> = {
+  Voussoir_1: [1.38, -1.42, 0, 0.05, 0, 0.8],
+  Voussoir_2: [1.95, -2.02, -0.02, 0, 0.1, -1.25],
+  Voussoir_3: [2.52, -1.2, 0, 0, -0.08, 0.3],
+  Keystone: [3.02, -1.98, 0, 0.04, 0.1, 1.3],
+  Voussoir_5: [3.55, -1.35, 0, -0.05, 0, -0.72],
+  Voussoir_6: [4.4, -1.98, 0, 0, 0.12, 1.02],
+  Voussoir_7: [4.52, -1.2, 0, 0.05, 0, -1.3],
+};
 
 export class World {
   readonly renderer: WebGLRenderer;
   readonly camera = new PerspectiveCamera(30, 1, 0.05, 160);
   private scene = new Scene();
   private shared = {
-    uTime: { value: 0 }, uDusk: { value: 0 }, uRepaired: { value: 0 }, uGrow: { value: 0 }, uGrown: { value: 0 }, uRow: { value: 0 }, uStack: { value: 0 },
+    uTime: { value: 0 }, uDusk: { value: 0 }, uRepaired: { value: 0 }, uGrow: { value: 0 }, uGrown: { value: 0 }, uRow: { value: 0 }, uRipe: { value: 0 }, uLoose: { value: 0 }, uStones: { value: Array.from({ length: 7 }, () => new Vector4()) }, uStack: { value: 0 },
     uLevel: { value: 1 }, uGap: { value: 1 }, uFront: { value: X_OUT }, uTravel: { value: 0 }, uFlow: { value: 1 }, uHead: { value: 1.3 }, uTail: { value: 0 }, uSplash: { value: 1 }, uSize: { value: 800 },
     uHaze: { value: new Vector4() }, uWindow: { value: new Vector2(1, 1) },
   } satisfies Uniforms;
-  private movers: { ob: Object3D; rows: number[][]; wall: boolean; placed: IUniform }[] = [];
+  private movers: { ob: Object3D; rows: number[][]; wall: boolean; placed: IUniform; fallen?: number[] }[] = [];
   private pour: Mesh[] = [];
   private small: boolean;
   private look = new Vector3();
+  private turn = new Quaternion();
 
   constructor(canvas: HTMLCanvasElement, small: boolean) {
     this.small = small;
@@ -99,7 +114,7 @@ export class World {
       const placed = { value: 0 };
       put(m, this.mat(glsl.plainVert, glsl.moverFrag, { ...shared, uPlaced: placed }));
       const wall = !/^(Voussoir|Keystone)/.test(name);
-      this.movers.push({ ob: m, rows, wall, placed });
+      this.movers.push({ ob: m, rows, wall, placed, fallen: FALLEN[name] });
     }
 
     this.plants(get);
@@ -108,7 +123,7 @@ export class World {
   }
 
   private plants(get: (n: string) => Mesh) {
-    const kind = (at: string, model: string, share: number, low: number[], high: number[], opt: { wind?: number; shade?: number; growing?: boolean; part?: [number, number] } = {}) => {
+    const kind = (at: string, model: string, share: number, low: number[], high: number[], opt: { wind?: number; shade?: number; growing?: boolean; ripens?: boolean; part?: [number, number] } = {}) => {
       const src = get(at).geometry;
       const pos = src.getAttribute('position');
       const a = src.getAttribute('_a') as unknown as { array: Float32Array };
@@ -132,14 +147,14 @@ export class World {
       g.instanceCount = pick.length;
       const material = this.mat(glsl.plantVert, glsl.plantFrag, {
         uLow: { value: new Vector3(...low) }, uHigh: { value: new Vector3(...high) }, uYoung: { value: new Vector3(0.24, 0.3, 0.06) },
-        uWind: { value: opt.wind ?? 0 }, uShade: { value: opt.shade ?? 0.45 }, uGrowing: { value: opt.growing ? 1 : 0 },
+        uWind: { value: opt.wind ?? 0 }, uShade: { value: opt.shade ?? 0.45 }, uGrowing: { value: opt.growing ? 1 : 0 }, uRipens: { value: opt.ripens ? 1 : 0 },
       }, { side: DoubleSide });
       const m = new Mesh(g, material);
       m.frustumCulled = false;
       this.scene.add(m);
     };
     const share = this.small ? 0.6 : 1;
-    for (let i = 0; i < 3; i++) kind('at_wheat', `wheat_${i}_m`, share, [0.56, 0.35, 0.11], [0.9, 0.69, 0.32], { wind: 0.35, shade: 0.42, growing: true, part: [i, 3] });
+    for (let i = 0; i < 3; i++) kind('at_wheat', `wheat_${i}_m`, share, [0.56, 0.35, 0.11], [0.9, 0.69, 0.32], { wind: 0.35, shade: 0.42, growing: true, ripens: true, part: [i, 3] });
     kind('at_cypress', 'cypress_m', 1, [0.06, 0.115, 0.045], [0.12, 0.2, 0.075], { wind: 0.018, shade: 0.4, growing: true });
     kind('at_bush', 'bush_m', 1, [0.055, 0.11, 0.04], [0.13, 0.2, 0.07], { shade: 0.4 });
     kind('at_grass', 'grass_m', share, [0.12, 0.16, 0.035], [0.3, 0.3, 0.09], { wind: 0.6 });
@@ -188,18 +203,31 @@ export class World {
 
   /** Everything that follows the camera stop directly. */
   private stones(s: Story) {
+    let n = 0;
     for (const m of this.movers) {
       const c = clamp(s[m.wall ? 'wall' : 'ring'], 0, 59);
       const i = Math.min(58, Math.floor(c));
       const f = c - i;
       const [a, b] = [m.rows[i], m.rows[i + 1]];
       const v = a.map((x, k) => x + (b[k] - x) * f);
+      let yaw = 0;
+      if (m.fallen) {
+        // One after the other they are picked up, turned the same way and set down in the row.
+        const t = smooth(n * 0.085, n * 0.085 + 0.49, s.order);
+        m.fallen.forEach((x, k) => { if (k < 5) v[k] = k < 2 ? x + (v[k] - x) * t : v[k] + x * (1 - t); });
+        yaw = m.fallen[5] * (1 - t);
+        v[2] += 0.5 * Math.sin(Math.PI * t);
+        this.shared.uStones.value[n++].set(v[0], v[1], yaw, Math.max(0, 1 - 1.6 * Math.sin(Math.PI * t)));
+      }
       m.ob.position.set(v[0], v[1], v[2]);
       m.ob.rotation.set(v[3], v[4], v[5]);
+      if (yaw) m.ob.quaternion.premultiply(this.turn.setFromAxisAngle(this.camera.up, yaw)); // turned on the ground, not on its own axis
       m.placed.value = smooth(43.5, WALL_DONE, s.wall); // the light of the finished work, once every joint is covered
     }
     const u = this.shared;
-    u.uRow.value = smooth(7.5, 16, s.ring);
+    u.uLoose.value = 1 - smooth(0.62, 1, s.order);
+    u.uRow.value = Math.max(smooth(7.5, 16, s.ring), u.uLoose.value);
+    u.uRipe.value = s.ripe;
     u.uStack.value = smooth(30, 42, s.wall);
     u.uRepaired.value = 0.35 * smooth(20, 35, s.ring) + 0.65 * smooth(34, WALL_DONE, s.wall);
     u.uGap.value = s.wall >= WALL_DONE ? 0 : 1;
@@ -227,7 +255,7 @@ export class World {
       if (u.uLevel.value < 0.03 && u.uFront.value > X_IN + 0.1) u.uFront.value = X_IN;
       u.uLevel.value = go(u.uLevel.value, 1, u.uFront.value > X_IN + 0.8 ? 1.1 : 0.7);
       const end = closed ? X_OUT : LIP + 0.4;
-      u.uFront.value = u.uFront.value > end ? end : go(u.uFront.value, end, 5.4);
+      u.uFront.value = u.uFront.value > end ? end : go(u.uFront.value, end, 6.4);
     } else {
       u.uLevel.value = go(u.uLevel.value, 0, 0.55);
     }
@@ -242,8 +270,8 @@ export class World {
     u.uFlow.value = go(u.uFlow.value, pouring ? clamp(u.uLevel.value * 1.25) : 0.35, 1.6);
     const hit = u.uHead.value >= 1 && u.uTail.value < 0.9 ? u.uFlow.value : 0;
     u.uSplash.value = go(u.uSplash.value, hit, hit > u.uSplash.value ? 3 : 1.1);
-    const wet = closed && s.supply && u.uFront.value > 1.5;
-    u.uGrow.value = u.uGrown.value = go(u.uGrow.value, wet ? 1 : 0, wet ? 0.36 : 0.8);
+    const wet = closed && s.supply && u.uFront.value > 0.4;
+    u.uGrow.value = u.uGrown.value = go(u.uGrow.value, wet ? 1 : 0, wet ? 0.55 : 0.8);
     u.uTravel.value += dt * 1.15 * Math.max(0.25, u.uLevel.value);
     for (const m of this.pour) m.visible = u.uHead.value > 0 || u.uSplash.value > 0.01;
   }

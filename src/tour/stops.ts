@@ -47,9 +47,9 @@ export const STOPS: Stop[] = [
     leg: 2.0,
   },
   { // problem: up on the channel, the full stream breaks off right in front
-    wide: pose([4.9, -5.2, 6.3], [-0.9, 0, 2.2], 33, [0.68, 0.02], [0.6, 0, 0, 0.3]),
+    wide: pose([4.9, -5.2, 6.3], [-0.9, 0, 2.2], 33, [0.66, 0.02], [0.6, 0, 0, 0.3]),
     tall: pose([5.4, -6.4, 7.6], [-0.7, 0, 1.9], 33, [0.0, 0.5], [0, 0, 1, 0.5]),
-    room: 0.51,
+    room: 0.44,
     leg: 2.3,
   },
   { // 1 simplify: water off; the seven stones lie in order in front of the open gap
@@ -65,39 +65,40 @@ export const STOPS: Stop[] = [
     leg: 3.4,
   },
   { // 3 extend: up and to the right, the water runs on to the dry field
-    wide: pose([9.4, -8.4, 5.4], [1.1, 0, 1.75], 32, [0.61, 0], [1, 0, 0, 0.4]),
-    tall: pose([9.6, -9.6, 6.6], [1.0, 0, 1.6], 32, [0.04, 0.42], [0, 0, 1, 0.42]),
+    wide: pose([9.6, -9.0, 4.7], [2.9, -0.4, 1.35], 32, [0.42, 0], [1, 0, 0, 0.4]),
+    tall: pose([8.6, -9.8, 5.4], [2.7, -0.4, 1.35], 31, [0, 0.42], [0, 0, 1, 0.42]),
     room: 0.357,
-    leg: 2.4,
+    leg: 1.8,
   },
   { // example: straight in front; the channel is the time line of the seven days
     wide: pose([0, -20, 8.2], [0, 0, 1.4], 30, [0, -0.42]),
-    tall: pose([5.2, 0, 26], [0.5, 0, 0], 26, [-0.5, -0.4]),
-    leg: 3.3,
+    // Upright windows: straight from above. The dry half of the model runs out below the window, so the channel can be drawn large.
+    tall: pose([2.4, 0, 26], [-2.1, 0, 0], 26, [-0.5, -0.4], [0, 0, 1, 0.03]),
+    leg: 2.0,
     // Through the open arch at x = 2.4. The look goes ahead through the opening, along the back of the
     // colonnade, so there is always stone in view; then the camera draws back from it.
-    viaWide: [key(0.36, [3.3, -4.6, 1.3], [1.6, 2.6, 1.3], 40), key(0.53, [2.5, -0.4, 1.25], [0.9, 3.0, 1.35], 52), key(0.66, [3.2, 2.3, 1.3], [-3.2, 0.7, 1.45], 50, [-0.1, 0])],
+    viaWide: [key(0.36, [3.3, -4.6, 1.3], [1.6, 2.6, 1.3], 40), key(0.5, [2.5, -0.3, 1.25], [-0.6, 1.9, 1.35], 54), key(0.68, [3.5, 2.7, 1.25], [-2.2, 0.4, 1.5], 48, [-0.2, 0])],
   },
   { // working together: behind the works, the arches as a colonnade
-    wide: pose([8.8, 6.4, 1.7], [0.8, 0, 1.7], 37, [-0.78, 0], [0, 1, 0, 0.63]),
-    tall: pose([9.6, 8.4, 3.2], [1.2, 0, 1.5], 34, [0, 0.7], [0, 0, 1, 0.68]),
+    wide: pose([4.7, 5.6, 1.15], [0.1, 0, 1.75], 38, [-0.62, 0], [0, 1, 0, 0.6]),
+    tall: pose([6.4, 7.8, 2.4], [0.5, 0, 1.6], 34, [0, 0.7], [0, 0, 1, 0.68]),
     room: 0.47,
-    leg: 2.4,
+    leg: 1.8,
   },
   { // about us: close above the running water, looking up the stream
     wide: pose([8.0, 0.9, 4.1], [0.4, 0, 2.75], 34, [0.54, 0.02], [0.95, 0, 0, 0.38]),
     tall: pose([8.6, 0.9, 5.0], [0.0, 0, 2.6], 30, [0, 0.62], [0, 0, 1, 0.62]),
     room: 0.45,
-    leg: 2.6,
+    leg: 1.9,
   },
   { // closing: the whole work from the front right
     wide: pose([9, -25, 8.5], [0, 0, 1.0], 28, [0, -0.36]),
     tall: pose([17, -21, 9.5], [0, 0, 0.9], 31, [-0.03, -0.3]),
-    leg: 2.2,
+    leg: 1.9,
   },
   { // questions: further away and higher, at dusk
-    wide: pose([13, -21, 12], [0, 0, 1.0], 27, [-0.45, -0.1]),
-    tall: pose([12, -26, 9], [0, 0, 1.0], 27, [0, -0.62], [0, 0, 1, 0.18]),
+    wide: pose([13, -21, 12], [0, 0, 1.0], 27, [-0.45, -0.3]),
+    tall: pose([12, -26, 9], [0, 0, 1.0], 27, [0, -0.62], [0, 0, 0.8, 0.02]),
     leg: 1,
   },
 ];
@@ -117,8 +118,10 @@ const line = (a: number, b: number, x: number) => Math.min(1, Math.max(0, (x - a
 export function story(p: number): Story {
   return {
     ring: 7 + 29 * line(2.0, 2.96, p),
-    wall: 29 + 19 * line(3.03, 3.86, p),
-    supply: p < 1.04 || p > 3.8,
+    wall: 29 + 19 * line(3.0, 3.52, p),
+    supply: p < 1.04 || p > 3.54,
+    order: line(1.18, 1.94, p),
+    ripe: smooth(4.12, 4.85, p),
     dusk: smooth(8.15, 9, p),
   };
 }
@@ -186,4 +189,4 @@ export function fly(a: Pose, b: Pose, t: number): Pose {
 /** Days 0 to 7 of the example along the channel (wide) or down it (tall). */
 /** On the upright picture the words stand beside the model, level with their mark. */
 export const DAY_WORDS = (day: number) => [DAY_AT(day, true)[0], 2.75, 0.1];
-export const DAY_AT = (day: number, tall: boolean) => (tall ? [-5.0 + (day / 7) * 10, 0, 2.95] : [-4.8 + (day / 7) * 9.6, 0, 2.95]);
+export const DAY_AT = (day: number, tall: boolean) => (tall ? [-5.7 + day, 0, 2.95] : [-4.8 + (day / 7) * 9.6, 0, 2.95]);

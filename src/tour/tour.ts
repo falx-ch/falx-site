@@ -1,6 +1,6 @@
 /** Joins the stop controller, the 3D world and the copy. Loaded only when the page runs as a tour (html.live). */
 import { Glide, Wheel, wheelPixels } from './glide';
-import { CLOSING, COMPOSED, DAY_AT, DAY_WORDS, EXAMPLE, FAQ, LAST, STOPS, fly, route, story, type Pose } from './stops';
+import { CLOSING, COMPOSED, DAY_AT, DAY_WORDS, EXAMPLE, FAQ, LAST, STOPS, WORK, fly, route, story, type Pose } from './stops';
 import type { World } from './world';
 
 const root = document.documentElement;
@@ -116,7 +116,7 @@ function compose() {
       const [a, b] = above ? [bottom + 12, H - 44] : [56, top];
       const base = COMPOSED[i].tall;
       const k = Math.min(1, Math.max(0.55, (b - a) / (W * 0.8)));
-      STOPS[i].tall = { ...base, fov: widen(base.fov, k), shift: [base.shift[0], 1 - (a + b) / H], haze: above ? base.haze : [0, 0, 1, b - a < 110 ? 2 : (H - top) / H + 0.1] }; // hardly any room above: no picture rather than a smudge
+      STOPS[i].tall = { ...base, fov: widen(base.fov, k), shift: [base.shift[0], 1 - (a + b) / H], haze: above ? base.haze : [0, 0, 1, b - a < 110 ? 2 : (H - top) / H + (i === WORK ? 0.05 : 0.1)] }; // hardly any room above: no picture rather than a smudge
     }
   }
   else {
@@ -130,12 +130,24 @@ function compose() {
       STOPS[i].wide = { ...wide, fov: widen(wide.fov, k), shift: [wide.shift[0] + 2 * extra, wide.shift[1]], haze: [l, r, below, reach + extra * dir] };
     }
   }
+  if (tall) {
+    // At dusk the works stand between the list of questions and the footer.
+    const base = COMPOSED[FAQ].tall;
+    scene.place(base);
+    const [a, b] = [scene.project([-6.4, 0, 3.03])[1], scene.project([7.2, -2.4, 0])[1]];
+    const wide = scene.project([7.2, 0, 0])[0] - scene.project([-7.2, 0, 0])[0];
+    const button = document.querySelector<HTMLElement>('.faq .cta')!; // the last thing above the free ground
+    const [top, bottom] = [box(FAQ)[0] + button.offsetTop + button.offsetHeight + 12, H - 72];
+    const k = Math.min(0.94 / wide, Math.max(70, bottom - top) / ((b - a) * H));
+    const low = 0.5 + (b - 0.5 + base.shift[1] / 2) * k;
+    STOPS[FAQ].tall = { ...base, fov: widen(base.fov, k), shift: [0, (low - bottom / H) * 2], haze: bottom - top < 70 ? [0, 0, 1, 2] : base.haze };
+  }
   // In the example the whole model has to stand below the copy.
   const base = COMPOSED[EXAMPLE][tall ? 'tall' : 'wide'];
   scene.place(base);
-  const [a, b] = tall ? [scene.project([-6.7, 0, 3]), scene.project([7.3, 0, 0])] : [scene.project([-6.4, 0, 3.03]), scene.project([7.2, -2.4, -0.72])];
+  const [a, b] = tall ? [scene.project([-6.7, 0, 3]), scene.project([2.5, 0, 3])] : [scene.project([-6.4, 0, 3.03]), scene.project([7.2, -2.4, -0.72])];
   const top = box(EXAMPLE)[1] + (tall ? 20 : 28 + 84);
-  const bottom = tall ? H - 48 : H - Math.max(20, H * 0.045);
+  const bottom = tall ? H - 40 : H - Math.max(20, H * 0.045);
   const size = (b[1] - a[1]) * H;
   const k = Math.min(Math.max(120, bottom - top) / size, tall ? Infinity : 0.8 / (b[0] - a[0]));
   // Scaling happens around the middle of the window; the shift then puts the lower edge where it belongs.

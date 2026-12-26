@@ -118,7 +118,7 @@
     "beforeLabel": "Vorher",
     "before": "Offerten gehen raus, und niemand fragt nach.",
     "afterLabel": "Nachher",
-    "after": "Nach 3 und nach 7 Tagen geht automatisch eine freundliche Erinnerung raus. Sie sehen jederzeit, welche Offerten noch offen sind.",
+    "after": "Freundliche Erinnerungen gehen automatisch raus. Sie sehen jederzeit, welche Offerten noch offen sind.",
     "timeline": {
       "label": "Ablauf der Erinnerungen",
       "items": [
@@ -148,7 +148,7 @@
         "text": "Wenn sich Ihr Problem nicht mit einem System lösen lässt, sagen wir Ihnen das."
       },
       {
-        "title": "Erst vereinfachen, dann automatisieren",
+        "title": "Erst vereinfachen",
         "text": "Ein umständlicher Ablauf wird nicht besser, nur weil er automatisch läuft."
       },
       {
@@ -156,7 +156,7 @@
         "text": "Vor dem Start steht schriftlich fest, was wir bauen und bis wann."
       },
       {
-        "title": "Jede Woche ein Blick aufs Ergebnis",
+        "title": "Jede Woche ein Blick",
         "text": "Einmal pro Woche sehen Sie in 30 Minuten, was schon läuft."
       }
     ],
@@ -164,18 +164,17 @@
     "hint": "Kostenloses Gespräch, 30 Minuten."
   },
   "about": {
-    "heading": "Über uns",
-    "photo": "",
-    "photoAlt": "Chris Kobler",
-    "lead": "Wir, das sind Chris Kobler und ein KI-Mitarbeiter.",
+    "heading": "Wir, das sind Chris Kobler und spezialisierte KI-Agenten.",
+    "direct": "Vom ersten Gespräch bis zur Übergabe haben Sie mit Chris persönlich zu tun.",
     "paragraphs": [
-      "Chris spricht mit Ihnen und trifft die Entscheidungen. Die KI arbeitet im Hintergrund mit. In Ihrem Betrieb setzen wir KI nur dort ein, wo sie etwas bringt.",
-      "Chris arbeitet seit 2015 in der Informatik: zuerst in der Softwareentwicklung, später in der Beratung von Schweizer Firmen und im Onlinehandel. 2024 kam die Gründung von Falx. Daneben arbeitet Chris Teilzeit an einer Zürcher Hochschule, betreut dort Geschäftsanwendungen und gibt Schulungen.",
-      "Vom ersten Gespräch bis zur Übergabe haben Sie mit Chris persönlich zu tun."
+      "Chris spricht mit Ihnen und trifft die Entscheidungen. Die KI-Agenten arbeiten im Hintergrund mit. In Ihrem Betrieb setzen wir KI nur dort ein, wo sie etwas bringt.",
+      "Chris ist seit 2015 in der Informatik, hat 2024 Falx gegründet und arbeitet daneben Teilzeit an einer Zürcher Hochschule."
     ]
   },
   "faq": {
     "heading": "Häufige Fragen",
+    "cta": "Engpass finden",
+    "hint": "Kostenloses Gespräch, 30 Minuten.",
     "items": [
       {
         "q": "Was passiert im Erstgespräch?",
