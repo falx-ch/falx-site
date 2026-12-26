@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Falx | Engpässe finden, vereinfachen, automatisieren",
-    "description": "Falx findet heraus, wo Ihr KMU am meisten Zeit und Umsatz verliert, und automatisiert genau diese Stelle. Das Erstgespräch ist kostenlos.",
+    "description": "Falx findet heraus, wo Ihr KMU am meisten Zeit und Umsatz verliert. Genau dort vereinfachen und automatisieren wir. Das Erstgespräch ist kostenlos.",
     "siteName": "Falx GmbH",
     "skipLink": "Zum Inhalt springen",
     "homeLabel": "Falx, zur Startseite"
@@ -39,7 +39,7 @@
       "steps": [
         {
           "title": "Vereinfachen",
-          "text": "Wir gehen den Ablauf mit Ihnen durch und streichen alles Unnötige."
+          "text": "Ich gehe den Ablauf mit Ihnen durch und streiche alles Unnötige."
         },
         {
           "title": "Automatisieren",
@@ -146,7 +146,7 @@
     "items": [
       {
         "title": "Ehrliche Einschätzung",
-        "text": "Wenn sich Ihr Problem nicht mit einem System lösen lässt, sagen wir Ihnen das."
+        "text": "Wenn sich Ihr Problem nicht mit einem System lösen lässt, sage ich Ihnen das."
       },
       {
         "title": "Erst vereinfachen",
@@ -154,7 +154,7 @@
       },
       {
         "title": "Klare Abmachung",
-        "text": "Vor dem Start steht schriftlich fest, was wir bauen und bis wann."
+        "text": "Vor dem Start stehen Umfang, Termin und Preis schriftlich fest."
       },
       {
         "title": "Immer auf dem Laufenden",
@@ -179,23 +179,23 @@
     "items": [
       {
         "q": "Was passiert im Erstgespräch?",
-        "a": "Wir gehen Ihren Betrieb in vier Fragen durch. Wie werden Leute auf Sie aufmerksam? Wie schnell werden daraus Anfragen und Termine? Wie werden aus Anfragen bezahlte Aufträge? Und wie oft kommen Kunden wieder? Wo die Zahlen am schwächsten sind, setzen wir an."
+        "a": "Ich gehe mit Ihnen vier Fragen durch. Wie werden Leute auf Sie aufmerksam? Wie schnell werden daraus Anfragen und Termine? Wie werden aus Anfragen bezahlte Aufträge? Und wie oft kommen Kunden wieder? So zeigt sich, wo Ihr Engpass am ehesten liegt."
       },
       {
         "q": "Und nach dem Gespräch?",
-        "a": "Wenn wir einen lösbaren Engpass finden, arbeiten wir einen Vorschlag aus. Den gehen wir in einem zweiten Gespräch mit Ihnen durch. Danach entscheiden Sie, ob wir starten."
+        "a": "Wenn sich ein lösbarer Engpass zeigt, arbeite ich einen Vorschlag aus und gehe ihn in einem zweiten Gespräch mit Ihnen durch. Danach entscheiden Sie, ob wir starten. Wenn ich Ihnen nicht helfen kann, sage ich Ihnen das offen."
       },
       {
         "q": "Was kostet das Erstgespräch?",
-        "a": "Nichts. Es dauert 30 Minuten und verpflichtet Sie zu nichts."
+        "a": "Das Erstgespräch ist kostenlos und unverbindlich. Es dauert 30 Minuten. Den Preis für ein Projekt kennen Sie, bevor Sie sich entscheiden."
       },
       {
         "q": "Muss ich mich mit Technik auskennen?",
         "a": "Nein. Sie kennen Ihren Betrieb, wir kümmern uns um die Technik."
       },
       {
-        "q": "Brauche ich neue Programme?",
-        "a": "Meistens nicht. Wir verbinden die Programme, die Sie schon haben."
+        "q": "Wir haben schon Programme und Abläufe. Können Sie die verbessern?",
+        "a": "Ja, genau dort setzen wir an. Wir vereinfachen den Ablauf, verbinden Ihre Programme und automatisieren, was sich wiederholt. Neue Programme brauchen Sie meistens nicht."
       },
       {
         "q": "Wo sind Sie, und wie treffen wir uns?",
@@ -203,15 +203,15 @@
       },
       {
         "q": "Bauen Sie alles für uns, oder arbeitet unser Team mit?",
-        "a": "Beides geht. Wir bauen alles für Sie. Oder wir bauen gemeinsam mit Ihren Leuten, damit sie später selbst weiterbauen können."
+        "a": "Beides geht. Wir übernehmen den ganzen Aufbau, oder wir arbeiten mit Ihrem Team zusammen, damit es das System später selbst weiterentwickeln kann."
       },
       {
         "q": "Was erhalten wir am Schluss?",
-        "a": "Ein fertiges System, das in Ihrem Betrieb läuft. Dazu alle Zugänge, eine Dokumentation und eine einfache Anleitung. Abgeschlossen ist das Projekt erst, wenn alles so läuft, wie Sie es brauchen. Auf Wunsch betreuen wir das System danach weiter."
+        "a": "Ein fertiges System, das in Ihrem Betrieb läuft. Dazu alle Zugänge, eine Dokumentation und eine einfache Anleitung. Abgeschlossen ist das Projekt erst, wenn alles läuft, was wir vereinbart haben. Auf Wunsch betreuen wir das System danach weiter."
       },
       {
         "q": "Wie halten Sie es mit dem Datenschutz?",
-        "a": "Ihre Daten liegen in Europa. Wenn Sie die Schweiz brauchen, richten wir das so ein. Wir richten uns nach dem Schweizer Datenschutzgesetz (revDSG) und der DSGVO (GDPR)."
+        "a": "Wir bevorzugen Dienste, die Ihre Daten in Europa speichern. Je nach Lösung kommen auch Anbieter aus den USA zum Einsatz, zum Beispiel für KI. Vor dem Start erfahren Sie, welche Dienste wir einsetzen und wo Ihre Daten verarbeitet werden. Auf Wunsch setzen wir nur Dienste ein, die Ihre Daten ausschliesslich in Europa oder in der Schweiz verarbeiten. Wir halten uns an das Schweizer Datenschutzgesetz (DSG) und, wo sie gilt, an die DSGVO."
       }
     ]
   },
