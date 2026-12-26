@@ -13,9 +13,26 @@ const t = getStrings(Astro.currentLocale);
 const s = t.tour;
 const last = t.example.timeline.items.at(-1)!.day;
 const LIVE = '(prefers-reduced-motion: no-preference) and (min-height: 560px) and (min-width: 320px)';
+// FAQ structured data, built from the same questions and answers the page shows.
+const faqPage = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: t.faq.items.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+const faqJson = JSON.stringify(faqPage).replace(/</g, '\u003c');
 ---
 
 <Base title={t.meta.title} description={t.meta.description}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={faqJson} />
+  </Fragment>
   <script slot="head" is:inline define:vars={{ LIVE }}>
     // Runs before the first paint, so nothing jumps. Taken back if the module behind it does not arrive.
     (() => {
