@@ -100,7 +100,7 @@ Do not invent one.
   - Usually one painful workflow first, built in the client's existing
     tools.
   - One short weekly video call of about 30 minutes where the client sees
-    what already works, with short written updates in between.
+    what already works, and Chris is directly reachable every working day in between.
   - Two modes: Falx builds it for the client, or together with the
     client's team so they can extend it.
   - The client works directly with the founder.

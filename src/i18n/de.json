@@ -53,6 +53,7 @@
     },
     "closing": {
       "heading": "Wo steckt Ihr Engpass?",
+      "text": "Erzählen Sie mir, was in Ihrem Betrieb am meisten Zeit kostet. Ich sage Ihnen ehrlich, wo ich ansetzen würde.",
       "cta": "Engpass finden",
       "hint": "30 Minuten, kostenlos und unverbindlich."
     },
@@ -118,7 +119,7 @@
     "beforeLabel": "Vorher",
     "before": "Offerten gehen raus, und niemand fragt nach.",
     "afterLabel": "Nachher",
-    "after": "Freundliche Erinnerungen gehen automatisch raus. Sie sehen jederzeit, welche Offerten noch offen sind.",
+    "after": "Bei jeder Offerte wird automatisch nachgefragt, ohne dass Sie daran denken müssen. So geht kein Auftrag verloren, nur weil sich niemand gemeldet hat. Sie sehen jederzeit, welche Offerten noch offen sind.",
     "timeline": {
       "label": "Ablauf der Erinnerungen",
       "items": [
@@ -156,8 +157,8 @@
         "text": "Vor dem Start steht schriftlich fest, was wir bauen und bis wann."
       },
       {
-        "title": "Jede Woche ein Blick",
-        "text": "Einmal pro Woche sehen Sie in 30 Minuten, was schon läuft."
+        "title": "Immer auf dem Laufenden",
+        "text": "Einmal pro Woche sehen Sie in 30 Minuten, was schon läuft. Dazwischen bin ich jeden Arbeitstag direkt für Sie erreichbar."
       }
     ],
     "cta": "Engpass finden",
@@ -198,7 +199,7 @@
       },
       {
         "q": "Wo sind Sie, und wie treffen wir uns?",
-        "a": "Falx ist in Zürich. Meistens treffen wir uns per Video. Wenn Sie in der Nähe sind, kommen wir gern vorbei."
+        "a": "Falx ist in Zürich. Meistens treffen wir uns per Video. Wenn Sie in der Nähe sind, komme ich gern persönlich vorbei."
       },
       {
         "q": "Bauen Sie alles für uns, oder arbeitet unser Team mit?",
