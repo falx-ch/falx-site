@@ -894,8 +894,9 @@ html:not(.live) .example .still {
   flex-wrap: nowrap;
 }
 
-.live .foot__brand {
-  margin-right: auto;
+/* At the questions everything stands once: the pages in the header, the action beside the questions, the legal links down here. */
+.live .foot__pages {
+  display: none;
 }
 
 .live.dark .foot {
@@ -942,10 +943,22 @@ html:not(.live) .example .still {
   opacity: 1;
 }
 
-.live.dark .head .button {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: var(--ink);
+/* The gold button stands beside the questions; the header leaves it the stage and its links move to the edge. */
+.live .head .button {
+  transition: opacity 0.25s ease, visibility 0.25s, background-size 0.3s var(--ease-out);
+}
+
+.live .links {
+  transition: transform 0.5s var(--ease-out);
+}
+
+.live[data-stop='9'] .head .button {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.live[data-stop='9'] .links {
+  transform: translateX(calc(var(--cta, 0px) + var(--space-4)));
 }
 
 .live.dark :focus-visible {
@@ -1275,7 +1288,9 @@ html:not(.live) .example .still {
     font-size: clamp(1.0625rem, 2.7vh, 1.75rem);
   }
 
-  .live .foot__brand p {
+  .live .foot p,
+  .live .foot a {
+    font-size: clamp(0.8125rem, 3.7vw, 1rem);
     white-space: nowrap;
   }
 
@@ -1335,11 +1350,6 @@ html:not(.live) .example .still {
 
   .live .foot__in {
     gap: 0.75rem;
-  }
-
-  .live .foot__brand img,
-  .live .foot nav:first-of-type {
-    display: none;
   }
 
   .live .foot__links {
@@ -1447,7 +1457,7 @@ html:not(.live) .example .still {
 }
 
 @media (max-width: 340px) and (max-aspect-ratio: 1/1) {
-  .live .foot__brand {
+  .live .foot p {
     display: none;
   }
 }

@@ -1,4 +1,4 @@
-# Texte Startseite (Entwurf 6, zur Durchsicht)
+# Texte Startseite (Entwurf 7, zur Durchsicht)
 
 Sprache: Deutsch, Schweizer Schreibweise, Sie-Form.
 Die Seite spricht als «wir»: Chris Kobler und spezialisierte KI-Agenten.
@@ -201,7 +201,12 @@ und der DSGVO (GDPR).
 ## 8. Abschluss
 
 **Überschrift:**
-Finden wir Ihren Engpass.
+Wo steckt Ihr Engpass?
+
+Weitere Möglichkeiten, falls Chris vergleichen will:
+- «Finden Sie Ihren Engpass.»
+- «Was bremst Ihren Betrieb?»
+- «An welcher Stelle hakt es bei Ihnen?»
 
 **Knopf:** Engpass finden → `CAL_LINK`
 
@@ -220,12 +225,15 @@ Finden wir Ihren Engpass.
 
 ## Fusszeile
 
-- Falx GmbH
-- So gehen wir vor
-- Über uns
+- © 2026 Falx GmbH
 - Impressum
 - Datenschutz
 - AGB
+- So gehen wir vor, Über uns (nur auf den schlichten Seiten; im Rundgang
+  stehen diese zwei Links bloss in der Kopfzeile)
+
+Bei den häufigen Fragen steht «Engpass finden» nur einmal, als goldener Knopf
+bei den Fragen. Die Kopfzeile zeigt dort das Logo und die zwei Seitenlinks.
 
 ---
 
@@ -263,10 +271,13 @@ Finden wir Ihren Engpass.
    davon. Chris lässt den Text anpassen.
 10. **Fusszeile:** Vorerst ohne LinkedIn und Instagram. Die Links kommen
     dazu, sobald die Profile gepflegt sind.
-8. **Gekürzte Texte:** Chris bestätigt drei Kürzungen:
+11. **Gekürzte Texte:** Chris bestätigt drei Kürzungen:
    - «Erst vereinfachen, dann automatisieren» heisst in der Zusammenarbeit
      jetzt «Erst vereinfachen» (der ganze Satz ist die Überschrift der
      Methode);
    - «Jede Woche ein Blick aufs Ergebnis» heisst «Jede Woche ein Blick»;
    - beim Beispiel steht «Nach 3 und nach 7 Tagen» nur noch auf der
      Zeitleiste, nicht mehr im Text unter «Nachher».
+12. **Abschluss-Überschrift:** «Finden wir Ihren Engpass.» klang übersetzt
+    und heisst neu «Wo steckt Ihr Engpass?». Chris bestätigt oder wählt eine
+    der Möglichkeiten in Abschnitt 8.

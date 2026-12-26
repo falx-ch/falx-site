@@ -149,7 +149,7 @@ Blue, gold and white are the owner's fixed colours (from the Colerus von Geldern
 - **Falx Navy** (`navy`): focus outlines on light ground, step numerals, the dashed legal placeholder border, the scrollbar thumb. A slightly lighter blue that marks interaction and sequence.
 
 ### Secondary
-- **Arms Gold** (`gold`): the button hover fill (with ink text), link hover and focus outline on the deep-navy footer, the header button and the button of the questions at dusk, and text selection. The rendered water is blue.
+- **Arms Gold** (`gold`): the button hover fill (with ink text), link hover and focus outline on the deep-navy footer, the button of the questions at dusk, and text selection. The rendered water is blue.
 
 ### Neutral
 - **Paper** (`paper`): page background, button text, footer text. In the tour it is the top of the sky, which runs down to a warm sand (`sky-low`) at the bottom of the window.
@@ -223,7 +223,7 @@ Square, solid, confident; one per screen.
 - **Primary:** deep navy fill, paper text, Source Sans 3 at 650, title size, min height 3.25rem, padding 0.75rem by 1.6rem.
 - **Hover / Active / Focus:** fill turns gold with ink text (0.2s, ease-out `cubic-bezier(0.16, 1, 0.3, 1)`); active nudges down 1px; focus is a 3px navy outline offset 3px.
 - **Small:** the header button, min height 2.75rem, body size.
-- **On dark:** gold fill and border with ink text, paper on hover, gold focus outline. In the tour the header button turns this way at dusk.
+- **On dark:** gold fill and border with ink text, paper on hover, gold focus outline. In the tour it is the button of the questions; the header button leaves at that stop.
 
 ### Call to action group
 The button is always followed by its hint (cost and duration: "Kostenloses Gespräch, 30 Minuten." or "30 Minuten, kostenlos und unverbindlich.") in body text, line height 1.3. It stands without the hint only in the header, and at the questions on phones and in very low windows. Button and hint sit in a wrapping row with a 1 by 1.5rem gap. The label is always "Engpass finden"; every instance links to `CAL_LINK`.
@@ -250,7 +250,9 @@ Four short agreements in two columns, heading beside heading and text beside tex
 Native `details`/`summary` on one parchment sheet. The plus turns to a cross. In wide windows the first answer is open; on phones all are closed, so all nine questions can be seen. If the list is longer than the window, it runs out softly at that edge. The gold button stands under the heading, on upright windows below the list.
 
 ### Footer
-Light text on deep navy: logo and company left, page links and Impressum, Datenschutz, AGB right. In the tour it stands on the dusk ground of the last stop. Links turn gold on hover and have at least 2.75rem hit size.
+Light text on deep navy: the copyright line left, page links and Impressum, Datenschutz, AGB right. No logo: it stands in the header. In the tour it lies on the dusk ground of the last stop, below the model and never on it.
+
+**Everything once at the questions.** Header and footer are both in view there, so they share the work: the header keeps the logo and the two page links, the gold button stands only beside the questions, and the footer holds only the copyright line and the legal links. Links turn gold on hover and have at least 2.75rem hit size.
 
 ### Legal page shell
 A single column with a headline-size h1 (not display), a prose block (max 62ch) and a plain back link. Until the owner supplies text, the prose holds a placeholder box: wash fill, 2px dashed navy border, weight 600.
@@ -261,8 +263,8 @@ Code in `src/tour/`: `glide.ts` (stop controller), `stops.ts` (route and story),
 - **Controller:** wheel deltas are normalised; one gesture is one wish; at most two stops wait; a change of direction drops everything pending and starts from the visible place with no old speed. Wheel, trackpad, swipe, arrow and page keys, Home, End, rail, header links, browser back and keyboard focus all use it. The address always names the stop on show. Two fingers enlarge the page; while it is enlarged, scrolling moves the enlarged page and not the tour.
 - **Glide:** one eased curve per stop, 2 to 3.4 seconds up to the finished repair, 1.8 to 2 seconds after it. The old copy leaves in a quarter of a second, the new one arrives piece by piece when the camera is nearly there. Jumps over several stops fly over the model.
 - **Model:** `public/models/`, one file for desktops and a lighter one for phones. Light and shade are baked in Blender (Cycles) for the broken and the repaired state; the repair blends between them. The twelve moving pieces are separate meshes on a path taken from the Blender animation. Water, plants and haze are drawn live, with the same tone response as the baked surfaces.
-- **Order:** at the start the seven arch stones lie about where they fell. On the way to "Vereinfachen" they are picked up one after the other and set down in a row.
-- **Water surface:** four layers of ripples that move at different speeds, quick in the middle and held back by the walls; deep blue in the middle, clear over the stone at the sides; a net of light on the ground, sun glints on the crests, a wet dark joint and wet stone at the walls. Every layer fades out before it would become finer than the picture, so nothing flickers from far away.
+- **Order:** at the start the seven arch stones lie about where they fell. They run through the whole depth, like every stone of the standing arches; all other courses, standing or stacked beside the gap, are three blocks deep with alternating joints. On the way to "Vereinfachen" they are picked up one after the other and set down in a row.
+- **Water surface:** four layers of ripples that move at different speeds, quick in the middle and held back by the walls; deep blue in the middle, clear over the stone at the sides; a net of light on the ground, soft gleams on the crests (no white dots), a wet dark joint and wet stone at the walls. Every layer fades out before it would become finer than the picture, so nothing flickers from far away.
 - **Field:** the new wheat comes up green as soon as the water passes and ripens to gold on the way to the example.
 - **Evening:** golden hour first, then blue. The low sun stands to the right and catches edges, the sides of the piers and the crests of the water.
 - **Water keeps its own time:** it drains, breaks off and comes back by itself, so a stop is reached first and the water follows.

@@ -52,7 +52,7 @@
       ]
     },
     "closing": {
-      "heading": "Finden wir Ihren Engpass.",
+      "heading": "Wo steckt Ihr Engpass?",
       "cta": "Engpass finden",
       "hint": "30 Minuten, kostenlos und unverbindlich."
     },
@@ -167,7 +167,7 @@
     "heading": "Wir, das sind Chris Kobler und spezialisierte KI-Agenten.",
     "direct": "Vom ersten Gespräch bis zur Übergabe haben Sie mit Chris persönlich zu tun.",
     "paragraphs": [
-      "Chris spricht mit Ihnen und trifft die Entscheidungen. Die KI-Agenten arbeiten im Hintergrund mit. In Ihrem Betrieb setzen wir KI nur dort ein, wo sie etwas bringt.",
+      "Chris spricht mit Ihnen und trifft die Entscheidungen. Die KI-Agenten arbeiten im Hintergrund mit. In Ihrem Betrieb setzen wir KI nur dort ein, wo sie etwas bringt.",
       "Chris ist seit 2015 in der Informatik, hat 2024 Falx gegründet und arbeitet daneben Teilzeit an einer Zürcher Hochschule."
     ]
   },
@@ -215,7 +215,7 @@
     ]
   },
   "footer": {
-    "company": "Falx GmbH",
+    "copyright": "© 2026 Falx GmbH",
     "label": "Rechtliches",
     "imprint": "Impressum",
     "privacy": "Datenschutz",

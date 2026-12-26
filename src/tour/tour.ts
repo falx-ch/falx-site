@@ -14,6 +14,7 @@ const railBox = document.querySelector<HTMLElement>('[data-rail]')!;
 const next = document.querySelector<HTMLButtonElement>('[data-next]')!;
 const sheet = document.querySelector<HTMLElement>('.sheet')!;
 const foot = document.querySelector<HTMLElement>('.foot')!;
+const action = document.querySelector<HTMLElement>('.head .button')!;
 const upright = matchMedia('(max-aspect-ratio: 1/1)');
 const LIVE = matchMedia(root.dataset.live!);
 
@@ -152,23 +153,27 @@ function compose() {
   path = route(tall);
 }
 
-/** Upright windows: at dusk the works stand on the free ground between the button and the footer. */
+/** At dusk the works stand on the free ground between the button and the footer, never under its links. */
 function dusking() {
-  if (!scene || !tall) return;
+  if (!scene) return;
   const H = world.clientHeight;
   const button = document.querySelector<HTMLElement>('.faq .cta')!;
   if (!button.offsetParent) return;
-  const base = COMPOSED[FAQ].tall;
+  const base = COMPOSED[FAQ][tall ? 'tall' : 'wide'];
   scene.place(base);
-  const [a, b] = [scene.project([-6.4, 0, 3.03])[1], scene.project([7.2, -2.4, 0])[1]];
+  const [a, b] = [scene.project([-6.4, 0, 3.03])[1], scene.project([7.2, -2.4, -0.72])[1]];
   const wide = scene.project([7.2, 0, 0])[0] - scene.project([-7.2, 0, 0])[0];
-  const top = (button.offsetParent as HTMLElement).offsetTop + button.offsetTop + button.offsetHeight + 12;
-  const bottom = H - 72;
-  const k = Math.min(0.94 / wide, Math.max(70, bottom - top) / ((b - a) * H));
+  const top = (button.offsetParent as HTMLElement).offsetTop + button.offsetTop + button.offsetHeight + (tall ? 8 : 28);
+  const list = (sheet.offsetParent as HTMLElement).offsetTop + sheet.offsetTop + sheet.offsetHeight;
+  const bottom = tall ? foot.offsetTop + 8 : Math.min(foot.offsetTop + 12, list - 10); // wide windows: its far corner stays behind the questions
+  const k = Math.min(tall ? 0.94 / wide : 9, Math.max(70, bottom - top) / ((b - a) * H));
   // Scaling happens around the middle of the window; the shift then puts the lower edge where it belongs.
   const low = 0.5 + (b - 0.5 + base.shift[1] / 2) * k;
   const gone = Math.min(1, Math.max(0, (100 - (bottom - top)) / 30)); // open answers need the ground: the works fade away
-  STOPS[FAQ].tall = { ...base, fov: widen(base.fov, k), shift: [0, (low - bottom / H) * 2], haze: gone ? [0, 0, gone, 2] : base.haze };
+  // Wide windows: the dry end stands at the edge, the rest runs on behind the questions.
+  const left = 0.5 + (scene.project([-7.2, -2.4, 0])[0] - 0.5 - base.shift[0] / 2) * k;
+  const x = tall ? 0 : (stops.find((s) => s.of.includes(FAQ))!.el.querySelector('h2')!.getBoundingClientRect().left / world.clientWidth - left) * 2;
+  STOPS[FAQ][tall ? 'tall' : 'wide'] = { ...base, fov: widen(base.fov, k), shift: [x, (low - bottom / H) * 2], haze: gone ? [0, 0, gone, 2] : base.haze };
   scene.place(pose);
 }
 
@@ -328,6 +333,7 @@ function fit() {
   scene.resize(w, h, DPR());
   marks();
   rooms();
+  root.style.setProperty('--cta', `${action.offsetWidth}px`);
   pose = look();
 }
 

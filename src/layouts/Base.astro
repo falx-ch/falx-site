@@ -84,11 +84,8 @@ const organizationJson = JSON.stringify(organization).replace(/</g, '\u003c');
 
     <footer class="foot">
       <div class="wrap foot__in">
-        <div class="foot__brand">
-          <img src="/logo-light.svg" alt="" width="333" height="129" />
-          <p>{t.footer.company}</p>
-        </div>
-        <nav aria-label={t.footer.pageLabel}>
+        <p>{t.footer.copyright}</p>
+        <nav class="foot__pages" aria-label={t.footer.pageLabel}>
           <ul class="foot__links">
             <li><a href="/#methode">{t.nav.method}</a></li>
             <li><a href="/#ueber-uns">{t.nav.about}</a></li>
@@ -170,17 +167,6 @@ const organizationJson = JSON.stringify(organization).replace(/</g, '\u003c');
     align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
-  }
-
-  .foot__brand {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-  }
-
-  .foot__brand img {
-    height: 2.25rem;
-    width: auto;
   }
 
   .foot__links {

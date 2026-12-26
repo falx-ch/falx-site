@@ -53,7 +53,7 @@ export class Glide {
     const dist = this.target - this.p;
     if (Math.abs(dist) < 1e-4) return this.set(this.target);
     this.from = this.p;
-    const v = keep ? this.v : 0;
+    const v = keep && this.v * dist > 0 ? this.v : 0; // speed counts only towards the new stop: on the last frame of a glide it may still point the other way
     let d = seconds ?? Math.max(0.6, this.time(this.p, this.target));
     if (v !== 0) d = Math.min(d, (2.1 * dist) / v); // never so slow that the camera would overshoot
     // Fifth-degree curve: leaves with today's speed, arrives with none, no jolt in between.
@@ -100,7 +100,8 @@ export class Glide {
     const x = Math.min(1, this.t / this.d);
     const c = this.c;
     if (x >= 1) return this.set(this.target);
-    this.p = c[0] + x * (c[1] + x * (c[2] + x * (c[3] + x * (c[4] + x * c[5]))));
+    // Rounding must not carry it past the first or last stop: there is no leg to measure the way back with.
+    this.p = Math.max(0, Math.min(this.last, c[0] + x * (c[1] + x * (c[2] + x * (c[3] + x * (c[4] + x * c[5]))))));
     this.v = (c[1] + x * (2 * c[2] + x * (3 * c[3] + x * (4 * c[4] + x * 5 * c[5])))) / this.d;
   }
 }

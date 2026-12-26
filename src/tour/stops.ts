@@ -65,7 +65,7 @@ export const STOPS: Stop[] = [
     leg: 3.4,
   },
   { // 3 extend: up and to the right, the water runs on to the dry field
-    wide: pose([9.6, -9.0, 4.7], [2.9, -0.4, 1.35], 32, [0.42, 0], [1, 0, 0, 0.4]),
+    wide: pose([9.6, -9.0, 4.7], [2.9, -0.4, 1.35], 32, [0.49, 0], [1, 0, 0, 0.45]),
     tall: pose([8.6, -9.8, 5.4], [2.7, -0.4, 1.35], 31, [0, 0.42], [0, 0, 1, 0.42]),
     room: 0.357,
     leg: 1.8,
@@ -93,7 +93,7 @@ export const STOPS: Stop[] = [
   },
   { // closing: the whole work from the front right
     wide: pose([9, -25, 8.5], [0, 0, 1.0], 28, [0, -0.36]),
-    tall: pose([17, -21, 9.5], [0, 0, 0.9], 31, [-0.03, -0.3]),
+    tall: pose([17, -21, 9.5], [0, 0, 0.9], 33.5, [-0.1, -0.3]), // room for the shadow on the right
     leg: 1.9,
   },
   { // questions: further away and higher, at dusk

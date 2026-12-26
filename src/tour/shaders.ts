@@ -189,10 +189,10 @@ vec3 sky(vec3 r) {
 /** Reflected sky, the sun on the crests and, in the evening, the warm band over the horizon. */
 vec3 shine(vec3 body, vec3 n, vec3 v, out vec3 glow) {
   float f = .025 + .55 * pow(1. - clamp(dot(n, v), 0., 1.), 5.);
-  vec3 r = reflect(-v, n), flat_ = reflect(-v, vec3(0., 0., 1.));
+  vec3 r = reflect(-v, n), flat_ = reflect(-v, vec3(0., 0., 1.)), rs = reflect(-v, normalize(n + vec3(0., 0., .35)));
   // The sun is drawn half way towards the mirrored view, so its glitter is found from every stop.
   vec3 s = normalize(normalize(SUN) + flat_ * .9);
-  float g = max(dot(r, s), 0.), spark = pow(g, 900.) * 5. + pow(g, 90.) * .20;
+  float g = max(dot(rs, s), 0.), spark = pow(g, 260.) * .36 + pow(g, 60.) * .13; // soft gleams on the backs of the ripples, no white dots
   glow = vec3(1.25, .50, .16) * (f * .30 * (1. - smoothstep(.1, .75, r.z)) + .012) + vec3(1.3, .72, .34) * spark * .30;
   return mix(body, sky(r), f) + vec3(1., .97, .90) * spark;
 }`;
@@ -222,21 +222,23 @@ void main() {
   vec3 w = layer(q, vec2(3.4, 9.), vec2(-uTime * .5, uTime * .23), .040, px)
     + layer(q, vec2(8.3, 17.), vec2(-uTime * 1.3, -uTime * .5), .0200, px)
     + layer(q, vec2(19., 31.), vec2(-uTime * 2.4, uTime * 1.1), .0095, px)
-    + layer(q, vec2(43., 59.), vec2(-uTime * 4.2, -uTime * 1.9), .0042, px);
+    + layer(q, vec2(43., 59.), vec2(-uTime * 4.2, -uTime * 1.9), .0030, px);
   vec3 n = normalize(vec3(-w.yz, 1.)), v = normalize(cameraPosition - vPos);
   // Depth: deep blue in the middle, clear and light over the stone at the sides.
   float shore = smoothstep(.17, .385, side + w.x * .9 + (slow.x - .5) * .05);
   vec3 body = mix(vec3(.003, .082, .235), vec3(.070, .345, .420), shore);
   body *= 1. + clamp(dot(w.yz, vec2(.45, .95)), -.55, .9); // slopes towards the sun let more light through
   float net = caustic(q * vec2(5.6, 9.5) + w.yz * .25 + slow.x * 3., uTime * .75) * (1. - smoothstep(.016, .060, px));
-  body += vec3(.30, .46, .44) * min(net, 1.3) * mix(.30, .62, shore);
+  body += vec3(.30, .46, .44) * min(net, 1.5) * mix(.58, .86, shore);
   vec3 glow, c = shine(body, n, v, glow);
   // Contact: a dark wet joint along the wall with a fine light rim on the water beside it.
   float joint = smoothstep(.366, .384, side + w.x * .25), brim = (1. - smoothstep(0., .012 + px, abs(side - .357 + w.x * .25)));
   c = mix(c, vec3(.020, .060, .075), joint * .75) + vec3(.62, .74, .76) * brim * .28;
   float froth = (1. - smoothstep(.0, .55, -ahead)) * smoothstep(.34, .62, fbm(q * vec2(7., 15.)) + .25 * (1. - smoothstep(0., .22, -ahead))) * step(uFront, 6.3);
   float lip = uGap * smoothstep(-1.62, -1.22, vPos.x) * step(vPos.x, -1.) * smoothstep(.50, .72, fbm(vec2(vPos.x * 5. - uTravel * 5., vPos.y * 26.)));
-  c = mix(c, vec3(.90, .95, .97), clamp(max(froth * .85, lip * .75), 0., 1.));
+  // Towards the edge the stream gets thin and light, so it goes over into the fall without a step.
+  c = mix(c, vec3(.11, .30, .46), uGap * step(vPos.x, -1.) * smoothstep(-2.05, -1.23, vPos.x) * .62);
+  c = mix(c, vec3(.90, .95, .97), clamp(max(froth * .85, lip * .55), 0., 1.));
   float alpha = smoothstep(.02, .16, uLevel) * mix(.80, mix(.97, .74, shore), uLevel);
   vec3 o = finish(c, glow); gl_FragColor = vec4(o * alpha, alpha) * clear();
 }`;
@@ -265,7 +267,9 @@ void main() {
   float white = clamp(smoothstep(.46, .74, body) * mix(.35, 1., s) + smoothstep(.0, .05, s) * .12 + s * .28, 0., 1.);
   vec3 c = mix(vec3(.018, .200, .350), vec3(.93, .97, .99), white);
   c = mix(c, vec3(.55, .78, .90), .16 * (1. - white));
-  a *= mix(.86, .74, s) * (1. - .35 * uBack);
+  float bend = 1. - smoothstep(.0, .20, s); // the bend still has the colour of the channel, the strands open below it
+  c = mix(c, vec3(.11, .30, .46) + .22 * smoothstep(.45, .8, body), bend * .85); a = mix(a, 1., bend * .9);
+  a *= mix(.90, .72, s) * (1. - .35 * uBack);
   gl_FragColor = vec4(finish(c) * a, a) * clear();
 }`;
 
@@ -273,10 +277,21 @@ export const poolFrag = /* glsl */ `
 uniform float uSplash; varying vec2 vUv; varying vec3 vPos; ${finish} ${noise} ${waterLight}
 void main() {
   float px = sqrt(length(dFdx(vPos.xy)) * length(dFdy(vPos.xy)));
+  float pc = length(vec2(dFdx(vPos.z), dFdy(vPos.z)));
   if (vUv.y < .5) { // the polished cut at the front
-    float t = clamp((vPos.z + .50) / .42, 0., 1.);
-    vec3 g = mix(vec3(.006, .085, .160), vec3(.045, .27, .36), t); g = mix(g, vec3(.42, .68, .75), smoothstep(-.097, -.087, vPos.z));
-    gl_FragColor = vec4(finish(g * 1.15), 1.) * clear(); return;
+    float x = vPos.x, down = -.075 - vPos.z, t = clamp(down / .425, 0., 1.);
+    float bed = max(-.5, max(-.075 - (x + 1.27) * 1.22, -.075 - (.87 - x) * 1.0)), up = vPos.z - bed; // height above the river bed
+    vec3 g = mix(vec3(.016, .112, .245), vec3(.006, .052, .135), smoothstep(0., .55, t)); g = mix(g, vec3(.003, .022, .060), smoothstep(.40, 1., t));
+    // Light falls in from above in slanting shafts and dies away.
+    g += vec3(.022, .060, .078) * smoothstep(.36, .78, fbm(vec2((x + down * .45) * 4.5 + uTime * .05, down * 1.3 - uTime * .08))) * exp(-down * 7.);
+    // The stones of the bed show through the last hand's breadth of water.
+    float grain = fbm(vPos.xz * vec2(17., 24.)); vec3 silt = mix(vec3(.045, .060, .062), vec3(.150, .150, .120), smoothstep(.30, .70, grain));
+    g = mix(g, silt * mix(1.15, .45, t), exp(-max(up, 0.) * 15.) * .72);
+    // The skin of the water: a soft, uneven gleam that clings to the edge, and shade right below it.
+    float skin = down - .004 * sin(x * 21. + uTime * .9) * sin(x * 7.3 - uTime * .5);
+    g = mix(g, vec3(.060, .185, .310), (1. - smoothstep(.0, .030 + pc, skin)) * mix(.35, .75, vnoise(vec2(x * 6. - uTime * .3, 2.))));
+    float body = mix(.86, .97, smoothstep(0., .4, t));
+    gl_FragColor = vec4(finish(g * 1.1) * body, body) * clear(); return;
   }
   vec2 d = vPos.xy - vec2(.011, 0.); float l = length(d * vec2(1., .8)), dep = vUv.x;
   float ring = sin(l * 34. - uTime * 8.5) * exp(-l * 2.1) * uSplash;
@@ -286,24 +301,33 @@ void main() {
   vec3 n = normalize(vec3(-w.yz + dir * ring * .16, 1.)), v = normalize(cameraPosition - vPos);
   float deep = smoothstep(.03, .72, dep + w.x * 1.5);
   vec3 body = mix(vec3(.085, .345, .400), vec3(.004, .080, .215), deep) * (1. + clamp(dot(w.yz, vec2(.45, .95)), -.5, .8));
-  body += vec3(.30, .46, .44) * min(caustic(q * 4.6 + w.yz * .3, uTime * .55), 1.3) * (1. - smoothstep(.016, .060, px)) * mix(.55, .12, deep) * (1. - .8 * uSplash * (1. - smoothstep(.6, 1.6, l)));
+  body += vec3(.30, .46, .44) * min(caustic(q * 4.6 + w.yz * .3, uTime * .55), 1.3) * (1. - smoothstep(.016, .060, px)) * mix(.76, .30, deep) * (1. - .8 * uSplash * (1. - smoothstep(.6, 1.6, l)));
   vec3 glow, c = shine(body, n, v, glow);
-  float churn = fbm(vPos.xy * 8. - dir * uTime * 1.3), core = (1. - smoothstep(.10, .62, l + (churn - .5) * .62)), net = smoothstep(.60, .74, fbm(vPos.xy * 6. - dir * uTime * .55)) * (1. - smoothstep(.35, 1.25, l));
-  c = mix(c, vec3(.93, .97, .99), clamp(core + net * .7, 0., 1.) * uSplash * .94);
+  // Foam drifts outwards in two pictures that take turns, so it never draws out into rays.
+  vec2 out_ = d / (l + .22); float ta = fract(uTime * .55), tb = fract(ta + .5), swap = abs(2. * ta - 1.);
+  vec2 qa = vPos.xy - out_ * ta * .55 + floor(uTime * .55) * 3.7, qb = vPos.xy - out_ * tb * .55 + floor(uTime * .55 + .5) * 5.3;
+  float churn = mix(fbm(qa * 11.), fbm(qb * 11.), swap), lace = mix(fbm(qa * 27. + 4.), fbm(qb * 27. + 4.), swap);
+  float core = (1. - smoothstep(.02, .60, l + (churn - .5) * .75)) * mix(.55, 1., smoothstep(.30, .62, lace));
+  float net = smoothstep(.50, .66, churn * .45 + lace * .55) * (1. - smoothstep(.20, 1.10, l + (churn - .5) * .5));
+  c = mix(c, vec3(.86, .93, .96), clamp(core * .88 + net * .50, 0., 1.) * uSplash);
   float alpha = mix(.45, .95, smoothstep(0., .32, dep)); alpha = max(alpha, core * uSplash) * smoothstep(0., .035, dep);
   gl_FragColor = vec4(finish(c, glow) * alpha, alpha) * clear();
 }`;
 
 export const sprayVert = /* glsl */ `
-attribute vec4 aSeed; uniform float uTime, uSplash, uSize; varying float vA;
+attribute vec4 aSeed; uniform float uTime, uSplash, uSize; varying float vA, vMist;
 void main() {
   float life = .55 + .45 * aSeed.w, t = fract(uTime / life + aSeed.x), an = aSeed.y * 6.2832;
   vec3 p = vec3(.011, (aSeed.z - .5) * .62, -.06), v = vec3(cos(an) * .55 + .12, sin(an) * .42, 1.05 + aSeed.w * 1.1);
   float T = t * life; p += v * T; p.z -= 3.1 * T * T;
   vA = uSplash * (1. - t) * smoothstep(0., .08, t) * step(-.09, p.z);
   vec4 mv = viewMatrix * modelMatrix * vec4(p, 1.); gl_Position = projectionMatrix * mv;
-  gl_PointSize = uSize * (.010 + .016 * aSeed.w * aSeed.x) / -mv.z;
+  gl_PointSize = uSize * (.008 + .012 * aSeed.w * aSeed.x) / -mv.z; vMist = 0.;
+  if (aSeed.x > .55) { // the larger half is mist: big, faint and slow
+    float s = fract(uTime * .32 * life + aSeed.y * 7.); p = vec3(.011 + (aSeed.w - .5) * .7 * (.4 + s), (aSeed.z - .5) * (.7 + .7 * s), -.05 + s * (.28 + .3 * aSeed.w)); vMist = 1.;
+    mv = viewMatrix * modelMatrix * vec4(p, 1.); gl_Position = projectionMatrix * mv; vA = uSplash * sin(3.1416 * s) * .105; gl_PointSize = uSize * (.13 + .15 * s) / -mv.z;
+  }
 }`;
 export const sprayFrag = /* glsl */ `
-varying float vA; ${finish}
-void main() { float d = length(gl_PointCoord - .5); float a = (1. - smoothstep(.12, .5, d)) * vA * .8; gl_FragColor = vec4(finish(vec3(.95, .98, 1.)) * a, a) * clear(); }`;
+varying float vA, vMist; ${finish}
+void main() { float d = length(gl_PointCoord - .5); float a = (1. - smoothstep(mix(.12, .0, vMist), .5, d)) * vA * mix(.7, 1., vMist); gl_FragColor = vec4(finish(vec3(.95, .98, 1.)) * a, a) * clear(); }`;
