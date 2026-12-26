@@ -1,0 +1,471 @@
+---
+// The opening sequence: a pinned stage that shows one picture of the model per
+// scroll position, with the copy tied to the pictures.
+//
+// The markup below is the still version (heading, text, picture, next heading).
+// Visitors with reduced motion or without JavaScript get exactly that. The
+// class "live" turns the same markup into the pinned stage.
+//
+// data-in / data-out: the pictures between which a text fades in and out.
+import { CAL_LINK } from '../config';
+import { getStrings } from '../i18n';
+import Still from './SequenceStill.astro';
+
+const t = getStrings(Astro.currentLocale);
+const s = t.sequence;
+const steps = [
+  { ...s.method.steps[0], in: '82,85', out: '92,94' },
+  { ...s.method.steps[1], in: '94.5,96.5', out: '103,105' },
+  { ...s.method.steps[2], in: '105.5,107.5', out: '112,114.5' },
+];
+---
+
+<section class="seq" id="sequenz" aria-label={s.label}>
+  <script is:inline>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.currentScript.parentElement.classList.add('live');
+  </script>
+  <span class="mark" data-mark></span>
+  <div class="stage">
+    <canvas role="img" aria-label={s.sceneAlt}></canvas>
+
+    <div class="copy hero" data-in="-2,-1" data-out="9,14">
+      <h1>{s.hero.heading.map((line) => <span>{line} </span>)}</h1>
+      <p class="hero__text">{s.hero.text}</p>
+      <div class="cta">
+        <a class="button" href={CAL_LINK}>{s.hero.cta}</a>
+        <p class="hint">{s.hero.hint}</p>
+      </div>
+    </div>
+    <Still frame={0} alt={s.stills.hero} eager />
+
+    <div class="copy problem" data-in="33,37" data-out="60,64" data-swap="49">
+      <div>
+        <h2>{s.problem.heading}</h2>
+        <ul>
+          {s.problem.items.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+    <Still frame={50} alt={s.stills.problem} />
+
+    <div class="steps" id="methode" data-steps>
+      <h2 class="steps__title">{s.method.heading}</h2>
+      {
+        steps.map((step, i) => (
+          <div class="copy step" data-in={step.in} data-out={step.out}>
+            <span class="no">{i + 1}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </div>
+        ))
+      }
+    </div>
+    <Still frame={110} alt={s.stills.method} />
+
+    <div class="copy closing" data-in="135,139" data-out="998,999">
+      <h2>{s.closing.heading}</h2>
+      <div class="cta">
+        <a class="button" href={CAL_LINK}>{s.closing.cta}</a>
+        <p class="hint">{s.closing.hint}</p>
+      </div>
+    </div>
+    <Still frame={143} alt={s.stills.closing} />
+  </div>
+</section>
+
+<script>
+  import { initSequence } from '../scripts/sequence';
+  initSequence();
+</script>
+
+<style>
+  /* Still version: everything stands one below the other. */
+  canvas {
+    display: none;
+  }
+
+  .stage {
+    width: var(--page);
+    margin-inline: auto;
+  }
+
+  h1 span {
+    display: block;
+  }
+
+  .copy {
+    padding-top: var(--space-5);
+    text-align: center;
+  }
+
+  .copy .cta {
+    justify-content: center;
+    margin-top: var(--space-3);
+  }
+
+  .hero__text {
+    margin: var(--space-2) auto 0;
+    max-width: 58ch;
+    text-wrap: balance;
+  }
+
+  .problem ul {
+    width: min(100%, 38rem);
+    margin: var(--space-3) auto 0;
+  }
+
+  .problem li {
+    padding-block: 0.75rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .problem li:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-4);
+    padding-top: var(--space-5);
+    text-align: center;
+  }
+
+  .steps__title {
+    grid-column: 1 / -1;
+  }
+
+  .steps .step {
+    padding-top: 0;
+  }
+
+  .no {
+    display: block;
+    font-family: var(--font-display);
+    font-variant-numeric: lining-nums;
+    color: var(--navy);
+  }
+
+  .step p {
+    margin-top: 0.5rem;
+  }
+
+  @media (max-width: 44rem) {
+    .steps {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-3);
+    }
+  }
+
+  /* Pinned version. --stage is the visible height below the sticky header.
+     The last stage height of the track is the exit: the picture stays where it
+     is while the page below slides up over it (see .after in index.astro). */
+  .live {
+    --travel: 1000vh;
+    position: relative;
+    height: calc(var(--travel) + 2 * var(--stage));
+  }
+
+  .live .mark {
+    position: absolute;
+    top: calc(var(--travel) * 0.555);
+    scroll-margin-top: var(--stick);
+  }
+
+  .live .stage {
+    position: sticky;
+    top: var(--stick);
+    width: auto;
+    height: var(--stage);
+    overflow: hidden;
+    /* On phones the browser bar slides away and uncovers a strip below the
+       stage. The picture may run into it. */
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  .live :global(.still) {
+    display: none;
+  }
+
+  .live canvas {
+    position: absolute;
+    display: block;
+    max-width: none;
+  }
+
+  .live canvas:global(.fade) {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  }
+
+  .live .copy {
+    position: absolute;
+    padding: 0;
+    opacity: 0;
+    pointer-events: none;
+    will-change: opacity, transform;
+  }
+
+  .live .copy:global(.on) {
+    pointer-events: auto;
+  }
+
+  .live h1 {
+    font-size: clamp(1.875rem, min(3.9vw, 7vh), 4.25rem);
+  }
+
+  .live h2 {
+    font-size: clamp(1.625rem, min(3vw, 5.4vh), 3.125rem);
+  }
+
+  .live .hero {
+    inset-inline: 0;
+    top: calc(var(--stage) * 0.06);
+    padding-inline: 1.25rem;
+  }
+
+  .live .hero__text {
+    margin-top: clamp(0.5rem, 1.4vh, 1rem);
+    max-width: none;
+  }
+
+  .live .copy .cta {
+    margin-top: clamp(0.75rem, 2vh, 1.5rem);
+    gap: 0.5rem var(--space-3);
+  }
+
+  .live .problem {
+    left: max(6.5vw, 1.5rem);
+    top: 50%;
+    width: min(40vw, 36rem);
+    text-align: left;
+  }
+
+  .live .problem > div {
+    transform: translateY(-50%);
+  }
+
+  .live .problem ul {
+    width: auto;
+    margin-inline: 0;
+  }
+
+  .live .steps {
+    display: contents;
+  }
+
+  .live .steps__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .live .step {
+    left: 50%;
+    top: calc(var(--pt) + var(--ph) * 0.385);
+    width: calc(var(--pw) * 0.28);
+    margin-left: calc(var(--pw) * -0.14);
+    font-size: clamp(0.9375rem, calc(var(--pw) * 0.0148), 1.5rem);
+    line-height: 1.4;
+  }
+
+  .live .step h3 {
+    font-size: clamp(1.25rem, calc(var(--pw) * 0.0275), 2.875rem);
+    line-height: 1.1;
+  }
+
+  .live .no {
+    font-size: clamp(1.125rem, calc(var(--pw) * 0.02), 2rem);
+    line-height: 1.1;
+  }
+
+  .live .closing {
+    inset-inline: 0;
+    bottom: calc(var(--stage) * 0.05);
+    padding-inline: 1.25rem;
+  }
+
+  /* Upright windows use the upright pictures. sequence.ts asks the same question. */
+  @media (max-aspect-ratio: 4/5) {
+    .live {
+      --travel: 900vh;
+    }
+
+    .live h1 {
+      font-size: clamp(1.75rem, 8.4vw, 3.75rem);
+    }
+
+    .live h2 {
+      font-size: clamp(1.5625rem, 6.9vw, 3rem);
+    }
+
+    .live .hero__text {
+      max-width: 34ch;
+      margin-top: 0.625rem;
+      line-height: 1.4;
+    }
+
+    .live .copy .cta {
+      flex-direction: column;
+      margin-top: 0.875rem;
+    }
+
+    .live .problem {
+      inset-inline: 0;
+      top: calc(var(--stage) * 0.035);
+      width: auto;
+      padding-inline: 1.5rem;
+      text-align: center;
+    }
+
+    .live .problem > div {
+      transform: none;
+    }
+
+    .live .problem ul {
+      margin-top: 0.5rem;
+    }
+
+    .live .problem li {
+      padding-block: 0.25rem;
+      border: 0;
+      line-height: 1.35;
+      text-wrap: balance;
+    }
+
+    .live .step {
+      top: calc(var(--pt) + var(--ph) * 0.432);
+      width: calc(var(--pw) * 0.53);
+      margin-left: calc(var(--pw) * -0.265);
+      font-size: clamp(1rem, calc(var(--pw) * 0.041), 1.625rem);
+    }
+
+    .live .step p {
+      hyphens: manual;
+    }
+
+    .live .step h3 {
+      font-size: clamp(1.375rem, calc(var(--pw) * 0.066), 2.875rem);
+    }
+
+    .live .no {
+      font-size: 1.375rem;
+    }
+  }
+
+  /* Room for two examples only: the second pair takes the place of the first
+     halfway through the beat (class "second" from sequence.ts). */
+  @media (max-aspect-ratio: 4/5), (max-height: 480px) {
+    .live .problem ul {
+      display: grid;
+      align-items: start;
+    }
+
+    .live .problem li {
+      grid-column: 1;
+      grid-row: 1;
+      transition: opacity 0.25s var(--ease-out);
+    }
+
+    .live .problem li:nth-child(even) {
+      grid-row: 2;
+    }
+
+    .live .problem li:nth-child(n + 3),
+    .live .problem:global(.second) li:nth-child(-n + 2) {
+      opacity: 0;
+    }
+
+    .live .problem:global(.second) li:nth-child(n + 3) {
+      opacity: 1;
+    }
+  }
+
+  /* Very small phones: only the headline and the button fit above the model. */
+  @media (max-aspect-ratio: 4/5) and (max-height: 600px) {
+    .live .hero__text {
+      display: none;
+    }
+
+    .live .problem {
+      top: 0.625rem;
+    }
+
+    .live .problem li {
+      padding-block: 0.125rem;
+      font-size: 0.9375rem;
+      line-height: 1.25;
+    }
+
+    .live .step h3 {
+      font-size: 1.1875rem;
+    }
+
+    .live .closing {
+      bottom: 0.5rem;
+    }
+
+    .live .closing h2 {
+      font-size: 1.375rem;
+    }
+
+    .live .closing .cta {
+      gap: 0.375rem;
+      margin-top: 0.5rem;
+    }
+
+    .live .closing .button {
+      min-height: 2.75rem;
+    }
+  }
+
+  /* A phone on its side: the header scrolls away (see Base.astro). */
+  @media (max-height: 480px) and (min-aspect-ratio: 4/5) {
+    .live h1 {
+      font-size: 1.625rem;
+    }
+
+    .live h2 {
+      font-size: 1.4375rem;
+    }
+
+    .live .hero {
+      top: 0.75rem;
+    }
+
+    .live .hero__text {
+      display: none;
+    }
+
+    .live .problem li {
+      padding-block: 0.4rem;
+      font-size: 0.9375rem;
+      line-height: 1.35;
+    }
+
+    .live .copy .cta {
+      margin-top: 0.5rem;
+    }
+
+    .live .button {
+      min-height: 2.75rem;
+      padding: 0.375rem 1.25rem;
+      font-size: 1rem;
+    }
+
+    .live .hint {
+      font-size: 0.9375rem;
+    }
+
+    .live .closing {
+      bottom: 0.5rem;
+    }
+
+    .live .closing h2 {
+      font-size: 1.25rem;
+    }
+  }
+</style>

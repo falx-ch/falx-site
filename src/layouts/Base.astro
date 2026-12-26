@@ -59,18 +59,21 @@ const organizationJson = JSON.stringify(organization).replace(/</g, '\u003c');
   </head>
   <body>
     <a class="skip" href="#inhalt">{t.meta.skipLink}</a>
+    <slot name="skip" />
 
-    <header class="head wrap">
-      <a class="logo" href="/" aria-label={t.meta.homeLabel}>
-        <img src="/logo-dark.svg" alt="" width="333" height="129" />
-      </a>
-      <nav class="nav" aria-label={t.nav.label}>
-        <div class="links">
-          <a class="link" href="/#methode">{t.nav.method}</a>
-          <a class="link" href="/#ueber-mich">{t.nav.about}</a>
-        </div>
-        <a class="button button--small" href={CAL_LINK}>{t.nav.cta}</a>
-      </nav>
+    <header class="head">
+      <div class="wrap head__in">
+        <a class="logo" href="/" aria-label={t.meta.homeLabel}>
+          <img src="/logo-dark.svg" alt="" width="333" height="129" />
+        </a>
+        <nav class="nav" aria-label={t.nav.label}>
+          <div class="links">
+            <a class="link" href="/#methode">{t.nav.method}</a>
+            <a class="link" href="/#ueber-uns">{t.nav.about}</a>
+          </div>
+          <a class="button button--small" href={CAL_LINK} aria-label={t.nav.ctaLabel}>{t.nav.cta}</a>
+        </nav>
+      </div>
     </header>
 
     <main id="inhalt">
@@ -83,6 +86,12 @@ const organizationJson = JSON.stringify(organization).replace(/</g, '\u003c');
           <img src="/logo-light.svg" alt="" width="333" height="129" />
           <p>{t.footer.company}</p>
         </div>
+        <nav aria-label={t.footer.pageLabel}>
+          <ul class="foot__links">
+            <li><a href="/#methode">{t.nav.method}</a></li>
+            <li><a href="/#ueber-uns">{t.nav.about}</a></li>
+          </ul>
+        </nav>
         <nav aria-label={t.footer.label}>
           <ul class="foot__links">
             <li><a href="/impressum/">{t.footer.imprint}</a></li>
@@ -97,15 +106,23 @@ const organizationJson = JSON.stringify(organization).replace(/</g, '\u003c');
 
 <style>
   .head {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .head__in {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
-    padding-block: var(--space-3);
+    height: calc(var(--head) - 1px);
   }
 
   .logo img {
-    height: 2.75rem;
+    height: 2.5rem;
     width: auto;
   }
 
@@ -180,30 +197,20 @@ const organizationJson = JSON.stringify(organization).replace(/</g, '\u003c');
   }
 
   @media (max-width: 44rem) {
-    .head {
-      align-items: flex-start;
-    }
-
-    .nav {
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      row-gap: 0.25rem;
-    }
-
+    /* The two page links stand in the footer. */
     .links {
-      order: 2;
-      flex-basis: 100%;
-      justify-content: flex-end;
-      gap: var(--space-3);
-    }
-
-    .link {
-      font-size: var(--step--1);
-      padding-block: 0.7rem;
+      display: none;
     }
 
     .logo img {
       height: 2.25rem;
+    }
+  }
+
+  /* A phone on its side is too low for a header that stays. */
+  @media (max-height: 480px) and (min-aspect-ratio: 4/5) {
+    .head {
+      position: relative;
     }
   }
 </style>

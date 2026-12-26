@@ -28,8 +28,7 @@ not part of the build.
 
 ## Before going live
 
-- **Booking link:** replace the placeholder in `src/config.ts`
-  (`CAL_LINK`) with the real calendar URL.
+- **Booking link:** `CAL_LINK` in `src/config.ts`.
 - **Legal text:** Impressum, Datenschutz and AGB show a marked
   placeholder. Put the text into `src/pages/impressum.astro`,
   `datenschutz.astro` and `agb.astro`, between the `<LegalPage>` tags.
@@ -46,7 +45,10 @@ not part of the build.
 | `src/i18n/de.json` | All visible text of the site, in German. |
 | `src/pages/` | The pages: `index.astro` and the legal pages. |
 | `src/layouts/Base.astro` | Page frame: head, header, footer. |
-| `src/components/Aqueduct.astro` | The painted aqueduct, drawn in code, in three states. |
+| `src/components/ScrollSequence.astro` | The pinned opening with the aqueduct model, and its still version. |
+| `src/scripts/` | The scroll logic (`sequence.ts`) and the picture list (`frames.ts`). |
+| `public/scroll/c1/` | The rendered pictures, 144 per set, AVIF and WebP. |
+| `src/components/Aqueduct.astro` | The earlier painted aqueduct. No longer on a page. |
 | `src/styles/global.css` | Design tokens and base styles. |
 | `public/` | Logo files, favicon and the share image. |
 | `PRODUCT.md`, `BRIEF.md` | Product and design context. |

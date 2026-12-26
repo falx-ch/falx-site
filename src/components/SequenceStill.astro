@@ -1,0 +1,41 @@
+---
+// One picture of the sequence for the still version. The browser picks the
+// upright or the wide picture, and AVIF or WebP, without any script.
+import { PORTRAIT, SIZES, frameUrl } from '../scripts/frames';
+
+interface Props {
+  frame: number;
+  alt: string;
+  eager?: boolean;
+}
+
+const { frame, alt, eager = false } = Astro.props;
+const [pw, ph] = SIZES.phone;
+const [dw, dh] = SIZES.desktop;
+---
+
+<picture class="still">
+  <source media={PORTRAIT} type="image/avif" srcset={frameUrl('avif', 'phone', frame)} width={pw} height={ph} />
+  <source media={PORTRAIT} type="image/webp" srcset={frameUrl('webp', 'phone', frame)} width={pw} height={ph} />
+  <source type="image/avif" srcset={frameUrl('avif', 'desktop', frame)} />
+  <img
+    src={frameUrl('webp', 'desktop', frame)}
+    alt={alt}
+    width={dw}
+    height={dh}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+  />
+</picture>
+
+<style>
+  .still {
+    display: block;
+    margin-top: var(--space-4);
+  }
+
+  .still img {
+    width: 100%;
+    height: auto;
+  }
+</style>
