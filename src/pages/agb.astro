@@ -1,0 +1,31 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+---
+
+{/*
+  Legal text taken verbatim from the current live site, https://falx.ch/legal/terms-of-service
+  (fetched 2026-12-18). The live text is in English; it is kept unchanged except
+  for "Mandala" in section 2, corrected to "Falx GmbH".
+  Only markup changed: the live page title and breadcrumb are dropped
+  because the page already has its German h1, and empty spacer lines
+  are removed.
+*/}
+<LegalPage page="terms">
+  <div class="legal-text" lang="en">
+    <p class="legal-meta">Terms of Service<br />Last updated<br />November 26, 2025</p>
+    <h2>1. Use of Services</h2>
+    <p>You must be at least 18 years old to use our Services. You agree to use our Services only for lawful purposes and in accordance with these Terms.</p>
+    <h2>2. Intellectual Property</h2>
+    <p>All content on our Site, including logos, text, graphics, and software, is owned by Falx GmbH or our licensors and is protected by copyright and trademark laws. You may not reproduce, distribute, or modify any content without our permission.</p>
+    <h2>3. User Content</h2>
+    <p>If you submit any content (e.g., comments, reviews), you grant us a non-exclusive, royalty-free license to use, display, and distribute that content. You are responsible for ensuring that your content does not violate any laws or third-party rights.</p>
+    <h2>4. Limitation of Liability</h2>
+    <p>Falx GmbH is not liable for any direct, indirect, incidental, or consequential damages arising from your use of our Services. We do not guarantee uninterrupted or error-free operation of the Site.</p>
+    <h2>5. Termination</h2>
+    <p>We reserve the right to suspend or terminate your access to our Services at our discretion, without prior notice, if you violate these Terms.</p>
+    <h2>6. Changes to Terms</h2>
+    <p>We may update these Terms at any time. Your continued use of the Services after changes are posted constitutes your acceptance of the new Terms.</p>
+    <h2>7. Contact Us</h2>
+    <p>If you have questions about these Terms, please contact us at <a href="mailto:legal@falx.ch"><strong>legal@falx.ch</strong></a>.</p>
+  </div>
+</LegalPage>

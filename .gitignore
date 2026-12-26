@@ -1,0 +1,7 @@
+# Mood reference only. Never commit, publish or deploy.
+brand/reference/
+
+# Dependencies and build output
+node_modules/
+dist/
+.astro/

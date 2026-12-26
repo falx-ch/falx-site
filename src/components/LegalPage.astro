@@ -1,0 +1,79 @@
+---
+// Shared shell for Impressum, Datenschutz and AGB.
+// The legal text is passed in through the slot by each page.
+// If a page passes nothing, a marked placeholder is shown.
+import Base from '../layouts/Base.astro';
+import { getStrings } from '../i18n';
+
+interface Props {
+  page: 'imprint' | 'privacy' | 'terms';
+}
+
+const { page } = Astro.props;
+const t = getStrings(Astro.currentLocale);
+const entry = t.legal[page];
+---
+
+<Base title={`${entry.title} | ${t.meta.siteName}`} description={entry.description}>
+  <article class="wrap legal">
+    <h1>{entry.title}</h1>
+    <div class="prose">
+      <slot>
+        <p class="placeholder">{t.legal.placeholder}</p>
+      </slot>
+    </div>
+    <p><a href="/">{t.legal.back}</a></p>
+  </article>
+</Base>
+
+<style>
+  .legal {
+    padding-block: var(--space-5) var(--space-6);
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .legal h1 {
+    font-size: var(--step-2);
+  }
+
+  .placeholder {
+    padding: var(--space-3);
+    border: 2px dashed var(--navy);
+    background: var(--wash);
+    font-weight: 600;
+  }
+
+  /* Legal text passed through the slot. Uses the site tokens only. */
+  .legal :global(.legal-text) {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .legal :global(.legal-text h2) {
+    font-size: var(--step-1);
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--rule);
+  }
+
+  .legal :global(.legal-text h3) {
+    margin-top: var(--space-2);
+  }
+
+  .legal :global(.legal-meta) {
+    color: var(--text-soft);
+    font-size: var(--step--1);
+  }
+
+  .legal :global(.legal-text ul) {
+    padding-left: 1.25rem;
+    list-style: disc;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .legal :global(.legal-text a) {
+    overflow-wrap: anywhere;
+  }
+</style>
