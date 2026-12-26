@@ -1,5 +1,5 @@
 // The pinned opening sequence: scroll position -> picture -> copy.
-import { FRAMES, PORTRAIT, SIZES, frameUrl, type Format, type PictureSet } from './frames';
+import { FRAMES, LIVE, PORTRAIT, SIZES, frameUrl, type Format, type PictureSet } from './frames';
 
 type Table = [number, number][];
 
@@ -45,7 +45,7 @@ export function initSequence() {
     swap: Number(el.dataset.swap ?? Infinity),
   }));
 
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const live = matchMedia(LIVE);
   const portrait = matchMedia(PORTRAIT);
   const pick = (): PictureSet => (portrait.matches ? 'phone' : 'desktop');
 
@@ -167,7 +167,7 @@ export function initSequence() {
   }
 
   function kick() {
-    if (calm.matches) return;
+    if (!live.matches) return;
     want = target();
     if (!raf) raf = requestAnimationFrame(tick);
   }
@@ -183,9 +183,9 @@ export function initSequence() {
 
   // The menu link "So gehen wir vor" leads to the steps: a scroll position in
   // the pinned version, a place in the text in the still version.
-  function setMethodTarget(live: boolean) {
-    (live ? stepsBlock : mark).removeAttribute('id');
-    (live ? mark : stepsBlock).id = 'methode';
+  function setMethodTarget() {
+    (live.matches ? stepsBlock : mark).removeAttribute('id');
+    (live.matches ? mark : stepsBlock).id = 'methode';
     if (location.hash === '#methode') document.getElementById('methode')!.scrollIntoView({ behavior: 'instant' });
   }
 
@@ -205,16 +205,18 @@ export function initSequence() {
   function showStills() {
     for (const { el, link } of copies) {
       el.removeAttribute('style');
+      el.classList.remove('on', 'second');
       link?.removeAttribute('tabindex');
     }
   }
 
-  // Runs again when the window turns or the visitor changes the motion setting.
+  // Runs again when the window turns, gets too small or large enough, or the
+  // visitor changes the motion setting.
   async function start() {
     const mine = ++run;
     reset();
-    track.classList.toggle('live', !calm.matches);
-    if (calm.matches) return showStills();
+    track.classList.toggle('live', live.matches);
+    if (!live.matches) return showStills();
 
     set = pick();
     [canvas.width, canvas.height] = SIZES[set];
@@ -244,23 +246,24 @@ export function initSequence() {
 
   addEventListener('scroll', kick, { passive: true });
   addEventListener('resize', () => {
-    if (calm.matches) return;
+    if (!live.matches) return;
     if (pick() !== set) return void start();
     place();
     kick();
   });
-  calm.addEventListener('change', () => {
-    setMethodTarget(!calm.matches);
+  live.addEventListener('change', () => {
     start();
+    setMethodTarget();
   });
 
   // Tabbing back up to the last button: the page below may already cover it.
   stage.addEventListener('focusin', (event) => {
-    if (calm.matches || !(event.target as HTMLElement).matches(':focus-visible')) return;
+    if (!live.matches || !(event.target as HTMLElement).matches(':focus-visible')) return;
     const over = travelled() - travel();
     if (over > 0) scrollBy({ top: -over, behavior: 'instant' });
   });
 
-  setMethodTarget(!calm.matches);
   start();
+  setMethodTarget();
+  track.dataset.ready = '';
 }

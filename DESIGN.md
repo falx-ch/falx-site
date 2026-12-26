@@ -167,7 +167,7 @@ Used only by the older painting drawn in code (`Aqueduct.astro`, kept in the rep
 **Character:** An old-style book serif at medium weight over a plain humanist sans. Upright and calm, classical without ornament. Both are SIL OFL 1.1, self-hosted through `@fontsource-variable`, with the Latin woff2 files preloaded.
 
 ### Hierarchy
-- **Display** (500, `display` clamp 36 to 64px, 1.1): the closing h2. Inside the pinned stage h1 and h2 are sized from the window's width and height, because they are composed with the picture (h1 30 to 68px on wide windows, 28 to 60px on upright ones, 26px on a phone held sideways; step titles, numerals and texts scale with the arch; buttons shrink to body size on a phone held sideways). The hero heading is set as two lines, one per array entry in the strings file.
+- **Display** (500, `display` clamp 36 to 64px, 1.1): the closing h2. Inside the pinned stage h1 and h2 are sized from the window's width and height, because they are composed with the picture (h1 24 to 68px, sized from the empty ground above the model; step titles, numerals and texts scale with the arch; in low windows the buttons shrink to a height of 2.75rem and the hero sentence gives way). The hero heading is set as two lines, one per array entry in the strings file.
 - **Headline** (500, `headline` clamp 28 to 44px, 1.1): section h2, held to about 18ch in split layouts.
 - **Subhead** (500, `subhead` clamp 22 to 32px, 1.2): the example title, the row titles in Zusammenarbeit and the lead sentence in Über uns.
 - **Title** (500, `title` clamp 20 to 24px, 1.2): the serif "after" statement and the day names in the example. The h3 of a step scales with the arch it stands in.
@@ -248,7 +248,7 @@ A single column with a headline-size h1 (not display), a prose block (max 62ch) 
 - **Story:** hero with the missing arch, view from above while the water drains, the arch closing around the three steps, the whole model with running water.
 - **Copy follows the picture that is really shown,** never the scroll position alone, so text and picture agree on a slow line too.
 - **Exit:** the last picture stays pinned while the example section slides up over it. No empty stretch, no jump.
-- **Still version:** the same markup without the class `live`: heading, text and one still picture per beat (0, 50, 110, 143). Used for reduced motion and without JavaScript. The browser picks the still pictures itself.
+- **Still version:** the same markup without the class `live`: heading, text and one still picture per beat (0, 50, 110, 143). Used for reduced motion, without JavaScript, when the script does not arrive, and when the window is too small for the pinned copy (strong zoom, large text); `LIVE` in `src/scripts/frames.ts` holds the limits. The browser picks the still pictures itself.
 - **Status:** the pictures are placeholders. 144 are too few for the camera path, so the movement looks stepped. A calmer camera with more pictures and light motion blur follows; the new set gets its own folder.
 
 ## Do's and Don'ts
