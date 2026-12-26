@@ -119,7 +119,7 @@
     "beforeLabel": "Vorher",
     "before": "Offerten gehen raus, und niemand fragt nach.",
     "afterLabel": "Nachher",
-    "after": "Bei jeder Offerte wird automatisch nachgefragt, ohne dass Sie daran denken müssen. So geht kein Auftrag verloren, nur weil sich niemand gemeldet hat. Sie sehen jederzeit, welche Offerten noch offen sind.",
+    "after": "Freundliche Erinnerungen gehen automatisch raus. Sie sehen jederzeit, welche Offerten noch offen sind.",
     "timeline": {
       "label": "Ablauf der Erinnerungen",
       "items": [
@@ -158,7 +158,7 @@
       },
       {
         "title": "Immer auf dem Laufenden",
-        "text": "Einmal pro Woche sehen Sie in 30 Minuten, was schon läuft. Dazwischen bin ich jeden Arbeitstag direkt für Sie erreichbar."
+        "text": "Jede Woche ein 30-Minuten-Videocall, dazwischen bin ich werktags erreichbar."
       }
     ],
     "cta": "Engpass finden",
