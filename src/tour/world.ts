@@ -26,8 +26,6 @@ export interface Story {
   supply: boolean;
   /** 0 = the arch stones lie about where they fell, 1 = they lie sorted in a row. */
   order: number;
-  /** 0 = the new wheat is still green, 1 = ripe like the rest. */
-  ripe: number;
   /** 0 = day, 1 = dusk. */
   dusk: number;
 }
@@ -52,7 +50,7 @@ export class World {
   readonly camera = new PerspectiveCamera(30, 1, 0.05, 160);
   private scene = new Scene();
   private shared = {
-    uTime: { value: 0 }, uDusk: { value: 0 }, uRepaired: { value: 0 }, uGrow: { value: 0 }, uGrown: { value: 0 }, uRow: { value: 0 }, uRipe: { value: 0 }, uLoose: { value: 0 }, uStones: { value: Array.from({ length: 7 }, () => new Vector4()) }, uStack: { value: 0 },
+    uTime: { value: 0 }, uDusk: { value: 0 }, uRepaired: { value: 0 }, uGrow: { value: 0 }, uGrown: { value: 0 }, uRow: { value: 0 }, uLoose: { value: 0 }, uStones: { value: Array.from({ length: 7 }, () => new Vector4()) }, uStack: { value: 0 },
     uLevel: { value: 1 }, uGap: { value: 1 }, uFront: { value: X_OUT }, uTravel: { value: 0 }, uFlow: { value: 1 }, uHead: { value: 1.3 }, uTail: { value: 0 }, uSplash: { value: 1 }, uSize: { value: 800 },
     uHaze: { value: new Vector4() }, uWindow: { value: new Vector2(1, 1) },
   } satisfies Uniforms;
@@ -61,7 +59,7 @@ export class World {
   private small: boolean;
   private look = new Vector3();
   private turn = new Quaternion();
-  private now: Story = { ring: RING_OPEN, wall: WALL_OPEN, supply: true, order: 0, ripe: 0, dusk: 0 };
+  private now: Story = { ring: RING_OPEN, wall: WALL_OPEN, supply: true, order: 0, dusk: 0 };
   private late = false; // the stones are behind the camera and catch up
 
   constructor(canvas: HTMLCanvasElement, small: boolean) {
@@ -125,7 +123,7 @@ export class World {
   }
 
   private plants(get: (n: string) => Mesh) {
-    const kind = (at: string, model: string, share: number, low: number[], high: number[], opt: { wind?: number; shade?: number; growing?: boolean; ripens?: boolean; part?: [number, number] } = {}) => {
+    const kind = (at: string, model: string, share: number, low: number[], high: number[], opt: { wind?: number; shade?: number; growing?: boolean; part?: [number, number] } = {}) => {
       const src = get(at).geometry;
       const pos = src.getAttribute('position');
       const a = src.getAttribute('_a') as unknown as { array: Float32Array };
@@ -149,14 +147,14 @@ export class World {
       g.instanceCount = pick.length;
       const material = this.mat(glsl.plantVert, glsl.plantFrag, {
         uLow: { value: new Vector3(...low) }, uHigh: { value: new Vector3(...high) }, uYoung: { value: new Vector3(0.24, 0.3, 0.06) },
-        uWind: { value: opt.wind ?? 0 }, uShade: { value: opt.shade ?? 0.45 }, uGrowing: { value: opt.growing ? 1 : 0 }, uRipens: { value: opt.ripens ? 1 : 0 },
+        uWind: { value: opt.wind ?? 0 }, uShade: { value: opt.shade ?? 0.45 }, uGrowing: { value: opt.growing ? 1 : 0 },
       }, { side: DoubleSide });
       const m = new Mesh(g, material);
       m.frustumCulled = false;
       this.scene.add(m);
     };
     const share = this.small ? 0.6 : 1;
-    for (let i = 0; i < 3; i++) kind('at_wheat', `wheat_${i}_m`, share, [0.56, 0.35, 0.11], [0.9, 0.69, 0.32], { wind: 0.35, shade: 0.42, growing: true, ripens: true, part: [i, 3] });
+    for (let i = 0; i < 3; i++) kind('at_wheat', `wheat_${i}_m`, share, [0.56, 0.35, 0.11], [0.9, 0.69, 0.32], { wind: 0.35, shade: 0.42, growing: true, part: [i, 3] });
     kind('at_cypress', 'cypress_m', 1, [0.06, 0.115, 0.045], [0.12, 0.2, 0.075], { wind: 0.018, shade: 0.4, growing: true });
     kind('at_bush', 'bush_m', 1, [0.055, 0.11, 0.04], [0.13, 0.2, 0.07], { shade: 0.4 });
     kind('at_grass', 'grass_m', share, [0.12, 0.16, 0.035], [0.3, 0.3, 0.09], { wind: 0.6 });
@@ -221,7 +219,7 @@ export class World {
       if (ring <= RING_OPEN) now.order = go(order, s.order, 2.6);
       this.late = now.wall !== s.wall || now.ring !== s.ring || now.order !== s.order;
     }
-    return Object.assign(now, { ripe: s.ripe, dusk: s.dusk, supply: s.supply && (!this.late || s.wall >= WALL_DONE) });
+    return Object.assign(now, { dusk: s.dusk, supply: s.supply && (!this.late || s.wall >= WALL_DONE) });
   }
 
   /** Everything that follows the camera stop directly. */
@@ -250,7 +248,6 @@ export class World {
     const u = this.shared;
     u.uLoose.value = 1 - smooth(0.62, 1, s.order);
     u.uRow.value = Math.max(smooth(7.5, 16, s.ring), u.uLoose.value);
-    u.uRipe.value = s.ripe;
     u.uStack.value = smooth(30, 42, s.wall);
     u.uRepaired.value = 0.35 * smooth(20, 35, s.ring) + 0.65 * smooth(34, WALL_DONE, s.wall);
     u.uGap.value = s.wall >= WALL_DONE ? 0 : 1;

@@ -121,7 +121,6 @@ export function story(p: number, target = p): Story {
     wall: 29 + 19 * line(3.0, 3.52, p),
     supply: p < 1.04 || (p > 3.54 && target > 3.54),
     order: line(1.18, 1.94, p),
-    ripe: smooth(4.12, 4.85, p),
     dusk: smooth(8.15, 9, p),
   };
 }

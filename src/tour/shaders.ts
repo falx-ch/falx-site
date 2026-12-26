@@ -81,7 +81,7 @@ void main() {
 }`;
 
 export const groundFrag = /* glsl */ `
-uniform sampler2D uMap, uChange; uniform float uRepaired, uGrown, uRipe, uRow, uStack, uLoose; uniform vec4 uStones[7]; varying vec2 vUv; varying vec3 vPos; ${finish}
+uniform sampler2D uMap, uChange; uniform float uRepaired, uGrown, uRow, uStack, uLoose; uniform vec4 uStones[7]; varying vec2 vUv; varying vec3 vPos; ${finish}
 void main() {
   float near = (1. - smoothstep(-.95, -.62, vPos.y));
   float k = mix(uRepaired, uRow, near * smoothstep(1.1, 1.4, vPos.x) * (1. - smoothstep(4.15, 4.35, vPos.x)));
@@ -92,7 +92,6 @@ void main() {
   float bare = (1. - uGrown) * smoothstep(.6, 1.1, vPos.x) * (1. - smoothstep(.45, .75, abs(vPos.y)) * step(0., vPos.y));
   after = mix(after, max(after, vec3(.46, .35, .23)), bare);
   vec3 c = lift(mix(before, after, k) * 1.25);
-  c = mix(c, c * vec3(.66, 1.02, .50), uGrown * (1. - uRipe) * smoothstep(.9, 1.6, vPos.x) * .75);
   // Straight from above the eye looks between the stalks: the ground glows with the light of the field.
   float above = smoothstep(.80, .97, normalize(cameraPosition - vPos).z) * mix(1., uGrown, step(.6, vPos.x));
   c = mix(c, c * vec3(1.40, 1.30, 1.05) + vec3(.150, .100, .035), above * smoothstep(1.0, 1.7, abs(vPos.x)));
@@ -123,8 +122,8 @@ void main() {
 
 export const plantVert = /* glsl */ `
 attribute vec3 aAt, aA, aB;
-uniform float uTime, uGrow, uRepaired, uWind, uGrowing, uRipens, uRipe;
-varying float vH, vTint, vLit, vYoung, vEar, vSun, vFresh, vAbove;
+uniform float uTime, uGrow, uRepaired, uWind, uGrowing;
+varying float vH, vTint, vLit, vYoung, vEar, vSun, vAbove;
 void main() {
   float g = 1.;
   if (uGrowing > .5 && aAt.x > .6) { float k = clamp((uGrow * 1.45 - aA.z) / .45, 0., 1.); g = k * k * (3. - 2. * k); }
@@ -134,7 +133,6 @@ void main() {
   float h = max(0., position.z);
   float gust = sin(aAt.x * 1.3 + aAt.y * .9 - uTime * 1.25) * .6 + sin(aAt.x * 3.1 - aAt.y * 2.3 - uTime * 2.1) * .3 + sin(uTime * 3.3 + aA.y * 6.) * .18;
   p.x += (gust + .35) * uWind * h * h * s; p.y += gust * uWind * .4 * h * h * s;
-  vFresh = uRipens * step(.6, aAt.x) * (1. - smoothstep(aA.z * .4, aA.z * .4 + .6, uRipe));
   vAbove = smoothstep(.80, .97, normalize(cameraPosition - aAt).z);
   vH = uv.x; vEar = 1. - uv.y; vTint = aB.x; vLit = mix(aB.y, aB.z, uRepaired); vYoung = g;
   vSun = dot(normalize(nn + vec3(0., 0., .35)), normalize(vec3(-.26, -.57, .78)));
@@ -144,11 +142,10 @@ void main() {
 }`;
 
 export const plantFrag = /* glsl */ `
-uniform vec3 uLow, uHigh, uYoung; uniform float uShade; varying float vH, vTint, vLit, vYoung, vEar, vSun, vFresh, vAbove; ${finish}
+uniform vec3 uLow, uHigh, uYoung; uniform float uShade; varying float vH, vTint, vLit, vYoung, vEar, vSun, vAbove; ${finish}
 void main() {
   vec3 c = mix(uLow, uHigh, clamp(vTint, 0., 1.));
   c = mix(uYoung, c, smoothstep(.35, .95, vYoung));
-  c = mix(c, mix(vec3(.095, .22, .045), vec3(.30, .43, .10), clamp(vTint * .55 + vH * .45, 0., 1.)), vFresh);
   c *= mix(vec3(uShade) * vec3(1., .95, .85), vec3(1.), smoothstep(0., .8, vH)) * (1. + .22 * vEar);
   float sun = .26 + .80 * clamp(vLit, 0., 1.1); // the sky still reaches the deepest shade
   vec3 light = mix(vec3(.62, .70, .86), vec3(1.10, 1.03, .92), smoothstep(.25, .9, sun)) * sun;
