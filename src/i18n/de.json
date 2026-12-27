@@ -10,8 +10,8 @@
     "label": "Hauptnavigation",
     "method": "So gehen wir vor",
     "about": "Über uns",
-    "cta": "Engpass finden",
-    "ctaLabel": "Engpass finden: kostenloses Gespräch, 30 Minuten"
+    "cta": "Erstgespräch buchen",
+    "ctaLabel": "Erstgespräch buchen: kostenlos, 30 Minuten"
   },
   "tour": {
     "skipLink": "Rundgang überspringen",
@@ -22,7 +22,7 @@
         "Wir beheben Ihren."
       ],
       "text": "Falx findet heraus, wo Ihr KMU am meisten Zeit und Umsatz verliert. Genau dort vereinfachen und automatisieren wir.",
-      "cta": "Engpass finden",
+      "cta": "Engpass besprechen",
       "hint": "Kostenloses Gespräch, 30 Minuten."
     },
     "problem": {
@@ -54,7 +54,7 @@
     "closing": {
       "heading": "Wo steckt Ihr Engpass?",
       "text": "Erzählen Sie mir, was in Ihrem Betrieb am meisten Zeit kostet. Ich sage Ihnen ehrlich, wo ich ansetzen würde.",
-      "cta": "Engpass finden",
+      "cta": "Engpass besprechen",
       "hint": "30 Minuten, kostenlos und unverbindlich."
     },
     "rail": {
@@ -95,7 +95,7 @@
         },
         {
           "id": "gespraech",
-          "label": "Engpass finden"
+          "label": "Engpass besprechen"
         },
         {
           "id": "fragen",
@@ -161,7 +161,7 @@
         "text": "Jede Woche ein 30-Minuten-Videocall, dazwischen bin ich werktags erreichbar."
       }
     ],
-    "cta": "Engpass finden",
+    "cta": "Engpass besprechen",
     "hint": "Kostenloses Gespräch, 30 Minuten."
   },
   "about": {
@@ -174,7 +174,7 @@
   },
   "faq": {
     "heading": "Häufige Fragen",
-    "cta": "Engpass finden",
+    "cta": "Engpass besprechen",
     "hint": "Kostenloses Gespräch, 30 Minuten.",
     "items": [
       {
