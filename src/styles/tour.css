@@ -324,6 +324,39 @@ html:not(.live) .example .still {
   }
 }
 
+/* Reduced motion: the hero picture grows to about the size of the model in the tour.
+   Wide windows: scaled from its right edge, which moves out to the edge of the window.
+   The empty left part of the picture lies behind the copy. */
+@media (min-width: 56.0625rem) and (min-aspect-ratio: 1/1) {
+  html:not(.live) main {
+    overflow-x: clip;
+  }
+
+  html:not(.live) .start > .copy {
+    position: relative;
+    z-index: 1;
+  }
+
+  html:not(.live) .start > .still img {
+    transform-origin: 100% 60%;
+    transform: translateX(max(1.25rem, (100vw - 78rem) / 2)) scale(2.3);
+    mask-image:
+      linear-gradient(90deg, transparent, #000 14%, #000 100%),
+      linear-gradient(transparent, #000 6%, #000 94%, transparent);
+  }
+}
+
+/* Upright windows: the picture of the current scene keeps the works low in the frame.
+   The plain page shows its lower part, so the works stand under the copy as in the tour. */
+@media (max-aspect-ratio: 1/1) {
+  html:not(.live) .start > .still img {
+    aspect-ratio: 1 / 1;
+    height: auto;
+    object-fit: cover;
+    object-position: 50% 100%;
+  }
+}
+
 /* ================================================================ the tour */
 .live {
   --edge: max(2.75rem, (100vw - 82rem) / 2, 4vw); /* the rail stands in it */
