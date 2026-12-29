@@ -5,7 +5,7 @@ import vollkornLatin from '@fontsource-variable/vollkorn/files/vollkorn-latin-wg
 import sourceSansLatin from '@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import { CAL_LINK } from '../config';
-import { defaultLocale, getStrings, htmlLang, type Locale } from '../i18n';
+import { defaultLocale, getStrings, homePath, hreflang, htmlLang, locales, ogLocale, type Locale } from '../i18n';
 
 interface Props {
   title: string;
@@ -15,7 +15,13 @@ interface Props {
 const { title, description } = Astro.props;
 const locale = (Astro.currentLocale ?? defaultLocale) as Locale;
 const t = getStrings(locale);
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// Pages are built as folders, so every path ends with a slash.
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/';
+const canonical = new URL(path, Astro.site);
+// The two home pages are language versions of each other.
+const isHome = locales.some((l) => homePath[l] === path);
+const absolute = (l: Locale) => new URL(homePath[l], Astro.site).href;
+const home = homePath[locale];
 const shareImage = new URL('/share.jpg', Astro.site);
 // Organization data, using only facts from the Impressum.
 const organization = {
@@ -36,6 +42,7 @@ const organizationJson = JSON.stringify(organization).replace(/</g, '\u003c');
 ---
 
 <!doctype html>
+{locale === 'en' && <Fragment set:html={'<!-- PLACEHOLDER: the English text on this page is a literal translation of the German, pending the approved headline and bio. -->'} />}
 <html lang={htmlLang[locale]}>
   <head>
     <meta charset="utf-8" />
@@ -45,6 +52,8 @@ const organizationJson = JSON.stringify(organization).replace(/</g, '\u003c');
     <link rel="preload" href={sourceSansLatin} as="font" type="font/woff2" crossorigin />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {isHome && locales.map((l) => <link rel="alternate" hreflang={hreflang[l]} href={absolute(l)} />)}
+    {isHome && <link rel="alternate" hreflang="x-default" href={absolute(defaultLocale)} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#001d3d" />
     <meta property="og:type" content="website" />
@@ -53,7 +62,8 @@ const organizationJson = JSON.stringify(organization).replace(/</g, '\u003c');
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={shareImage} />
-    <meta property="og:locale" content="de_CH" />
+    <meta property="og:locale" content={ogLocale[locale]} />
+    {isHome && locales.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={ogLocale[l]} />)}
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={organizationJson} />
     <slot name="head" />
@@ -64,15 +74,20 @@ const organizationJson = JSON.stringify(organization).replace(/</g, '\u003c');
 
     <header class="head">
       <div class="wrap head__in">
-        <a class="logo" href="/" aria-label={t.meta.homeLabel}>
+        <a class="logo" href={home} aria-label={t.meta.homeLabel}>
           <img src="/logo-dark.svg" alt="" width="333" height="129" />
           <img class="logo__light" src="/logo-light.svg" alt="" width="333" height="129" />
         </a>
         <nav class="nav" aria-label={t.nav.label}>
           <div class="links">
-            <a class="link" href="/#methode">{t.nav.method}</a>
-            <a class="link" href="/#ueber-uns">{t.nav.about}</a>
+            <a class="link" href={home + '#methode'}>{t.nav.method}</a>
+            <a class="link" href={home + '#ueber-uns'}>{t.nav.about}</a>
           </div>
+          <nav class="lang" aria-label={t.nav.language}>
+            <a href={homePath.de} lang="de-CH" hreflang="de-CH" aria-label={t.nav.german} aria-current={locale === 'de' ? 'true' : undefined}>DE</a>
+            <span aria-hidden="true">/</span>
+            <a href={homePath.en} lang="en" hreflang="en" aria-label={t.nav.english} aria-current={locale === 'en' ? 'true' : undefined}>EN</a>
+          </nav>
           <a class="button button--small" href={CAL_LINK} aria-label={t.nav.ctaLabel}>{t.nav.cta}</a>
         </nav>
       </div>
@@ -87,9 +102,9 @@ const organizationJson = JSON.stringify(organization).replace(/</g, '\u003c');
         <p>{t.footer.copyright}</p>
         <nav class="foot__pages" aria-label={t.footer.pageLabel}>
           <ul class="foot__links">
-            <li><a href="/#methode">{t.nav.method}</a></li>
-            <li><a href="/#ueber-uns">{t.nav.about}</a></li>
-            <li><a href="/#fragen">{t.faq.heading}</a></li>
+            <li><a href={home + '#methode'}>{t.nav.method}</a></li>
+            <li><a href={home + '#ueber-uns'}>{t.nav.about}</a></li>
+            <li><a href={home + '#fragen'}>{t.faq.heading}</a></li>
           </ul>
         </nav>
         <nav aria-label={t.footer.label}>
@@ -128,6 +143,7 @@ const organizationJson = JSON.stringify(organization).replace(/</g, '\u003c');
 
   .logo {
     display: block;
+    flex-shrink: 0;
     position: relative;
     padding-block: 0.25rem;
   }
@@ -154,6 +170,32 @@ const organizationJson = JSON.stringify(organization).replace(/</g, '\u003c');
 
   .link:hover {
     background-size: 100% 1.5px;
+  }
+
+  .lang {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 550;
+  }
+
+  .lang a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 50% calc(100% - 0.6rem) / 0 1.5px no-repeat;
+    transition: background-size 0.3s var(--ease-out);
+  }
+
+  .lang a:hover {
+    background-size: 1.4rem 1.5px;
+  }
+
+  .lang a[aria-current] {
+    background-size: 1.4rem 1.5px;
   }
 
   .foot {
@@ -199,6 +241,50 @@ const organizationJson = JSON.stringify(organization).replace(/</g, '\u003c');
 
     .logo img {
       height: 2.25rem;
+    }
+
+    .lang {
+      gap: 0.15rem;
+    }
+
+    .lang a {
+      min-width: 1.75rem;
+    }
+
+    .head__in {
+      gap: var(--space-1);
+    }
+
+    .nav {
+      gap: var(--space-1);
+    }
+
+    .head .button--small {
+      padding-inline: 0.8rem;
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: 23.5rem) {
+    .head__in {
+      gap: var(--space-1);
+    }
+
+    .nav {
+      gap: var(--space-1);
+    }
+
+    .lang {
+      gap: 0.15rem;
+    }
+
+    .lang a {
+      min-width: 1.75rem;
+    }
+
+    .head .button--small {
+      padding-inline: 0.6rem;
+      white-space: normal;
     }
   }
 

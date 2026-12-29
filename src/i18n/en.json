@@ -1,0 +1,245 @@
+{
+  "meta": {
+    "title": "Falx | Find, simplify and automate bottlenecks",
+    "description": "Falx finds out where your SME loses the most time and revenue. That is exactly where we simplify and automate. The intro call is free.",
+    "siteName": "Falx GmbH",
+    "skipLink": "Skip to content",
+    "homeLabel": "Falx, to the home page"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "method": "How we work",
+    "about": "About us",
+    "cta": "Book an intro call",
+    "ctaLabel": "Book an intro call: free, 30 minutes",
+    "language": "Language",
+    "german": "Deutsch",
+    "english": "English"
+  },
+  "tour": {
+    "skipLink": "Skip the tour",
+    "sceneAlt": "Model of an aqueduct: the water runs off, the broken arch is repaired, then the water flows on.",
+    "hero": {
+      "heading": [
+        "Every business has a bottleneck.",
+        "We fix yours."
+      ],
+      "text": "Falx finds out where your SME loses the most time and revenue. That is exactly where we simplify and automate.",
+      "cta": "Discuss your bottleneck",
+      "hint": "Free call, 30 minutes."
+    },
+    "problem": {
+      "heading": "Where does it get stuck for you?",
+      "items": [
+        "Enquiries come in, but the reply takes days.",
+        "Quotes go out, and afterwards nobody follows up.",
+        "Invoices have been sent, but the money does not arrive.",
+        "Your website has visitors, but hardly anyone gets in touch."
+      ]
+    },
+    "method": {
+      "heading": "First simplify, then automate.",
+      "steps": [
+        {
+          "title": "Simplify",
+          "text": "I go through the process with you and remove everything unnecessary."
+        },
+        {
+          "title": "Automate",
+          "text": "What repeats itself will be handled by a system from now on."
+        },
+        {
+          "title": "Expand",
+          "text": "Once that runs, the next bottleneck is up."
+        }
+      ]
+    },
+    "closing": {
+      "heading": "Where is your bottleneck?",
+      "text": "Tell me what costs the most time in your business. I will tell you honestly where I would start.",
+      "cta": "Discuss your bottleneck",
+      "hint": "30 minutes, free and without obligation."
+    },
+    "rail": {
+      "label": "Stops",
+      "next": "Continue to the next stop",
+      "stops": [
+        {
+          "id": "start",
+          "label": "Start"
+        },
+        {
+          "id": "engpass",
+          "label": "Where does it get stuck?"
+        },
+        {
+          "id": "schritt-1",
+          "label": "Simplify"
+        },
+        {
+          "id": "schritt-2",
+          "label": "Automate"
+        },
+        {
+          "id": "schritt-3",
+          "label": "Expand"
+        },
+        {
+          "id": "beispiel",
+          "label": "An example"
+        },
+        {
+          "id": "zusammenarbeit",
+          "label": "Working together"
+        },
+        {
+          "id": "ueber-uns",
+          "label": "About us"
+        },
+        {
+          "id": "gespraech",
+          "label": "Discuss your bottleneck"
+        },
+        {
+          "id": "fragen",
+          "label": "Frequently asked questions"
+        }
+      ]
+    },
+    "stills": {
+      "start": "Model of an aqueduct. One arch is missing, the water plunges into the depths.",
+      "problem": "View along the full water channel. The water ends at the gap.",
+      "method": "The missing arch has been rebuilt, stone by stone.",
+      "example": "The aqueduct from the front, the water flows along its whole length.",
+      "work": "The arches of the aqueduct from the back.",
+      "about": "View across the flowing water in the channel.",
+      "closing": "The whole aqueduct. The water flows along its full length."
+    }
+  },
+  "example": {
+    "heading": "An example",
+    "title": "Following up on quotes",
+    "beforeLabel": "Before",
+    "before": "Quotes go out, and nobody follows up.",
+    "afterLabel": "After",
+    "after": "Friendly reminders go out automatically. You can see at any time which quotes are still open.",
+    "timeline": {
+      "label": "Sequence of the reminders",
+      "items": [
+        {
+          "day": 0,
+          "title": "Day 0",
+          "text": "Quote goes out"
+        },
+        {
+          "day": 3,
+          "title": "Day 3",
+          "text": "First reminder"
+        },
+        {
+          "day": 7,
+          "title": "Day 7",
+          "text": "Second reminder"
+        }
+      ]
+    }
+  },
+  "work": {
+    "heading": "How working together goes.",
+    "items": [
+      {
+        "title": "Honest assessment",
+        "text": "If your problem cannot be solved with a system, I will tell you."
+      },
+      {
+        "title": "Simplify first",
+        "text": "A cumbersome process does not get better just because it runs automatically."
+      },
+      {
+        "title": "Clear agreement",
+        "text": "Before the start, scope, deadline and price are fixed in writing."
+      },
+      {
+        "title": "Always up to date",
+        "text": "A 30-minute video call every week, and in between I am reachable on working days."
+      }
+    ],
+    "cta": "Discuss your bottleneck",
+    "hint": "Free call, 30 minutes."
+  },
+  "about": {
+    "heading": "We, that is me, Chris Kobler, and my specialised AI agents.",
+    "direct": "From the first conversation to the handover, you deal with me personally.",
+    "paragraphs": [
+      "I talk with you and make the decisions. My AI agents work along in the background. In your business we use AI only where it brings something.",
+      "I have been in IT since 2015, founded Falx in 2024 and also work part-time at a university in Zurich."
+    ]
+  },
+  "faq": {
+    "heading": "Frequently asked questions",
+    "cta": "Discuss your bottleneck",
+    "hint": "Free call, 30 minutes.",
+    "items": [
+      {
+        "q": "What happens in the intro call?",
+        "a": "I go through four questions with you. How do people become aware of you? How quickly does that turn into enquiries and appointments? How do enquiries turn into paid jobs? And how often do customers come back? This shows where your bottleneck most likely lies."
+      },
+      {
+        "q": "And after the call?",
+        "a": "If a solvable bottleneck shows up, I work out a proposal and go through it with you in a second call. After that you decide whether we start. If I cannot help you, I will tell you openly."
+      },
+      {
+        "q": "What does the intro call cost?",
+        "a": "The intro call is free and without obligation. It lasts 30 minutes. You know the price for a project before you decide."
+      },
+      {
+        "q": "Do I need to know about technology?",
+        "a": "No. You know your business, we take care of the technology."
+      },
+      {
+        "q": "We already have software and processes. Can you improve them?",
+        "a": "Yes, that is exactly where we start. We simplify the process, connect your software and automate what repeats itself. Most of the time you do not need new software."
+      },
+      {
+        "q": "Do we meet in person or by video call?",
+        "a": "Mostly by video call. We work with businesses across Switzerland. Falx is in Bülach in the Canton of Zurich, and in the region I am also happy to come and see you in person."
+      },
+      {
+        "q": "Do you build everything for us, or does our team work along?",
+        "a": "Both are possible. We take over the whole build, or we work together with your team so that it can develop the system further itself later on."
+      },
+      {
+        "q": "What do we receive at the end?",
+        "a": "A finished system that runs in your business. Plus all access credentials, documentation and simple instructions. The project is only complete when everything we agreed on is running. If you wish, we continue to look after the system afterwards."
+      },
+      {
+        "q": "How do you handle data protection?",
+        "a": "By default we rely on services in Europe. Depending on the solution, US providers are also used, for example for AI. If you wish, everything runs only in Europe, in Switzerland or, depending on the use case, locally with you. Before the start we disclose all services and comply with the Swiss DSG and the GDPR."
+      }
+    ]
+  },
+  "footer": {
+    "copyright": "© 2026 Falx GmbH",
+    "label": "Legal",
+    "imprint": "Legal notice",
+    "privacy": "Privacy policy",
+    "terms": "Terms of service",
+    "pageLabel": "On this website"
+  },
+  "legal": {
+    "placeholder": "PLACEHOLDER: The legal text is missing here. It will be added by Falx.",
+    "back": "To the home page",
+    "imprint": {
+      "title": "Legal notice",
+      "description": "Legal notice of Falx GmbH."
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "description": "Privacy policy of Falx GmbH."
+    },
+    "terms": {
+      "title": "Terms of service",
+      "description": "Terms of service of Falx GmbH."
+    }
+  }
+}

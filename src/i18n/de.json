@@ -11,7 +11,10 @@
     "method": "So gehen wir vor",
     "about": "Über uns",
     "cta": "Erstgespräch buchen",
-    "ctaLabel": "Erstgespräch buchen: kostenlos, 30 Minuten"
+    "ctaLabel": "Erstgespräch buchen: kostenlos, 30 Minuten",
+    "language": "Sprache",
+    "german": "Deutsch",
+    "english": "English"
   },
   "tour": {
     "skipLink": "Rundgang überspringen",
