@@ -7,11 +7,10 @@ export default defineConfig({
     '/legal/legal-notice': '/impressum/',
     '/legal/privacy-policy': '/datenschutz/',
     '/legal/terms-of-service': '/agb/',
-    '/en': '/',
   },
   i18n: {
     defaultLocale: 'de',
-    locales: ['de'],
+    locales: ['de', 'en'],
     routing: { prefixDefaultLocale: false },
   },
 });
