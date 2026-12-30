@@ -1,26 +1,47 @@
 # Falx GmbH
 
-> Falx GmbH is a small, owner-led firm near Zürich that helps Swiss KMU (small and medium-sized businesses) simplify and automate their processes. Falx finds the one place where a business loses the most time and revenue, then simplifies and automates exactly that step.
+> Falx GmbH is a small, owner-led firm that helps Swiss KMU (small and medium-sized businesses). Falx finds out where a business loses the most time and revenue, and simplifies and automates exactly there.
 
-Falx GmbH is based in Bülach, Switzerland, and works from Zürich. Meetings are usually held by video; clients in the Zürich region can also meet in person. The website is in German.
+Falx GmbH is based in Bülach, in the Canton of Zurich, and works with businesses across Switzerland. Meetings are mostly by video call. Chris Kobler is also happy to visit clients in person in the region. The website is available in German at https://falx.ch/ and in English at https://falx.ch/en/.
 
 ## Approach
 
-- Falx works on the bottleneck, not on processes in general.
-- The method has three steps: simplify first, then automate, then extend ("Vereinfachen", "Automatisieren", "Ausbauen").
-- Recurring work is handled by a system built with the programs the client already uses.
-- AI is used only where it helps.
+- The method has three steps: simplify, automate, then expand ("Vereinfachen", "Automatisieren", "Ausbauen").
+- Simplify: Chris Kobler goes through the process with the client and removes everything unnecessary.
+- Automate: A system takes over the tasks that repeat.
+- Expand: Once that is working, Falx moves on to the next bottleneck.
+- Falx starts with the client's existing software and processes. It simplifies the process, connects the software and automates repetitive tasks. In most cases, the client does not need new software.
+- AI is only used in the client's business where it is useful.
 
 ## First call
 
-- The first call is free, takes 30 minutes, and is without obligation.
-- In the call, Falx goes through the business with four questions: how people notice the business, how quickly that turns into enquiries and appointments, how enquiries turn into paid orders, and how often customers come back. The work starts where the numbers are weakest.
-- If a solvable bottleneck is found, Falx prepares a proposal and goes through it in a second meeting. The client then decides whether to start.
-- Booking: [Book a call](https://cal.com/chrispkobler/discovery)
+- The intro call is free, with no obligation. It lasts 30 minutes. The client knows the price of a project before deciding.
+- In the call, Chris Kobler goes through four questions with the client: how people hear about the business, how quickly that leads to enquiries and appointments, how enquiries become paid jobs, and how often customers come back. This shows where the bottleneck is most likely to be.
+- If the call reveals a bottleneck that can be solved, Chris Kobler prepares a proposal and goes through it with the client in a second call. The client then decides whether to start. If he can't help, he tells the client openly.
+- Booking: [Book an intro call](https://cal.com/chrispkobler/discovery)
+
+## Working together
+
+- Scope, deadline and price are set out in writing before the start.
+- Falx can take care of the whole setup, or work with the client's team so they can continue developing the system on their own later.
+- During the project, there is a 30-minute video call every week. Between calls, Chris Kobler is available on working days.
+- The client receives a finished system running in the business, all access details, documentation and simple instructions. The project is complete only when everything agreed is running. Maintenance afterwards is optional.
+
+## Data protection
+
+- By default, Falx uses services in Europe. Depending on the solution, US providers are also used, for example for AI.
+- On request, everything runs only in Europe or only in Switzerland, or locally on the client's premises, depending on the use case.
+- Before the start, Falx discloses all services and complies with the Swiss DSG and the GDPR.
+
+## About
+
+- Clients work directly with Chris Kobler, from the first conversation through to handover. He talks to the client and makes the decisions. His specialised AI agents help out in the background.
+- Chris Kobler has worked in IT since 2015, founded Falx in 2024, and also works part-time at a university in Zurich.
 
 ## Pages
 
-- [Home](https://falx.ch/): the offer, the method, an example, how the collaboration works, about Falx, and frequently asked questions.
+- [Home (German)](https://falx.ch/): the offer, the method, an example, how the collaboration works, about Falx, and frequently asked questions.
+- [Home (English)](https://falx.ch/en/): the same content in English.
 - [Impressum](https://falx.ch/impressum/): legal notice of Falx GmbH.
 - [Datenschutz](https://falx.ch/datenschutz/): privacy policy of Falx GmbH.
 - [AGB](https://falx.ch/agb/): terms of service of Falx GmbH.
