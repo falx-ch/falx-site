@@ -346,14 +346,43 @@ html:not(.live) .example .still {
   }
 }
 
-/* Upright windows: the picture of the current scene keeps the works low in the frame.
-   The plain page shows its lower part, so the works stand under the copy as in the tour. */
+/* Landscape tablets and smaller desktops: the whole hero picture stays inside the window. */
+@media (min-width: 56.0625rem) and (max-width: 89.9375rem) and (min-aspect-ratio: 1/1) {
+  html:not(.live) .start {
+    position: relative;
+  }
+
+  html:not(.live) .start > .still {
+    aspect-ratio: 16 / 10;
+  }
+
+  html:not(.live) .start > .still img {
+    --hero-width: min(100vw, 160vh, 82.8rem);
+    position: absolute;
+    right: calc(-1 * max(1.25rem, (100vw - 78rem) / 2));
+    top: calc(max(0px, (var(--stage) + var(--stick) - var(--hero-width) * 0.625) / 2) - var(--head));
+    width: var(--hero-width);
+    max-width: none;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    transform: none;
+  }
+
+  @supports (height: 100svh) {
+    html:not(.live) .start > .still img {
+      --hero-width: min(100vw, 160svh, 82.8rem);
+    }
+  }
+}
+
+/* Upright windows: the plain page shows the whole aqueduct under the copy, with nothing faded at its ends. */
 @media (max-aspect-ratio: 1/1) {
   html:not(.live) .start > .still img {
-    aspect-ratio: 1 / 1;
+    width: 100%;
     height: auto;
-    object-fit: cover;
-    object-position: 50% 100%;
+    aspect-ratio: 1100 / 435;
+    object-fit: contain;
+    mask-image: none;
   }
 }
 
@@ -437,6 +466,22 @@ html:not(.live) .example .still {
 .live .world .still img {
   object-fit: cover;
   transition: opacity 0.6s linear;
+}
+
+/* Upright windows: the loading picture has the size and place of the 3D scene below the copy.
+   The script in Home.astro measures the copy. */
+@media (max-aspect-ratio: 1/1) {
+  .live .world .still img {
+    inset: auto;
+    left: var(--loading-x, -40%);
+    top: var(--loading-y, 55%);
+    bottom: auto;
+    width: var(--loading-width, 180%);
+    max-width: none;
+    height: auto;
+    aspect-ratio: 2 / 1;
+    object-fit: contain;
+  }
 }
 
 .live .world canvas {

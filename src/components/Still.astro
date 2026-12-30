@@ -4,11 +4,19 @@
 interface Props {
   name: string;
   alt: string;
+  /** Portrait windows show the whole aqueduct, rendered from the same camera with transparent ground. */
+  whole?: boolean | 'plain';
 }
-const { name, alt } = Astro.props;
+const { name, alt, whole = false } = Astro.props;
 ---
 
 <picture class="still">
-  <source media="(max-aspect-ratio: 1/1)" srcset={`/stills/${name}-hoch.webp`} width="900" height="1200" />
+  {whole === 'plain' ? (
+    <source media="(max-aspect-ratio: 1/1)" srcset="/stills/start-whole-hoch.webp" width="1100" height="435" />
+  ) : whole ? (
+    <source media="(max-aspect-ratio: 1/1)" srcset="/stills/auftakt-whole.webp" width="1200" height="600" />
+  ) : (
+    <source media="(max-aspect-ratio: 1/1)" srcset={`/stills/${name}-hoch.webp`} width="900" height="1200" />
+  )}
   <img src={`/stills/${name}.webp`} alt={alt} width="1920" height="1200" loading="lazy" decoding="async" />
 </picture>
