@@ -47,7 +47,7 @@ const faqJson = JSON.stringify(faqPage).replace(/</g, '\u003c');
 
   <div class="world" data-world data-large="/models/aquaedukt.glb" data-small="/models/aquaedukt-klein.glb" role="img" aria-label={s.sceneAlt}>
     <div class="evening"></div>
-    <Still name="auftakt" alt="" />
+    <Still name="auftakt" alt="" whole />
     <canvas></canvas>
   </div>
 
@@ -60,7 +60,7 @@ const faqJson = JSON.stringify(faqPage).replace(/</g, '\u003c');
         <p class="hint">{s.hero.hint}</p>
       </div>
     </div>
-    <Still name="start" alt={s.stills.start} />
+    <Still name="start" alt={s.stills.start} whole="plain" />
   </section>
 
   <section class="stop problem" id="engpass" data-stops="1" tabindex="-1">
@@ -190,6 +190,40 @@ const faqJson = JSON.stringify(faqPage).replace(/</g, '\u003c');
     </ol>
     <button type="button" data-next aria-label={s.rail.next}></button>
   </nav>
+  <script is:inline>
+    // Upright windows: the loading picture stands where the 3D scene will stand, in the room below the copy (see tour.ts).
+    (() => {
+      const root = document.documentElement;
+      const world = document.querySelector('[data-world]');
+      const copy = document.querySelector('#start .copy');
+      if (!world || !copy) return;
+      const upright = matchMedia('(max-aspect-ratio: 1/1)');
+      const place = () => {
+        if (!root.classList.contains('live') || !upright.matches) return;
+        const W = world.clientWidth;
+        const H = world.clientHeight;
+        if (!W || !H) return;
+        const a = copy.offsetTop + copy.offsetHeight + 12;
+        const b = H - 44;
+        const k = Math.min(1, Math.max(0.55, (b - a) / (W * 0.8)));
+        const unit = (W * k) / 2;
+        // The whole picture spans -2.1 to 2.5 across and 0.65 to -1.65 down, seen from the upright start camera.
+        world.style.setProperty('--loading-x', (W * 0.51 - 2.1 * unit) + 'px');
+        world.style.setProperty('--loading-y', ((a + b) / 2 - 0.65 * unit) + 'px');
+        world.style.setProperty('--loading-width', 4.6 * unit + 'px');
+      };
+      place();
+      addEventListener('resize', place);
+      addEventListener('pageshow', place);
+      matchMedia(root.dataset.live || 'all').addEventListener('change', () => requestAnimationFrame(place));
+      if ('ResizeObserver' in window) {
+        const watch = new ResizeObserver(place);
+        watch.observe(world);
+        watch.observe(copy);
+      }
+      document.fonts?.ready.then(place);
+    })();
+  </script>
 </Base>
 
 <script>
