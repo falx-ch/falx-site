@@ -399,6 +399,15 @@ function frame(now: number) {
   pose = look();
   scene.place(pose);
   scene.draw(s, now / 1000, dt);
+  if (probe) {
+    probe.push(raw * 1000);
+    if (probe.length === 12) {
+      const median = probe.slice(2).sort((a, b) => a - b)[5];
+      world.dataset.frameMs = median.toFixed(1);
+      probe = null;
+      if (median > 100) return giveUp();
+    }
+  }
   // Read by the browser checks and by the script that takes the still pictures.
   const placeStr = glide.p.toFixed(4);
   if (placeStr !== lastPlace) { lastPlace = placeStr; world.dataset.place = placeStr; }
@@ -461,6 +470,22 @@ new ResizeObserver(() => {
 let building = false;
 let scheduled = false;
 let lost = false; // the 3D picture failed; the plain page stays
+
+/** Software rendering (as in PageSpeed) draws each frame in hundreds of ms: the plain page stays instead. */
+function softwareGL() {
+  const gl = document.createElement('canvas').getContext('webgl2');
+  const info = gl?.getExtension('WEBGL_debug_renderer_info');
+  const name = info ? String(gl!.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
+  gl?.getExtension('WEBGL_lose_context')?.loseContext();
+  return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+}
+// Frame times of the first drawn frames: 2 warm-up frames, then 10 samples.
+let probe: number[] | null = [];
+function giveUp() {
+  lost = true;
+  probe = null;
+  leave();
+}
 const isSmall = () => tall || (navigator as { deviceMemory?: number }).deviceMemory! <= 4 || Math.min(screen.width, screen.height) < 700;
 const preloaded = new Set<string>();
 const preloadFetch = (href: string) => {
@@ -507,6 +532,7 @@ async function build() {
 
 function scheduleBuild() {
   if (building || scheduled || scene || lost) return;
+  if (softwareGL()) return giveUp();
   scheduled = true;
   let idleId = 0;
   let timerId = 0;
