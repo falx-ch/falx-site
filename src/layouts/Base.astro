@@ -1,6 +1,4 @@
 ---
-import '@fontsource-variable/vollkorn';
-import '@fontsource-variable/source-sans-3';
 import vollkornLatin from '@fontsource-variable/vollkorn/files/vollkorn-latin-wght-normal.woff2?url';
 import sourceSansLatin from '@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?url';
 import '../styles/global.css';
@@ -38,6 +36,7 @@ const organization = {
     addressCountry: 'CH',
   },
 };
+const fontCss = `@font-face{font-family:'Vollkorn Variable';font-style:normal;font-display:swap;font-weight:400 900;src:url(${vollkornLatin}) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}@font-face{font-family:'Source Sans 3 Variable';font-style:normal;font-display:swap;font-weight:200 900;src:url(${sourceSansLatin}) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}`;
 const organizationJson = JSON.stringify(organization).replace(/</g, '\u003c');
 ---
 
@@ -49,6 +48,7 @@ const organizationJson = JSON.stringify(organization).replace(/</g, '\u003c');
     <title>{title}</title>
     <link rel="preload" href={vollkornLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={sourceSansLatin} as="font" type="font/woff2" crossorigin />
+    <style is:global set:html={fontCss} />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {isHome && locales.map((l) => <link rel="alternate" hreflang={hreflang[l]} href={absolute(l)} />)}
@@ -75,7 +75,7 @@ const organizationJson = JSON.stringify(organization).replace(/</g, '\u003c');
       <div class="wrap head__in">
         <a class="logo" href={home} aria-label={t.meta.homeLabel}>
           <img src="/logo-dark.svg" alt="" width="333" height="129" />
-          <img class="logo__light" src="/logo-light.svg" alt="" width="333" height="129" />
+          <img class="logo__light" src="/logo-light.svg" alt="" width="333" height="129" loading="lazy" decoding="async" />
         </a>
         <nav class="nav" aria-label={t.nav.label}>
           <div class="links">
