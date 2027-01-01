@@ -1,6 +1,8 @@
 /** Joins the stop controller, the 3D world and the copy. Loaded only when the page runs as a tour (html.live). */
 import { Glide, Wheel, wheelPixels } from './glide';
 import { CLOSING, COMPOSED, DAY_AT, DAY_WORDS, EXAMPLE, FAQ, LAST, STOPS, WORK, fly, route, story, type Pose } from './stops';
+import dracoJsUrl from 'three/examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js?url';
+import dracoWasmUrl from 'three/examples/jsm/libs/draco/gltf/draco_decoder.wasm?url';
 import type { World } from './world';
 
 const root = document.documentElement;
@@ -15,6 +17,7 @@ const next = document.querySelector<HTMLButtonElement>('[data-next]')!;
 const sheet = document.querySelector<HTMLElement>('.sheet')!;
 const foot = document.querySelector<HTMLElement>('.foot')!;
 const action = document.querySelector<HTMLElement>('.head .button')!;
+const links = document.querySelector<HTMLElement>('.head .links')!;
 const upright = matchMedia('(max-aspect-ratio: 1/1)');
 const LIVE = matchMedia(root.dataset.live!);
 
@@ -46,9 +49,14 @@ const stopOf = (hash: string) => {
 };
 
 /** Which copy stands: the old one leaves as soon as a glide starts, the new one comes when the camera is nearly there. */
+let copyKey = '';
 function copy() {
   const near = Math.abs(glide.p - glide.target) < 0.2;
   const now = near ? glide.target : -1;
+  const inMethod = glide.p > 1.8 && glide.p < 4.2 ? 1 : 0;
+  const key = `${shown}|${now}|${glide.target}|${glide.moving ? 1 : 0}|${inMethod}`;
+  if (key === copyKey) return;
+  copyKey = key;
   for (const s of stops) {
     // The method stands through its three steps; only the open step changes.
     const inside = s.of.length > 1 && s.of.includes(glide.target) && glide.p > s.of[0] - 0.2 && glide.p < s.of[s.of.length - 1] + 0.2;
@@ -341,11 +349,17 @@ function onFocus(e: FocusEvent) {
 
 let width = 0;
 let height = 0;
+let worldW = world.clientWidth;
+let worldH = world.clientHeight;
 let share = 1; // part of the full resolution, lowered on slow devices
 const DPR = () => Math.min(devicePixelRatio || 1, tall ? 2 : 1.75) * share;
+new ResizeObserver((entries) => {
+  const r = entries[0]?.contentRect;
+  if (r) { worldW = Math.round(r.width); worldH = Math.round(r.height); }
+}).observe(world);
 
 function fit() {
-  const [w, h] = [world.clientWidth, world.clientHeight];
+  const [w, h] = [worldW || world.clientWidth, worldH || world.clientHeight];
   if (!scene || !w || !h) return;
   if (upright.matches !== tall) {
     tall = upright.matches;
@@ -356,7 +370,7 @@ function fit() {
   scene.resize(w, h, DPR());
   marks();
   rooms();
-  root.style.setProperty('--cta', `${action.offsetWidth}px`);
+  links.style.setProperty('--cta', `${action.offsetWidth}px`);
   pose = look();
 }
 
@@ -375,15 +389,21 @@ function frame(now: number) {
     dusk = s.dusk;
     for (const el of [world, railBox]) el.style.setProperty('--dusk', dusk.toFixed(3));
   }
-  root.classList.toggle('dark', s.dusk > (glide.target === FAQ ? 0.42 : 0.62)); // header, rail and footer turn with the light, not before it
+  const isDark = s.dusk > (glide.target === FAQ ? 0.42 : 0.62);
+  if (isDark !== lastDark) {
+    lastDark = isDark;
+    root.classList.toggle('dark', isDark); // header, rail and footer turn with the light, not before it
+  }
   if (!scene) return;
-  if (world.clientWidth !== width || world.clientHeight !== height) fit();
+  if (worldW !== width || worldH !== height) fit();
   pose = look();
   scene.place(pose);
   scene.draw(s, now / 1000, dt);
   // Read by the browser checks and by the script that takes the still pictures.
-  world.dataset.place = glide.p.toFixed(4);
-  world.dataset.calm = String(!glide.moving && scene.calm);
+  const placeStr = glide.p.toFixed(4);
+  if (placeStr !== lastPlace) { lastPlace = placeStr; world.dataset.place = placeStr; }
+  const calmStr = String(!glide.moving && scene.calm);
+  if (calmStr !== lastCalm) { lastCalm = calmStr; world.dataset.calm = calmStr; }
   // Three slow half-seconds in a row: fewer pixels instead of a stutter.
   if (raw < 0.2) {
     frames++;
@@ -401,6 +421,9 @@ function frame(now: number) {
 }
 let late = 0;
 let dusk = 0;
+let lastDark = false;
+let lastPlace = '';
+let lastCalm = '';
 
 function pause() {
   cancelAnimationFrame(raf);
@@ -438,12 +461,32 @@ new ResizeObserver(() => {
 let building = false;
 let scheduled = false;
 let lost = false; // the 3D picture failed; the plain page stays
+const isSmall = () => tall || (navigator as { deviceMemory?: number }).deviceMemory! <= 4 || Math.min(screen.width, screen.height) < 700;
+const preloaded = new Set<string>();
+const preloadFetch = (href: string) => {
+  if (preloaded.has(href)) return;
+  preloaded.add(href);
+  const link = document.createElement('link');
+  link.rel = 'preload';
+  link.as = 'fetch';
+  link.crossOrigin = 'anonymous';
+  link.href = href;
+  document.head.appendChild(link);
+};
+
 async function build() {
+  const small = isSmall();
+  const modelUrl = small ? world.dataset.small! : world.dataset.large!;
+  preloadFetch(dracoJsUrl);
+  preloadFetch(dracoWasmUrl);
+  const modelPromise = fetch(modelUrl).then((r) => {
+    if (!r.ok) throw new Error(String(r.status));
+    return r.arrayBuffer();
+  });
   const { World: Make } = await import('./world');
-  const small = tall || (navigator as { deviceMemory?: number }).deviceMemory! <= 4 || Math.min(screen.width, screen.height) < 700;
   const w = new Make(canvas, small);
   await new Promise<void>((r) => setTimeout(r, 0));
-  await w.load(small ? world.dataset.small! : world.dataset.large!);
+  await w.load(modelPromise, { js: dracoJsUrl, wasm: dracoWasmUrl });
   scene = w;
   fit();
   // Paint the waiting copy layers once out of sight; compileAsync already compiled every shader.
@@ -493,7 +536,14 @@ function scheduleBuild() {
       timerId = window.setTimeout(start, 150);
     }
   };
-  const onLoad = () => requestAnimationFrame(queueIdle);
+  const onLoad = () => {
+    if (live) {
+      preloadFetch(isSmall() ? world.dataset.small! : world.dataset.large!);
+      preloadFetch(dracoJsUrl);
+      preloadFetch(dracoWasmUrl);
+    }
+    requestAnimationFrame(queueIdle);
+  };
   for (const ev of wakeEvents) addEventListener(ev, start, { capture: true, passive: true });
   if (document.readyState === 'complete') onLoad();
   else addEventListener('load', onLoad, { once: true });
@@ -521,7 +571,7 @@ function enter() {
   glide.set(Math.max(0, Math.min(LAST, at)));
   scrollTo(0, 0);
   if (tall) sheet.querySelector('details')!.open = false; // phones: the questions first, all of them
-  shown = -1; // sets everything again, also at the same stop
+  shown = -1; copyKey = ''; lastDark = false; // sets everything again, also at the same stop
   copy();
   onZoom();
   for (const [t, n, f, o] of off) t.addEventListener(n, f, o);
@@ -543,7 +593,7 @@ function leave() {
   cancelAnimationFrame(raf);
   for (const [t, n, f, o] of off) t.removeEventListener(n, f, o);
   for (const el of [world, railBox]) el.style.removeProperty('--dusk');
-  dusk = 0;
+  dusk = 0; lastDark = false; copyKey = '';
   root.classList.remove('live', 'ready', 'warm', 'dark', 'zoomed');
   foot.inert = false;
   place = glide.target;

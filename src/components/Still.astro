@@ -18,7 +18,7 @@ const { name, alt, whole = false, eager = false, srcset, sizes } = Astro.props;
   {whole === 'plain' ? (
     <source media="(max-aspect-ratio: 1/1)" srcset="/stills/start-whole-hoch.webp" width="1100" height="435" />
   ) : whole ? (
-    <source media="(max-aspect-ratio: 1/1)" srcset="/stills/auftakt-whole.webp" width="1200" height="600" />
+    <source media="(max-aspect-ratio: 1/1)" srcset="/stills/auftakt-whole-800.webp 800w, /stills/auftakt-whole.webp 1200w" sizes="100vw" width="1200" height="600" />
   ) : (
     <source media="(max-aspect-ratio: 1/1)" srcset={`/stills/${name}-hoch.webp`} width="900" height="1200" />
   )}

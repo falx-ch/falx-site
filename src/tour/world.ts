@@ -75,9 +75,11 @@ export class World {
     return new ShaderMaterial({ vertexShader, fragmentShader, uniforms: { ...this.shared, ...extra }, ...more });
   }
 
-  async load(url: string) {
-    const draco = new DRACOLoader().setDecoderPath(DRACO_GLTF_CONFIG);
-    const gltf = await new GLTFLoader().setDRACOLoader(draco).loadAsync(url);
+  async load(source: string | Promise<ArrayBuffer>, dracoConfig: { js: string; wasm: string } = DRACO_GLTF_CONFIG) {
+    const draco = new DRACOLoader().setDecoderPath(dracoConfig);
+    draco.preload();
+    const loader = new GLTFLoader().setDRACOLoader(draco);
+    const gltf = typeof source === 'string' ? await loader.loadAsync(source) : await loader.parseAsync(await source, '');
     draco.dispose();
     await yieldTask();
     const get = (n: string) => gltf.scene.getObjectByName(n) as Mesh;
@@ -140,7 +142,13 @@ export class World {
       for (let i = part; i < total; i += parts) pick.push(i);
       const gather = (arr: ArrayLike<number>) => {
         const out = new Float32Array(pick.length * 3);
-        pick.forEach((i, k) => out.set([arr[i * 3], arr[i * 3 + 1], arr[i * 3 + 2]], k * 3));
+        for (let k = 0; k < pick.length; k++) {
+          const i = pick[k] * 3;
+          const o = k * 3;
+          out[o] = arr[i];
+          out[o + 1] = arr[i + 1];
+          out[o + 2] = arr[i + 2];
+        }
         return new InstancedBufferAttribute(out, 3);
       };
       const base = get(model).geometry;
@@ -159,7 +167,7 @@ export class World {
       m.frustumCulled = false;
       this.scene.add(m);
     };
-    const share = this.small ? 0.6 : 1;
+    const share = 1; // aquaedukt-klein-v2.glb already ships the 60% subset
     for (let i = 0; i < 3; i++) {
       kind('at_wheat', `wheat_${i}_m`, share, [0.56, 0.35, 0.11], [0.9, 0.69, 0.32], { wind: 0.35, shade: 0.42, growing: true, part: [i, 3] });
       await yieldTask();

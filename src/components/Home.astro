@@ -31,7 +31,7 @@ const faqJson = JSON.stringify(faqPage).replace(/</g, '\u003c');
 
 <Base title={t.meta.title} description={t.meta.description}>
   <Fragment slot="head">
-    <link rel="preload" as="image" href="/stills/auftakt-whole.webp" media="(prefers-reduced-motion: no-preference) and (max-aspect-ratio: 1/1)" fetchpriority="high" />
+    <link rel="preload" as="image" imagesrcset="/stills/auftakt-whole-800.webp 800w, /stills/auftakt-whole.webp 1200w" imagesizes="100vw" media="(prefers-reduced-motion: no-preference) and (max-aspect-ratio: 1/1)" fetchpriority="high" />
     <link rel="preload" as="image" imagesrcset="/stills/auftakt-1440.webp 1440w, /stills/auftakt.webp 1920w" imagesizes="100vw" media="(prefers-reduced-motion: no-preference) and (min-aspect-ratio: 10001/10000)" fetchpriority="high" />
     <script type="application/ld+json" set:html={faqJson} />
   </Fragment>
@@ -46,7 +46,7 @@ const faqJson = JSON.stringify(faqPage).replace(/</g, '\u003c');
   </script>
   <a slot="skip" class="skip" href="#fragen">{s.skipLink}</a>
 
-  <div class="world" data-world data-large="/models/aquaedukt.glb" data-small="/models/aquaedukt-klein.glb" role="img" aria-label={s.sceneAlt}>
+  <div class="world" data-world data-large="/models/aquaedukt.glb" data-small="/models/aquaedukt-klein-v2.glb" role="img" aria-label={s.sceneAlt}>
     <div class="evening"></div>
     <Still name="auftakt" alt="" whole eager srcset="/stills/auftakt-1440.webp 1440w, /stills/auftakt.webp 1920w" sizes="100vw" />
     <canvas></canvas>
