@@ -11,6 +11,7 @@ import type { Pose } from './stops';
 
 type Uniforms = Record<string, IUniform>;
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const yieldTask = () => new Promise<void>((r) => setTimeout(r, 0));
 const smooth = (a: number, b: number, x: number) => {
   const t = clamp((x - a) / (b - a));
   return t * t * (3 - 2 * t);
@@ -78,6 +79,7 @@ export class World {
     const draco = new DRACOLoader().setDecoderPath(DRACO_GLTF_CONFIG);
     const gltf = await new GLTFLoader().setDRACOLoader(draco).loadAsync(url);
     draco.dispose();
+    await yieldTask();
     const get = (n: string) => gltf.scene.getObjectByName(n) as Mesh;
     const aniso = Math.min(8, this.renderer.capabilities.getMaxAnisotropy());
     const maps = (m: Mesh): Uniforms => {
@@ -118,12 +120,15 @@ export class World {
       this.movers.push({ ob: m, rows, wall, placed, fallen: FALLEN[name] });
     }
 
-    this.plants(get);
+    await yieldTask();
+    await this.plants(get);
+    await yieldTask();
     this.water(get('Pool'));
+    await yieldTask();
     await this.renderer.compileAsync(this.scene, this.camera);
   }
 
-  private plants(get: (n: string) => Mesh) {
+  private async plants(get: (n: string) => Mesh) {
     const kind = (at: string, model: string, share: number, low: number[], high: number[], opt: { wind?: number; shade?: number; growing?: boolean; part?: [number, number] } = {}) => {
       const src = get(at).geometry;
       const pos = src.getAttribute('position');
@@ -155,11 +160,16 @@ export class World {
       this.scene.add(m);
     };
     const share = this.small ? 0.6 : 1;
-    for (let i = 0; i < 3; i++) kind('at_wheat', `wheat_${i}_m`, share, [0.56, 0.35, 0.11], [0.9, 0.69, 0.32], { wind: 0.35, shade: 0.42, growing: true, part: [i, 3] });
+    for (let i = 0; i < 3; i++) {
+      kind('at_wheat', `wheat_${i}_m`, share, [0.56, 0.35, 0.11], [0.9, 0.69, 0.32], { wind: 0.35, shade: 0.42, growing: true, part: [i, 3] });
+      await yieldTask();
+    }
     kind('at_cypress', 'cypress_m', 1, [0.06, 0.115, 0.045], [0.12, 0.2, 0.075], { wind: 0.018, shade: 0.4, growing: true });
     kind('at_bush', 'bush_m', 1, [0.055, 0.11, 0.04], [0.13, 0.2, 0.07], { shade: 0.4 });
+    await yieldTask();
     kind('at_grass', 'grass_m', share, [0.12, 0.16, 0.035], [0.3, 0.3, 0.09], { wind: 0.6 });
     kind('at_dry', 'dry_m', 1, [0.38, 0.25, 0.1], [0.6, 0.44, 0.2], { wind: 0.4 });
+    await yieldTask();
     kind('at_twig', 'twig_m', 1, [0.2, 0.12, 0.06], [0.34, 0.21, 0.11]);
     kind('at_pebble', 'pebble_m', share, [0.42, 0.34, 0.24], [0.62, 0.52, 0.38], { shade: 1 });
   }

@@ -31,6 +31,8 @@ const faqJson = JSON.stringify(faqPage).replace(/</g, '\u003c');
 
 <Base title={t.meta.title} description={t.meta.description}>
   <Fragment slot="head">
+    <link rel="preload" as="image" href="/stills/auftakt-whole.webp" media="(prefers-reduced-motion: no-preference) and (max-aspect-ratio: 1/1)" fetchpriority="high" />
+    <link rel="preload" as="image" imagesrcset="/stills/auftakt-1440.webp 1440w, /stills/auftakt.webp 1920w" imagesizes="100vw" media="(prefers-reduced-motion: no-preference) and (min-aspect-ratio: 10001/10000)" fetchpriority="high" />
     <script type="application/ld+json" set:html={faqJson} />
   </Fragment>
   <script slot="head" is:inline define:vars={{ LIVE }}>
@@ -38,8 +40,7 @@ const faqJson = JSON.stringify(faqPage).replace(/</g, '\u003c');
     (() => {
       const root = document.documentElement;
       root.dataset.live = LIVE;
-      const gl = () => { try { const c = document.createElement('canvas').getContext('webgl2'); c?.getExtension('WEBGL_lose_context')?.loseContext(); return !!c; } catch { return false; } };
-      if (matchMedia(LIVE).matches && gl()) root.classList.add('live');
+      if (matchMedia(LIVE).matches && 'WebGL2RenderingContext' in window) root.classList.add('live');
       addEventListener('load', () => 'tour' in root.dataset || root.classList.remove('live'));
     })();
   </script>
@@ -47,7 +48,7 @@ const faqJson = JSON.stringify(faqPage).replace(/</g, '\u003c');
 
   <div class="world" data-world data-large="/models/aquaedukt.glb" data-small="/models/aquaedukt-klein.glb" role="img" aria-label={s.sceneAlt}>
     <div class="evening"></div>
-    <Still name="auftakt" alt="" whole />
+    <Still name="auftakt" alt="" whole eager srcset="/stills/auftakt-1440.webp 1440w, /stills/auftakt.webp 1920w" sizes="100vw" />
     <canvas></canvas>
   </div>
 

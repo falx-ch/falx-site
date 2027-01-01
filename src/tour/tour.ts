@@ -436,22 +436,19 @@ new ResizeObserver(() => {
 }).observe(sheet);
 
 let building = false;
+let scheduled = false;
 let lost = false; // the 3D picture failed; the plain page stays
 async function build() {
   const { World: Make } = await import('./world');
   const small = tall || (navigator as { deviceMemory?: number }).deviceMemory! <= 4 || Math.min(screen.width, screen.height) < 700;
   const w = new Make(canvas, small);
+  await new Promise<void>((r) => setTimeout(r, 0));
   await w.load(small ? world.dataset.small! : world.dataset.large!);
   scene = w;
   fit();
-  // Every state and every copy is drawn once out of sight, so nothing is left to prepare during the first walk.
+  // Paint the waiting copy layers once out of sight; compileAsync already compiled every shader.
   root.classList.add('warm');
-  for (const p of [0, 1.4, 2.5, 3.5, 4, 5.5, 6, 7, 8.5, 9]) {
-    w.settle(story(p));
-    w.place(path(p));
-    for (const dt of [0, 0.05]) w.draw(story(p), 0, dt);
-    await new Promise(requestAnimationFrame);
-  }
+  await new Promise(requestAnimationFrame);
   root.classList.remove('warm');
   w.settle(story(glide.p));
   canvas.addEventListener('webglcontextlost', () => {
@@ -463,6 +460,43 @@ async function build() {
   scene.place(pose);
   scene.draw(story(glide.p), performance.now() / 1000, 0);
   root.classList.add('ready');
+}
+
+function scheduleBuild() {
+  if (building || scheduled || scene || lost) return;
+  scheduled = true;
+  let idleId = 0;
+  let timerId = 0;
+  const wakeEvents = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'click'] as const;
+  const cleanup = () => {
+    for (const ev of wakeEvents) removeEventListener(ev, start, true);
+    removeEventListener('load', onLoad);
+    if (idleId && 'cancelIdleCallback' in window) cancelIdleCallback(idleId);
+    if (timerId) clearTimeout(timerId);
+  };
+  const start = () => {
+    if (building) return;
+    cleanup();
+    scheduled = false;
+    if (!live || lost || scene) return;
+    building = true;
+    build().catch(() => {
+      lost = true;
+      leave();
+    });
+  };
+  const queueIdle = () => {
+    if (building) return;
+    if ('requestIdleCallback' in window) {
+      idleId = requestIdleCallback(start, { timeout: 1200 });
+    } else {
+      timerId = window.setTimeout(start, 150);
+    }
+  };
+  const onLoad = () => requestAnimationFrame(queueIdle);
+  for (const ev of wakeEvents) addEventListener(ev, start, { capture: true, passive: true });
+  if (document.readyState === 'complete') onLoad();
+  else addEventListener('load', onLoad, { once: true });
 }
 
 /** The stop that belongs to what is being read on the plain page. */
@@ -498,11 +532,7 @@ function enter() {
     fit();
     root.classList.add('ready');
   } else if (!building) {
-    building = true;
-    build().catch(() => {
-      lost = true;
-      leave();
-    });
+    scheduleBuild();
   }
 }
 
