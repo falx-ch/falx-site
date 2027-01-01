@@ -1,13 +1,17 @@
 ---
 // One picture of a stop, taken from the 3D scene itself (see README). Shown on the plain page and while the scene loads.
-// Lazy, because each picture is hidden in one of the two versions and must not be fetched there.
+// Lazy by default, because each picture is hidden in one of the two versions and must not be fetched there.
+// The hero loading still passes eager so the browser discovers and prioritizes the LCP image immediately.
 interface Props {
   name: string;
   alt: string;
   /** Portrait windows show the whole aqueduct, rendered from the same camera with transparent ground. */
   whole?: boolean | 'plain';
+  eager?: boolean;
+  srcset?: string;
+  sizes?: string;
 }
-const { name, alt, whole = false } = Astro.props;
+const { name, alt, whole = false, eager = false, srcset, sizes } = Astro.props;
 ---
 
 <picture class="still">
@@ -18,5 +22,15 @@ const { name, alt, whole = false } = Astro.props;
   ) : (
     <source media="(max-aspect-ratio: 1/1)" srcset={`/stills/${name}-hoch.webp`} width="900" height="1200" />
   )}
-  <img src={`/stills/${name}.webp`} alt={alt} width="1920" height="1200" loading="lazy" decoding="async" />
+  <img
+    src={`/stills/${name}.webp`}
+    srcset={srcset}
+    sizes={sizes}
+    alt={alt}
+    width="1920"
+    height="1200"
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+    decoding="async"
+  />
 </picture>
